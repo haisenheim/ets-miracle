@@ -22,6 +22,23 @@ Auth::routes();
 Route::get('/logout', 'Auth\LoginController@logout')->name('logout');
 Route::get('/home', 'HomeController@index')->name('home');
 
+Route::prefix('admin')
+    ->namespace('Admin')
+    ->middleware(['auth','admin'])
+    ->name('admin.')
+    ->group(function(){
+        Route::get('/dashboard','DashboardController');
+        Route::get('/articles', 'ArticleController@index');
+        Route::get('/clients', 'ClientController@index');
+        Route::get('/fournisseurs', 'FournisseurController@index');
+        Route::post('/fournisseurs', 'FournisseurController@store');
+        Route::get('/fidelite', 'FideliteController@index');
+        Route::get('/ventes', 'VenteController@index');
+        Route::get('/litiges', 'LitigeController@index');
+        Route::get('/rapports', 'RapportController@index');
+        Route::get('/compte', 'CompteController@index');
+    });
+
 Route::prefix('marchand')
     ->namespace('Marchand')
     ->middleware(['auth','marchand'])
@@ -35,6 +52,9 @@ Route::prefix('marchand')
         Route::get('/litiges', 'LitigeController@index');
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
+        Route::get('/compte/enable/{token}', 'CompteController@enable');
+        Route::get('/compte/disable/{token}', 'CompteController@disable');
+        Route::post('/comptes', 'CompteController@store');
     });
 
 

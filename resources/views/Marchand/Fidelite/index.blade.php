@@ -2,7 +2,6 @@
 @extends('layouts.marchand')
 
 
-
 @section('content')
   <div class="container">
       <div class="row">
@@ -314,13 +313,13 @@
                       <a class="nav-link active" id="custom-tabs-promotion-tab" data-toggle="pill" href="#custom-tabs-promotion" role="tab" aria-controls="custom-tabs-jour" aria-selected="true">Produits en promotion</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="custom-tabs-avis-semaine-tab" data-toggle="pill" href="#custom-tabs-avis-semaine" role="tab" aria-controls="custom-tabs-semaine" aria-selected="false">La semaine</a>
+                      <a class="nav-link" id="custom-tabs-avis-semaine-tab" data-toggle="pill" href="#custom-tabs-avis-semaine" role="tab" aria-controls="custom-tabs-semaine" aria-selected="false">Achats récurrents</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="custom-tabs-avis-mois-tab" data-toggle="pill" href="#custom-tabs-avis-mois" role="tab" aria-controls="custom-tabs-avis-mois" aria-selected="false">Le mois</a>
+                      <a class="nav-link" id="custom-tabs-avis-mois-tab" data-toggle="pill" href="#custom-tabs-avis-mois" role="tab" aria-controls="custom-tabs-avis-mois" aria-selected="false">Nouveau produits</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="custom-tabs-avis-annee-tab" data-toggle="pill" href="#custom-tabs-avis-annee" role="tab" aria-controls="custom-tabs-avis-annee" aria-selected="false">L'année</a>
+                      <a class="nav-link" id="custom-tabs-avis-annee-tab" data-toggle="pill" href="#custom-tabs-avis-annee" role="tab" aria-controls="custom-tabs-avis-annee" aria-selected="false">Anniversaires</a>
                     </li>
                   </ul>
                 </div>
@@ -377,6 +376,7 @@
                           </div>
                       </div>
                    </div>
+
                    <div class="tab-pane fade" id="custom-tabs-avis-mois" role="tabpanel" aria-labelledby="custom-tabs-avis-mois">
                       <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Juillet <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
                       <div class="pt-2">
@@ -418,14 +418,47 @@
                       </div>
                    </div>
                    <div class="tab-pane fade" id="custom-tabs-avis-annee" role="tabpanel" aria-labelledby="custom-tabs-avis-annee">
-                      <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">2021 <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
-                      <div class="pt-2">
-                          <div class="chart">
-                            <canvas id="avisAnneeStackedBarChart" style="min-height: 350px; height: 350px; max-height: 350px; max-width: 100%;"></canvas>
-                          </div>
-                      </div>
+                      
                       <div style="" class="pt-3 mt-3">
-                          <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Avis</button>
+
+                            <table class="table table-bordered table-sm">
+                                <thead style="background: #0076ba; color:#fff">
+                                    <tr>
+                                        <th rowspan="2" style="line-height: 5rem">Produits</th>
+                                        <th colspan="2" rowspan="1">Nombre de clients potentiel <br>
+                                           <span style="font-size: 0.7rem">Client fêtant leur anniversaire aujourd’hui</span>
+                                        </th>
+                                        <th rowspan="2" style="line-height: 5rem">Nombre de vente</th>
+                                        <th rowspan="2" style="line-height: 5rem">Taux de conversion</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Entre 1 et 2 achats/mois</th>
+                                        <th>Plus de 2 achats/mois</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Bon de réduction de 10%</td>
+                                        <td><a href="">12</a></td>
+                                        <td></td>
+                                        <td><a href="">8</a></td>
+                                        <td><a href="">67%</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bon d’achat de 20.000 F</td>
+                                        <td></td>
+                                        <td><a href="">8</a></td>
+                                        <td><a href="">6</a></td>
+                                        <td><a href="">75%</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="pull-right text-right mb-3">
+                                <button class="btn btn-primary pl-3 pr-3">Créer</button>
+                            </div>
+                          {{-- <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Avis</button>
                           <div class="pt-2 table-responsive">
                               <table class="table text-primary table-striped table-sm table-hover data-table">
                                   <thead>
@@ -454,7 +487,7 @@
                                       </tr>
                                   </tbody>
                               </table>
-                          </div>
+                          </div> --}}
                       </div>
                    </div>
                 </div>

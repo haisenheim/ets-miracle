@@ -1,0 +1,88 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Fournisseur;
+use App\User;
+use Illuminate\Http\Request;
+
+class FournisseurController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+        $fournisseurs = Fournisseur::all();
+        return view('/Admin/Fournisseurs/index')->with(compact('fournisseurs'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+        //dd($request->all());
+        $ud = [
+            'first_name'=>$request->fn,
+            'last_name'=>$request->ln,
+            'phone'=>$request->user_phone,
+            'email'=>$request->user_email,
+            'password'=> bcrypt($request->password),
+            'role_id'=>2,
+        ];
+
+        $fournisseur = Fournisseur::create(
+            [
+                'name'=>$request->name,
+                'phone'=>$request->phone,
+                'email'=>$request->email,
+                'address'=>$request->address,
+                'percent'=>$request->percent,
+            ]
+        );
+
+        $ud['fournisseur_id'] = $fournisseur->id;
+        $ud['token'] = sha1($fournisseur->id . date('Yhmids'));
+       // dd($ud);
+        $user = User::create($ud);
+
+        $request->session()->flash('success','Ok');
+
+        return back();
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Projet  $projet
+     * @return \Illuminate\Http\Response
+     */
+	public function show($token)
+	{
+		//$projet = Creance::where('token',$token)->first();
+
+
+		return view('/Consultant/Creances/show')->with(compact('projet'));
+	}
+
+
+}

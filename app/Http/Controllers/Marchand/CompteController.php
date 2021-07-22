@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Marchand;
 
 use App\Http\Controllers\Controller;
+use App\User;
 use Illuminate\Http\Request;
 
 class CompteController extends Controller
@@ -15,7 +16,47 @@ class CompteController extends Controller
     public function index()
     {
         //
-        return view('/Marchand/Compte/index');
+        $users = User::all()->where('fournisseur_id',auth()->user()->fournisseur_id)->where('role_id',3);
+        return view('/Marchand/Compte/index')->with(compact('users'));
+    }
+
+    public function enable($token){
+        $user = User::where('token',$token)->first();
+        $user->active = 1;
+        $user->save();
+        request()->session()->flash('success','Ok');
+        return back();
+    }
+
+    public function disable($token){
+        $user = User::where('token',$token)->first();
+        $user->active = 0;
+        $user->save();
+        request()->session()->flash('success','Ok');
+        return back();
+    }
+
+    public function store(Request $request)
+    {
+        //
+        //dd($request->all());
+        $ud = [
+            'first_name'=>$request->fn,
+            'last_name'=>$request->ln,
+            'phone'=>$request->phone,
+            'email'=>$request->email,
+            'password'=> bcrypt($request->password),
+            'role_id'=>3,
+        ];
+
+        $ud['fournisseur_id'] = auth()->user()->fournisseur_id;
+        $ud['token'] = sha1(auth()->user()->id . date('Yhmids'));
+       // dd($ud);
+        $user = User::create($ud);
+
+        $request->session()->flash('success','Ok');
+
+        return back();
     }
 
 
@@ -33,16 +74,7 @@ class CompteController extends Controller
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+    
 
     /**
      * Display the specified resource.
