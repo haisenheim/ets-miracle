@@ -16,6 +16,7 @@ class CreateRecompensesImmediates extends Migration
         Schema::create('recompenses_immediates', function (Blueprint $table) {
             $table->id();
             $table->string('name',200)->nullable();
+            $table->smallInteger('type')->default(0);
             $table->string('validity',100)->nullable();
             $table->date('echeance')->nullable();
             $table->integer('beneficiaires')->default(0);

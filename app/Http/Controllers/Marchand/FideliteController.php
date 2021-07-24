@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Marchand;
 
 use App\Http\Controllers\Controller;
+use App\Models\RecompenseImmediate;
 use Illuminate\Http\Request;
 
 class FideliteController extends Controller
@@ -16,6 +17,40 @@ class FideliteController extends Controller
     {
         //
         return view('/Marchand/Fidelite/index');
+    }
+
+    public function saveob(Request $request){
+        $offre = RecompenseImmediate::create(
+            [
+                'name'=>$request->name,
+                'taux'=>$request->taux,
+                'fournisseur_id'=>auth()->user()->fournisseur_id,
+                'user_id'=>auth()->user()->id,
+                'type'=>1,
+            ]
+        );
+
+        $request->session()->flash('success','ok');
+
+        return back();
+    }
+
+    public function saveact(Request $request){
+        $offre = RecompenseImmediate::create(
+            [
+                'name'=>$request->name,
+                'coef'=>$request->coef,
+                'fournisseur_id'=>auth()->user()->fournisseur_id,
+                'user_id'=>auth()->user()->id,
+                'type'=>2,
+                'validity'=>$request->validity,
+                'echeance'=>$request->echeance
+            ]
+        );
+
+        $request->session()->flash('success','ok');
+
+        return back();
     }
 
 
