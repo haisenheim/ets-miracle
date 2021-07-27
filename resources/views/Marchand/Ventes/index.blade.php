@@ -14,7 +14,7 @@
               <a class="nav-link" id="custom-tab2-tab" data-toggle="pill" href="#custom-tab2" role="tab" aria-controls="custom-tabs-one-profile" aria-selected="false">Méthode d’achat</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" id="custom-tab3-tab" data-toggle="pill" href="#custom-tab3" role="tab" aria-controls="custom-tabs-avis" aria-selected="false">Article par client</a>
+              <a class="nav-link" id="custom-tab3-tab" data-toggle="pill" href="#custom-tab3" role="tab" aria-controls="custom-tabs-avis" aria-selected="false">Clients par Article</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" id="custom-tab4-tab" data-toggle="pill" href="#custom-tab4" role="tab" aria-controls="custom-tabs-one-settings" aria-selected="false">Vente par employé</a>
@@ -182,11 +182,26 @@
                   </div>
                   <div class="tab-content" id="custom-tabs-avis-two-tabContent">
                     <div class="tab-pane fade show active" id="custom-tabs-avis-jour" role="tabpanel" aria-labelledby="custom-tabs-avis-jour">
-                        <div class="container">
+                        <div class="container p-3 m-3 mt-0" style="max-height: 600px; max-width:600px;">
                             <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Ajourd'hui <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
                             <div class="pt-2">
-                                <div class="chart">
-                                  <canvas id="avisJourStackedBarChart" style="min-height: 350px; height: 350px; max-height: 350px; max-width: 100%;"></canvas>
+                                <div class="container" style="overflow-y:scroll">
+                                    <table class="table table-striped table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>ARTICLE</th>
+                                                <th>NOMBRE DE CLIENTS</th>
+                                                <th>TAUX DE CROISSANCE</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td>-</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
