@@ -105,13 +105,22 @@
                         <div class="container">
                                 <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Aujourd'hui <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
                                 <div class="row pt-2">
-                                    <div class="col-md-12 col-sm-12">
+                                    <div class="col-md-6 col-sm-12">
                                         <div class="card">
                                             <div class="card-body">
-
+                                                <div id = "container" style = "width: 550px; height: 400px; margin: 0 auto"></div>
                                             </div>
-                                            <div class="card-footer">
-                                                <h6>Panier moyen</h6>
+                                        </div>
+                                    </div>
+
+                                    
+
+                                    
+
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div id = "container_achat" style = "width: 550px; height: 400px; margin: 0 auto"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -445,6 +454,9 @@
 <script src="{{asset('plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
 <!-- ChartJS -->
 <script src="{{asset('plugins/chart.js/Chart.min.js')}}"></script>
+<script src="{{asset('js/canvasjs.min.js')}}"></script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
 @include('includes.data-table')
 <!-- AdminLTE App -->
 <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
@@ -453,6 +465,70 @@
 
 
   <script>
+
+google.charts.load("visualization", "1", { packages: ["corechart"] });
+
+function drawChart() {
+            // Define the chart to be drawn.
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Paiement');
+            data.addColumn('number', 'Percentage');
+            data.addRows([
+               ['Espèces', 39.0],
+               ['Airtel Money', 11.0],
+               ['Bon d\'achat', 3.0],
+               ['Cartes', 32.0],
+               ['MTN MoMo', 12.0],
+               ['Bon de réduction', 2.0]
+            ]);
+               
+            // Set chart options
+            var options = {
+               'title':'Méthode de paiement',
+               'width':550,
+               'height':400,
+               pieHole: 0.6,
+               is3D:true,
+               slices: {  
+                1: {offset: 0.2},
+                3: {offset: 0.3}                  
+                }
+            };
+
+            // Instantiate and draw the chart.
+            var chart = new google.visualization.PieChart(document.getElementById('container'));
+            chart.draw(data, options);
+         }
+
+function drawChartAchat() {
+            // Define the chart to be drawn.
+            var a_data = new google.visualization.DataTable();
+            a_data.addColumn('string', 'Achat');
+            a_data.addColumn('number', 'Percentage');
+            a_data.addRows([
+               ['Courses', 27],
+               ['Drive', 14],
+               ['Livraison', 59],
+            ]);
+               
+            // Set chart options
+            var a_options = {
+               'title':'Méthode d\'achat',
+               'width':550,
+               'height':400,
+               pieHole: 0.6,
+              
+            };
+
+            // Instantiate and draw the chart.
+            var chart_achat = new google.visualization.PieChart(document.getElementById('container_achat'));
+            chart_achat.draw(a_data, a_options);
+         }
+         google.charts.setOnLoadCallback(drawChart);
+         google.charts.setOnLoadCallback(drawChartAchat);
+
+    
+
       var areaChartData = {
       labels  : ['8h', '9h', '10h', '11h', '12h', '13h', '14h','15h','16h','17h','18h','19h','20h'],
       datasets: [
@@ -530,24 +606,7 @@
     })
 
 
-    var barCanvas = $('#barChart2').get(0).getContext('2d')
-    var barData = $.extend(true, {}, chartData)
-    var temp10 = chartData.datasets[0]
-    var temp11 = chartData.datasets[1]
-    barData.datasets[0] = temp11
-    barData.datasets[1] = temp10
-
-    var barOptions = {
-      responsive              : true,
-      maintainAspectRatio     : false,
-      datasetFill             : false
-    }
-
-    new Chart(barCanvas, {
-      type: 'bar',
-      data: barData,
-      options: barOptions
-    })
+    
 
 
     // Panier moyen
@@ -614,6 +673,10 @@
     //- DONUT CHART -
     //-------------
     // Get context with jQuery - using jQuery's .get() method.
+
+
+
+
     var donutChartCanvas = $('#donutChart').get(0).getContext('2d')
     var donutData        = {
       labels: [
