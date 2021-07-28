@@ -332,129 +332,63 @@
 
             </div>
             <div class="tab-pane fade" id="custom-tab4" role="tabpanel" aria-labelledby="custom-tabs-one-settings-tab">
-               <div class="container">
-                    <div class="row">
-                          <div class="col-md-4 col-sm-12">
-                                <div class="card card-primary">
-                                    <div class="card-header">
-                                        <h5 class="card-title">Nouveaux clients</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <span class="text-primary font-weight-bold text-lg-center" style="font-size: 2rem">678</span> <span style="font-size: 1rem; float: right;" class="text-danger text-sm-right">(-16%)</span>
-                                    </div>
-                                    <div class="card-footer">
-                                        <span class="text-primary" style="font-size: 0.6rem">Nouveaux client sur les 30 derniers jours</span>
-                                    </div>
-                                </div>
-                          </div>
-                          <div class="col-md-4 col-sm-12">
-                            <div class="card card-primary">
-                                <div class="card-header">
-                                    <h5 class="card-title">Total Clients actifs</h5>
-                                </div>
-                                <div class="card-body">
-                                    <span class="text-primary font-weight-bold text-lg-center" style="font-size: 2rem">8690</span> <span style="font-size: 1rem; float: right;" class="text-primary text-sm-right">(+8%)</span>
-                                </div>
-                                <div class="card-footer">
-                                    <span class="text-primary" style="font-size: 0.6rem">De vos clients ont effectué au moins un achat lors des derniers 60 jours</span>
-                                </div>
-                            </div>
-                      </div>
-                      <div class="col-md-4 col-sm-12">
-                        <div class="card card-primary">
-                            <div class="card-header">
-                                <h5 class="card-title">Clients inactifs</h5>
-                            </div>
-                            <div class="card-body">
-                                <span class="text-primary font-weight-bold text-lg-center" style="font-size: 2rem">416</span> <span style="font-size: 1rem; float: right;" class="text-primary text-sm-right">(+8%)</span>
-                            </div>
-                            <div class="card-footer">
-                                <span class="text-primary" style="font-size: 0.6rem"> De vos clients n’ont effectué aucun achat depuis 60 jours</span>
-                            </div>
-                        </div>
+                <div class="p-0 pt-1">
+                    <ul style="display: flex; justify-content:space-around;" class="nav nav-tabs content-submenu" id="custom-tabs-avis-subtab" role="tablist">
+                      <li class="nav-item">
+                        <a class="nav-link active" id="custom-tabs-avis-jour-tab" data-toggle="pill" href="#custom-tabs-avis-jour" role="tab" aria-controls="custom-tabs-jour" aria-selected="true">Le jour</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-avis-semaine-tab" data-toggle="pill" href="#custom-tabs-avis-semaine" role="tab" aria-controls="custom-tabs-semaine" aria-selected="false">La semaine</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-avis-mois-tab" data-toggle="pill" href="#custom-tabs-avis-mois" role="tab" aria-controls="custom-tabs-avis-mois" aria-selected="false">Le mois</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link" id="custom-tabs-avis-annee-tab" data-toggle="pill" href="#custom-tabs-avis-annee" role="tab" aria-controls="custom-tabs-avis-annee" aria-selected="false">L'année</a>
+                      </li>
+                    </ul>
                   </div>
-
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12">
-                            <div class="">
-                                <h6 class="text-center">Pyramide des âges</h6>
-                                <div class="">
-                                  <div class="chart">
-                                    <canvas id="stackedBarChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-                                  </div>
+                  <div class="tab-content" id="custom-tabs-avis-two-tabContent">
+                    <div class="tab-pane fade show active" id="custom-tabs-avis-jour" role="tabpanel" aria-labelledby="custom-tabs-avis-jour">
+                        <div class="container p-3 m-3 mt-0">
+                            <div class="row">
+                                <div class="col-md-2"></div>
+                                <div class="col-md-8 col-sm-12">
+                                    <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Ajourd'hui <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
+                                    <div class="pt-2">
+                                        <div class="container">
+                                            <div>
+                                                <div id = "vpemp" style="width: auto; height:auto">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <!-- /.card-body -->
-                              </div>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <div class="">
-                                <h6 class="text-center"></h6>
-                                <div class="">
-                                  <canvas id="donutChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-                                </div>
-                                <!-- /.card-body -->
-                              </div>
+                            </div>
+                            
                         </div>
                     </div>
-               </div>
+                    <div class="tab-pane fade" id="custom-tabs-avis-semaine" role="tabpanel" aria-labelledby="custom-tabs-avis-semaine">
+                        <div class="container">
+                           
+                        </div>
+                     </div>
+                     <div class="tab-pane fade" id="custom-tabs-avis-mois" role="tabpanel" aria-labelledby="custom-tabs-avis-mois">
+                        <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">Juillet <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
+                        
+                     </div>
+                     <div class="tab-pane fade" id="custom-tabs-avis-annee" role="tabpanel" aria-labelledby="custom-tabs-avis-annee">
+                        <button class="btn btn-primary btn-block btn-sm" style="border-radius: 1rem">2021 <span style="float: right"><i class="far fa-calendar-alt"></i></span></button>
+                        
+                     </div>
+                  </div>
+                 
             </div>
             <div class="tab-pane fade" id="custom-tab5" role="tabpanel" aria-labelledby="custom-tabs-fichier-tab">
 
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12">
-                            <table class="table table-hover table-sm data-table">
-                                <thead>
-                                      <tr>
-                                          <th></th>
-                                          <th>Ref.</th>
-                                          <th>Client</th>
-                                      </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>OdileX</td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>AbdelY</td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>DavidZ</td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>Clement E</td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>Jesus B</td>
-                                    </tr>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td>Blessing E</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="col-md-6 col-sm-12">
-                            <div class="container">
-                                <div style="min-height: 40vh" class="card bg-light">
-                            </div>
-
-                            </div>
-                        </div>
+                    <div class="">
+                        GESTION DES POINTS DE FIDELITE
                     </div>
-                </div>
              </div>
           </div>
         </div>
@@ -482,6 +416,25 @@
   <script>
 
 google.charts.load("visualization", "1", { packages: ["corechart"] });
+
+function drawChartvp() {
+            // Define the chart to be drawn.
+            var datavp = google.visualization.arrayToDataTable([
+                ['Employe', 'Vente de la période', 'Vente de la période précédente'],
+               ['Pierrette',  60,      90],
+               ['Audrey',  80,      40],
+               ['Sylvain',  70,      60],
+               ['Denis',  50,       90],
+               
+            ]);
+
+            var options = {title: 'En milliers de francs CFA'}; 
+
+            // Instantiate and draw the chart.
+            var chartvp = new google.visualization.BarChart(document.getElementById('vpemp'));
+            chartvp.draw(datavp, options);
+         }
+         google.charts.setOnLoadCallback(drawChartvp);
 
 function drawChart() {
             // Define the chart to be drawn.
@@ -692,335 +645,12 @@ function drawChartAchat() {
 
 
 
-    var donutChartCanvas = $('#donutChart').get(0).getContext('2d')
-    var donutData        = {
-      labels: [
-          'moins de 1 achat par mois',
-          'entre 1 a 2 achats par mois',
-          'plus de 2 achats par mois'
-      ],
-      datasets: [
-        {
-          data: [47,39,14],
-          backgroundColor : ['#ff2600', '#61d836', '#246bb4'],
-        }
-      ]
-    }
-    var donutOptions     = {
-      maintainAspectRatio : false,
-      responsive : true,
-    }
-    //Create pie or douhnut chart
-    // You can switch between pie and douhnut using the method below.
-    new Chart(donutChartCanvas, {
-      type: 'doughnut',
-      data: donutData,
-      options: donutOptions
-    })
 
     //---------------------
     //- STACKED BAR CHART -
     //---------------------
-    var pyramideData = {
-      labels  : ['<21ans','21 à 35ans', '36 à 45ans', '46 à 55ans', '>55ans'],
-      datasets: [
-        {
-          label               : 'Homme',
-          backgroundColor     : '#56c1ff',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [35, 89, 40, 72, 68]
-        },
-        {
-          label               : 'Femme',
-          backgroundColor     : '#ff95ca',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [56, 61, 37, 85, 45]
-        },
-      ]
-    }
+    
 
-    var stackedBarChartCanvas = $('#stackedBarChart').get(0).getContext('2d')
-    var stackedBarChartData = $.extend(true, {}, pyramideData)
-
-    var stackedBarChartOptions = {
-      responsive              : true,
-      maintainAspectRatio     : false,
-      plugins:{
-          title:{
-              display:true,
-              text:'Pyramide des ages'
-          },
-      },
-      scales: {
-        xAxes: [{
-          stacked: true,
-        }],
-        yAxes: [{
-          stacked: true
-        }]
-      }
-    }
-
-    new Chart(stackedBarChartCanvas, {
-      type: 'bar',
-      data: stackedBarChartData,
-      options: stackedBarChartOptions
-    });
-
-    //Avis et Notation
-
-    var jourAvisData = {
-      labels  : ['8h','9h', '10h', '11h', '12h','13h','14h','15h','16h','17h','18h','19h','20h'],
-      datasets: [
-        {
-          label               : '1/5',
-          backgroundColor     : '#de1312',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [3, 9, 4, 7, 6,3,4,5,3,8,1,2,1]
-        },
-        {
-          label               : '2/5',
-          backgroundColor     : '#ff8213',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [2, 3, 1, 2, 2,4,1,0,7,3,4,3,2]
-        },
-        {
-          label               : '3/5',
-          backgroundColor     : '#ffb726',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [1, 4, 3, 2, 2,4,1,2,3,5,3,1,2]
-        },
-        {
-          label               : '4/5',
-          backgroundColor     : '#99f529',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [3, 3, 2, 1, 1,1,4,2,0,2,1,2,1]
-        },
-        {
-          label               : '5/5',
-          backgroundColor     : '#0ad2ff',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [1, 2, 4, 3, 2,1,5,2,3,6,2,2,5]
-        },
-      ]
-    }
-
-    var jourStackedBarChartCanvas = $('#avisJourStackedBarChart').get(0).getContext('2d')
-    var jourStackedBarChartData = $.extend(true, {}, jourAvisData)
-
-    var jourStackedBarChartOptions = {
-      responsive              : true,
-      maintainAspectRatio     : false,
-
-      scales: {
-        xAxes: [{
-          stacked: true,
-        }],
-        yAxes: [{
-          stacked: true
-        }]
-      }
-    }
-
-    new Chart(jourStackedBarChartCanvas, {
-      type: 'bar',
-      data: jourStackedBarChartData,
-      options: jourStackedBarChartOptions
-    });
-
-    // Avis par semaine
-    var semaineAvisData = {
-      labels  : ['Lundi','Mardi', 'Mercredi', 'Jeudi', 'Vendredi','Samedi','Dimanche'],
-      datasets: [
-        {
-          label               : '1/5',
-          backgroundColor     : '#de1312',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [16,13,14,15,23,18,21]
-        },
-        {
-          label               : '2/5',
-          backgroundColor     : '#ff8213',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [12, 23, 11, 22, 12,14,22]
-        },
-        {
-          label               : '3/5',
-          backgroundColor     : '#ffb726',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [14,21,12,23,35,23,11]
-        },
-        {
-          label               : '4/5',
-          backgroundColor     : '#99f529',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [13, 23, 22, 21, 11,21,14]
-        },
-        {
-          label               : '5/5',
-          backgroundColor     : '#0ad2ff',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [12,15,22,23,16,12,22]
-        },
-      ]
-    }
-
-    var semaineStackedBarChartCanvas = $('#avisSemaineStackedBarChart').get(0).getContext('2d')
-    var semaineStackedBarChartData = $.extend(true, {}, semaineAvisData)
-
-    var semaineStackedBarChartOptions = {
-      responsive              : true,
-      maintainAspectRatio     : false,
-
-      scales: {
-        xAxes: [{
-          stacked: true,
-        }],
-        yAxes: [{
-          stacked: true
-        }]
-      }
-    }
-
-    new Chart(semaineStackedBarChartCanvas, {
-      type: 'bar',
-      data: semaineStackedBarChartData,
-      options: semaineStackedBarChartOptions
-    });
-
-    // Avis du mois
-
-    var anneeAvisData = {
-      labels  : ['Janvier','Fevrier', 'Mars', 'Avril', 'Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'],
-      datasets: [
-        {
-          label               : '1/5',
-          backgroundColor     : '#de1312',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [33, 29, 24, 17, 26,23,14,25,33,18,31,12]
-        },
-        {
-          label               : '2/5',
-          backgroundColor     : '#ff8213',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [32, 23, 11, 32, 22,14,31,30,27,33,24,23]
-        },
-        {
-          label               : '3/5',
-          backgroundColor     : '#ffb726',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [31, 34, 33, 22, 32,24,31,32,23,35,23,31]
-        },
-        {
-          label               : '4/5',
-          backgroundColor     : '#99f529',
-          borderColor         : 'rgba(210, 214, 222, 1)',
-          pointRadius         : false,
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [23, 13, 32, 21,31,34,22,33,32,21,23,31]
-        },
-        {
-          label               : '5/5',
-          backgroundColor     : '#0ad2ff',
-          borderColor         : 'rgba(60,141,188,0.8)',
-          pointRadius          : false,
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [22, 34, 33, 32,21,35,22,33,26,32,22,35]
-        },
-      ]
-    }
-
-    var anneeStackedBarChartCanvas = $('#avisAnneeStackedBarChart').get(0).getContext('2d')
-    var anneeStackedBarChartData = $.extend(true, {}, anneeAvisData)
-
-
-
-    new Chart(anneeStackedBarChartCanvas, {
-      type: 'bar',
-      data: anneeStackedBarChartData,
-      options: jourStackedBarChartOptions
-    });
 
     //---Avis ----
 
