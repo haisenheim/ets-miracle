@@ -14,7 +14,6 @@
         <style>
             body{
                 background: #f9faf9;
-                background: -webkit-gradient(to right, #ccc444, #40e0d0,#4fd345);
                 background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6);
             }
 

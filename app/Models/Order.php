@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     //
+    protected $guarded = [];
+    
     public function client()
     {
         return $this->belongsTo('App\Models\Client');
@@ -20,5 +22,9 @@ class Order extends Model
     public function lignes()
     {
         return $this->hasMany('App\Models\OrderLine');
+    }
+
+    public function user(){
+        return $this->belongsTo('App\Models\User');
     }
 }

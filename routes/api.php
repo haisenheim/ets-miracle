@@ -17,3 +17,17 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
+    Route::post('/login', 'UserController@login');
+    Route::post('/register', 'UserController@register');
+	Route::post('/client/create','ClientController@store');//->middleware('auth:api');
+	Route::get('/clients','ClientController@index');//->middleware('auth:api');
+});
+
+Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
+    Route::get('/orders', 'OrderController@index');
+    Route::post('/orders', 'OrderController@create');
+    Route::get('/order/{token}', 'OrderController@get');
+   });
+
