@@ -50,9 +50,8 @@ class UserController extends Controller
 	public function register(Request $request)
 	{
  		 $validator = Validator::make($request->all(), [
-			'name' => 'required',
+			'last_name' => 'required',
 			'phone' => 'required|unique:users',
-			'password' => 'required',
 		]);
 		if ($validator->fails()) {
 			return response()->json([
@@ -61,17 +60,16 @@ class UserController extends Controller
 			], 401);
 		}
 		$input = $request->all();
-		$input['password'] = bcrypt($input['password']);
+		$input['password'] = bcrypt('1234');
         $input['token'] = sha1(date('Yhimds'));
         $credentials = request(['phone', 'password']);
 		$user = Client::create($input);
 		//$success['token'] = $user->createToken('appToken')->accessToken;
-        $token = auth('api')->attempt($credentials);
+        $token = auth('api')->attempt([request('phone'),'1234']);
         return response()->json([
 			'success' => true,
 			'token' => $token,
 			'user' => $user
 		]);
 	}
-
 }
