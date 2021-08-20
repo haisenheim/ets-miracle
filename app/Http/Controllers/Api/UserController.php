@@ -65,7 +65,7 @@ class UserController extends Controller
         $credentials = request(['phone', 'password']);
 		$user = Client::create($input);
 		//$success['token'] = $user->createToken('appToken')->accessToken;
-        $token = auth('api')->attempt([request('phone'),'1234']);
+        $token = auth('api')->attempt(['phone'=>request('phone'),'password'=>'1234']);
         return response()->json([
 			'success' => true,
 			'token' => $token,
