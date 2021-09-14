@@ -40,6 +40,14 @@ class User extends Authenticatable implements JWTSubject
         return $this->first_name . "  ". $this->last_name;
     }
 
+    public function fournisseur(){
+       return $this->belongsTo('App\Models\Fournisseur');
+    }
+
+    public function role(){
+       return $this->belongsTo('App\Models\Role');
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();

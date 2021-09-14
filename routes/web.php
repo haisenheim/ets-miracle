@@ -39,6 +39,8 @@ Route::prefix('admin')
         Route::get('/compte', 'CompteController@index');
     });
 
+
+
 Route::prefix('marchand')
     ->namespace('Marchand')
     ->middleware(['auth','marchand'])
@@ -55,6 +57,25 @@ Route::prefix('marchand')
         Route::get('/compte/enable/{token}', 'CompteController@enable');
         Route::get('/compte/disable/{token}', 'CompteController@disable');
         Route::post('/comptes', 'CompteController@store');
+        Route::get('/rayon/{token}', 'ArticleController@getRayon');
+        Route::get('/sous-rayon/{token}', 'ArticleController@getSousRayon');
+
+        Route::post('/rayon', 'ArticleController@saveRayon');
+        Route::post('/sous-rayon', 'ArticleController@saveSousRayon');
+        Route::post('/article/save', 'ArticleController@save');
+
+        Route::post('/import-into-rayon', 'ArticleController@importIntoRayon');
+        Route::post('/import-into-sous-rayon', 'ArticleController@importIntoSousRayon');
+    });
+
+    Route::prefix('caissier')
+    ->namespace('Caissier')
+    ->middleware(['auth','caissier'])
+    ->name('caissier.')
+    ->group(function(){
+        Route::get('/dashboard','DashboardController');
+        Route::get('/ventes', 'VenteController@index');
+        Route::get('/litiges', 'FactureController@index');
     });
 
 

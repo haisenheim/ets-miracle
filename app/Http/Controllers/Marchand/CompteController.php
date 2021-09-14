@@ -53,7 +53,6 @@ class CompteController extends Controller
         $ud['token'] = sha1(auth()->user()->id . date('Yhmids'));
        // dd($ud);
         $user = User::create($ud);
-
         $request->session()->flash('success','Ok');
 
         return back();
@@ -74,7 +73,7 @@ class CompteController extends Controller
         //
     }
 
-    
+
 
     /**
      * Display the specified resource.

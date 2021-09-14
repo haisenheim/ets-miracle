@@ -40,9 +40,7 @@ class ClientController extends Controller
     public function create()
     {
         //
-        //$roles = Role::all();
-        $pays = Pay::all();
-        return view('Consultant/clients/create')->with(compact('pays'));
+        
     }
 
     /**

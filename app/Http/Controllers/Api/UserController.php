@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
@@ -36,6 +37,29 @@ class UserController extends Controller
 		]);
 	}
 
+    public function signin(){
+        $password = request('password');
+        $phone = request('phone');
+        $user = User::where(['phone',$phone])->first();
+        if($user){
+           if(Hash::check($password, $user->password)){
+                if($user->active && $user->role_id == 3){
+                    return response()->json([
+                        'token' => $user->token,
+                        'user'=>$user,
+                        'fournisseur'=>$user->fournisseur,
+                    ]);
+                }else{
+                    return response()->json(['error'=>'Compte utilisateur invalide'],401);
+                }
+           }else{
+               return response()->json(['error'=>'Mot de passe invalide'],401);
+           }
+        }else{
+            return response()->json(['error'=>'Utilisateur invalide'],401);
+        }
+    }
+
 	public function test(Request $request){
 		$headers = $request->headers;
 		dd($headers);
@@ -60,7 +84,7 @@ class UserController extends Controller
 			], 401);
 		}
 		$input = $request->all();
-		$input['password'] = bcrypt('1234');
+		$input['password'] = bcrypt(request('password'));
         $input['token'] = sha1(date('Yhimds'));
         $credentials = request(['phone', 'password']);
 		$user = Client::create($input);
