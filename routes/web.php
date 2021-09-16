@@ -20,7 +20,7 @@ Route::get('/', function () {
 });
 
 Route::get('/ip', function () {
-	dd(request());
+	//dd(request());
 });
 
 Auth::routes();
