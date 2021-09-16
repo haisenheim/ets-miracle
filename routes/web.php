@@ -18,6 +18,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
 	return view('auth/login');
 });
+
+Route::get('/ip', function () {
+	dd(request());
+});
+
 Auth::routes();
 Route::get('/logout', 'Auth\LoginController@logout')->name('logout');
 Route::get('/home', 'HomeController@index')->name('home');
@@ -37,6 +42,8 @@ Route::prefix('admin')
         Route::get('/litiges', 'LitigeController@index');
         Route::get('/rapports', 'RapportController@index');
         Route::get('/compte', 'CompteController@index');
+        Route::get('/compte/enable/{id}', 'CompteController@enable');
+        Route::get('/compte/disable/{id}', 'CompteController@disable');
     });
 
 
