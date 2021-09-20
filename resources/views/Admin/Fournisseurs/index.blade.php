@@ -31,6 +31,7 @@
                                 <th>NOM</th>
                                 <th>TELEPHONE</th>
                                 <th>EMAIL</th>
+                                <th>FAMILLE</th>
                             </tr>
                     </thead>
                     <tbody>
@@ -39,6 +40,7 @@
                                 <td><a href="/admin/fournisseur/{{ $fournisseur->id }}"> {{ $fournisseur->name }}</a></td>
                                 <td>{{ $fournisseur->phone }}</td>
                                 <td>{{ $fournisseur->email }}</td>
+                                <td>{{ $fournisseur->type?$fournisseur->type->name:'-' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

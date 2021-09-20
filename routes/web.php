@@ -46,6 +46,10 @@ Route::prefix('admin')
         Route::get('/compte/disable/{id}', 'CompteController@disable');
         Route::get('/fournisseur/reset', 'FournisseurController@reset');
         Route::get('/fournisseur/{id}', 'FournisseurController@show');
+        Route::post('/fournisseurs/update', 'FournisseurController@save');
+        Route::resource('/tfournisseurs', 'TfournisseurController');
+        Route::get('/tfournisseur/enable/{id}', 'TFournisseurController@enable');
+        Route::get('/tfournisseur/disable/{id}', 'TFournisseurController@disable');
     });
 
 

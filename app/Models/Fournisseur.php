@@ -27,7 +27,7 @@ class Fournisseur extends Model
     public function getPhotoAttribute(){
         $host = request()->getSchemeAndHttpHost();
 
-        $path = $host ."/img/fournisseurs/".$this->image;
+        $path = $host ."/img/".$this->image;
         return $this->image?$path:null;
     }
 

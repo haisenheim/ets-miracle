@@ -13,3 +13,7 @@ legend{
     padding: 5px;
     width: auto;
 }
+
+td>ul.list-inline{
+    margin-bottom: 0;
+}

@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ExtendedController;
+use App\Models\Category;
 use App\Models\Fournisseur;
+use App\Models\Tfournisseur;
 use App\User;
 use Illuminate\Http\Request;
 
-class FournisseurController extends Controller
+class FournisseurController extends ExtendedController
 {
     /**
      * Display a listing of the resource.
@@ -95,6 +98,19 @@ class FournisseurController extends Controller
         return back();
     }
 
+    public function save(){
+        $data = request()->except('image','_token');
+        $id = request()->id;
+        $image = request()->image;
+        if($image){
+            $path = $this->entityImgCreate($image,'fournisseurs',time());
+            $data['image'] = $path;
+        }
+        Fournisseur::updateOrCreate(['id'=>$id],$data);
+
+        return back();
+    }
+
     /**
      * Display the specified resource.
      *
@@ -105,8 +121,10 @@ class FournisseurController extends Controller
 	{
 		//$projet = Creance::where('token',$token)->first();
         $fournisseur = Fournisseur::find($id);
+        $types = Tfournisseur::all();
+        $categories = Category::all()->where('fournisseur_id',$id)->where('parent_id',0);
 
-		return view('/Admin/Fournisseurs/show')->with(compact('fournisseur'));
+		return view('/Admin/Fournisseurs/show')->with(compact('fournisseur','types','categories'));
 	}
 
 

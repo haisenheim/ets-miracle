@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Tfournisseur extends Model
 {
     //
+    protected $guarded = [];
 }

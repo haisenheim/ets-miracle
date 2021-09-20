@@ -28,7 +28,7 @@
 
             </div>
             <div class="">
-                <img src="{{ $fournisseur->photo }}" alt="" class="img-rounded">
+                <img src="{{ $fournisseur->photo }}" alt="" style="width: 240px; height:220px; object-fit:cover" height="172" class="img-rounded">
             </div>
             <div class="card">
                 <div class="card-body">
@@ -36,7 +36,36 @@
                     <h4><span class="label">TEL : </span><span class="value">{{ $fournisseur->phone }}</span></h4>
                     <h4><span class="label">EMAIL : </span><span class="value">{{ $fournisseur->email }}</span></h4>
                     <h4><span class="label">POURCENTAGE : </span><span class="value">{{ number_format($fournisseur->percent,0,',','.') }}%</span></h4>
+                    <h3> {{ $fournisseur->type?$fournisseur->type->name:'-' }} </h3>
 
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8 col-sm-12">
+            <div class="card card-light">
+                <div class="card-header">
+                    <h4 class="card-title">RAYONS</h4>
+                </div>
+                <div class="card-body">
+
+                    <ul id="tree1">
+                        @foreach($categories as $category)
+                            <li>
+                              <span><img src="{{ $category->photo }}" height="50" alt=""> </span>
+                              @if ($category->articles->count())
+                              <a href="#">{{ $category->name }} <span> ({{ $category->articles->count() }})</span></a>
+                              @else
+                              {{ $category->name }} <span> ({{ $category->articles->count() }})</span>
+                              @endif
+                                @if(count($category->children))
+                                    @include('includes.manageChild',['childs' => $category->children])
+                                @endif
+
+                            </li>
+                        @endforeach
+                    </ul>
+                    <link rel="stylesheet" href="{{asset('css/treeview.css')}}">
+                  <script src="/js/treeview.js"></script>
                 </div>
             </div>
         </div>
@@ -46,74 +75,51 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h4 class="modal-title">NOUVEAU FOURNISSEUR</h4>
+          <h4 class="modal-title">{{ $fournisseur->name }}</h4>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form method="POST" action="/admin/fournisseurs">
+        <form method="POST" enctype="multipart/form-data" action="/admin/fournisseurs/update">
         <div class="modal-body">
             @csrf
+            <input type="hidden" name="id" value="{{ $fournisseur->id }}">
           <div class="row">
               <div class="col-md-8 col-sm-12">
                   <div class="form-group">
-                      <input type="text" name="name" placeholder="Nom" class="form-control">
+                      <input type="text" name="name" value="{{ $fournisseur->name }}" placeholder="Nom" class="form-control">
                   </div>
               </div>
               <div class="col-md-4 col-sm-12">
                 <div class="form-group">
-                    <input type="text" name="percent" placeholder="Pourcentage" class="form-control">
+                    <input type="text" name="percent" value={{ $fournisseur->percent }} placeholder="Pourcentage" class="form-control">
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <input type="text" name="phone" placeholder="Telephone" class="form-control">
+                    <input type="text" name="phone" value={{ $fournisseur->phone }}  placeholder="Telephone" class="form-control">
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <input type="text" name="email" placeholder="email" class="form-control">
+                    <select name="type_id" required id="" class="form-control">
+                        <option value="">FAMILLE</option>
+                        @foreach ($types as $type)
+                            <option value="{{ $type->id }}">{{ $type->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <div class="col-md-12 col-sm-12">
                 <div class="form-group">
-                    <input type="text" name="address" placeholder="Adresse" class="form-control">
+                    <label for="image">PHOTO</label>
+                    <input type="file" class="form-control" name="image">
                 </div>
             </div>
           </div>
-          <fieldset>
-              <legend>Infos Admin</legend>
-              <div class="row">
-                <div class="col-md-6 col-sm-12">
-                    <div class="form-group">
-                        <input type="text" name="fn" required=true placeholder="Prenom" class="form-control">
-                    </div>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="form-group">
-                        <input type="text" name="ln" required=true placeholder="Nom" class="form-control">
-                    </div>
-                </div>
-                <div class="col-md-12 col-sm-12">
-                    <div class="form-group">
-                        <input type="text" name="user_phone" placeholder="Telephone" class="form-control">
-                    </div>
-                </div>
-                <div class="col-md-12 col-sm-12">
-                    <div class="form-group">
-                        <input type="text" name="user_email" placeholder="Email" required=true class="form-control">
-                    </div>
-                </div>
-                <div class="col-md-12 col-sm-12">
-                    <div class="form-group">
-                        <input type="text" name="password" required placeholder="Mot de passe" class="form-control">
-                    </div>
-                </div>
-              </div>
-          </fieldset>
         </div>
         <div class="modal-footer justify-content-between">
-          <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <button type="submit" class="btn btn-success btn-sm"> <i class="fa fa-save"></i> Enregistrer</button>
         </div>
         </form>
       </div>
@@ -122,6 +128,8 @@
     <!-- /.modal-dialog -->
   </div>
   <!-- /.modal -->
+  <link rel="stylesheet" href="{{asset('css/treeview.css')}}">
+<script src="{{asset('js/treeview.js')}}"></script>
   <style>
       .label{
           font-size: 0.8rem;

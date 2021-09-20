@@ -18,14 +18,10 @@
       <li class="nav-item">
         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
-
     </ul>
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
-
-
-
       <li class="nav-item">
         <p>
             <?php
@@ -124,6 +120,30 @@
                 Rapports
               </p>
             </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="nav-icon fas fa-cogs"></i>
+              <p>
+                Parametrage
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+
+              <li class="nav-item">
+                <a href="/admin/tfournisseurs" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Familles de fournisseurs</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/admin/domaines" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Domaines de formation</p>
+                </a>
+              </li>
+            </ul>
           </li>
           <li class="nav-item">
             <a href="/admin/compte" class="nav-link {{ $active==8?'active':'' }}">
