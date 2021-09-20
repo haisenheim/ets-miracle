@@ -58,7 +58,7 @@
                               {{ $category->name }} <span> ({{ $category->articles->count() }})</span>
                               @endif
                                 @if(count($category->children))
-                                    @include('includes.manageChild',['childs' => $category->children])
+                                    @include('includes.manageChildCat',['childs' => $category->children])
                                 @endif
 
                             </li>
