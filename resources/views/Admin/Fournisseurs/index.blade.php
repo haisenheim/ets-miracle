@@ -18,26 +18,27 @@
 @section('content')
   <div class="">
         <div class="card card-light">
-            <div class="card-body">
 
-                <table class="table table-bordered table-sm table-hover">
+            <div class="card-body">
+                <ul class="list-inline">
+                    <li class="list-inline-item">
+                        <button data-target="#addFournisseur" data-toggle="modal" class="btn btn-xs btn-info"><i class="fa fa-plus-circle" title="Ajouter un fournisseur"></i></button>
+                    </li>
+                </ul>
+                <table class="table table-bordered table-sm table-hover data-table">
                     <thead>
                           <tr>
                                 <th>NOM</th>
                                 <th>TELEPHONE</th>
                                 <th>EMAIL</th>
-                                <th>ADRESSE</th>
-                                <th> <button data-target="#addFournisseur" data-toggle="modal" class="btn btn-xs btn-info"><i class="fa fa-plus-circle" title="Ajouter un fournisseur"></i></button> </th>
-                            </tr>  
+                            </tr>
                     </thead>
                     <tbody>
                         @foreach ($fournisseurs as $fournisseur)
                             <tr>
-                                <td>{{ $fournisseur->name }}</td>
+                                <td><a href="admin/fournisseur/{{ $fournisseur->id }}"> {{ $fournisseur->name }}</a></td>
                                 <td>{{ $fournisseur->phone }}</td>
                                 <td>{{ $fournisseur->email }}</td>
-                                <td>{{ $fournisseur->address }}</td>
-                                <td></td>
                             </tr>
                         @endforeach
                     </tbody>

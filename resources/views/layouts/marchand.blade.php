@@ -3,7 +3,7 @@
 
 @include('includes.head')
 
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed sidebar-collapse">
     <?php
         $active = \Illuminate\Support\Facades\Session::get('active');
                 use Carbon\Carbon;
@@ -94,6 +94,17 @@
               </p>
             </a>
           </li>
+
+
+          <li class="nav-item">
+            <a href="/marchand/articles/categories" class="nav-link {{ $active==41?'active':'' }}">
+              <i class="nav-icon fas fa-th"></i>
+              <p>
+                Categories
+              </p>
+            </a>
+          </li>
+
           <li class="nav-item">
             <a href="/marchand/fidelite" class="nav-link {{ $active==5?'active':'' }}">
               <i class="nav-icon fas fa-columns"></i>
@@ -177,7 +188,7 @@
   </aside>
 
   <!-- Content Wrapper. Contains page content -->
-  <div style="background: #fff" class="content-wrapper">
+  <div style="background: rgba(255, 255, 255, 0.726)" class="content-wrapper">
     <!-- Content Header (Page header) -->
     <div class="content-header">
       <div class="container-fluid">

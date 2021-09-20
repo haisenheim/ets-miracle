@@ -8,10 +8,16 @@ class Article extends Model
 {
     //
     protected $guarded = [];
+    protected $table = "produits";
 
     public function fournisseur()
     {
         return $this->belongsTo('App\Models\Fournisseur');
+    }
+
+    public function category()
+    {
+        return $this->belongsTo('App\Models\Category');
     }
 
     public function rayon()
@@ -28,5 +34,7 @@ class Article extends Model
     {
         return $this->hasMany('App\Models\OrderLine');
     }
+
+
 
 }

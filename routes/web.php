@@ -55,6 +55,10 @@ Route::prefix('marchand')
     ->group(function(){
         Route::get('/dashboard','DashboardController');
         Route::get('/articles', 'ArticleController@index');
+        Route::get('/categories', 'ArticleController@getCategories');
+        Route::get('/category/{id}', 'ArticleController@getCategory');
+        Route::get('/articles/categories', 'ArticleController@showCategories');
+
         Route::get('/clients', 'ClientController@index');
         Route::get('/fidelite', 'FideliteController@index');
         Route::get('/ventes', 'VenteController@index');
