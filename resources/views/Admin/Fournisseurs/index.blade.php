@@ -36,7 +36,7 @@
                     <tbody>
                         @foreach ($fournisseurs as $fournisseur)
                             <tr>
-                                <td><a href="admin/fournisseur/{{ $fournisseur->id }}"> {{ $fournisseur->name }}</a></td>
+                                <td><a href="/admin/fournisseur/{{ $fournisseur->id }}"> {{ $fournisseur->name }}</a></td>
                                 <td>{{ $fournisseur->phone }}</td>
                                 <td>{{ $fournisseur->email }}</td>
                             </tr>

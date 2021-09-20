@@ -44,6 +44,8 @@ Route::prefix('admin')
         Route::get('/compte', 'CompteController@index');
         Route::get('/compte/enable/{id}', 'CompteController@enable');
         Route::get('/compte/disable/{id}', 'CompteController@disable');
+        Route::get('/fournisseur/reset', 'FournisseurController@reset');
+        Route::get('/fournisseur/{id}', 'FournisseurController@show');
     });
 
 
@@ -58,6 +60,7 @@ Route::prefix('marchand')
         Route::get('/categories', 'ArticleController@getCategories');
         Route::get('/category/{id}', 'ArticleController@getCategory');
         Route::get('/articles/categories', 'ArticleController@showCategories');
+
 
         Route::get('/clients', 'ClientController@index');
         Route::get('/fidelite', 'FideliteController@index');

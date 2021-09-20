@@ -21,6 +21,31 @@ class FournisseurController extends Controller
         return view('/Admin/Fournisseurs/index')->with(compact('fournisseurs'));
     }
 
+
+    public function reset(){
+        $fournisseurs = Fournisseur::all();
+        $i=1;
+        foreach($fournisseurs as $fournisseur){
+            $fournisseur->old_id = $fournisseur->id;
+            $fournisseur->id = $i;
+            $fournisseur->save();
+            $user = User::create([
+                'first_name'=>'Admin',
+                'last_name'=>$fournisseur->name,
+                'phone'=>$fournisseur->phone,
+                'address'=>$fournisseur->city,
+                'email'=>$fournisseur->email,
+                'role_id'=>2,
+                'fournisseur_id'=>$fournisseur->id,
+                'password'=>bcrypt('1234'),
+                'token'=>sha1($i . $fournisseur->old_id* $i)
+            ]);
+            $i++;
+        }
+
+        return back();
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -76,12 +101,12 @@ class FournisseurController extends Controller
      * @param  \App\Models\Projet  $projet
      * @return \Illuminate\Http\Response
      */
-	public function show($token)
+	public function show($id)
 	{
 		//$projet = Creance::where('token',$token)->first();
+        $fournisseur = Fournisseur::find($id);
 
-
-		return view('/Consultant/Creances/show')->with(compact('projet'));
+		return view('/Admin/Fournisseurs/show')->with(compact('fournisseur'));
 	}
 
 

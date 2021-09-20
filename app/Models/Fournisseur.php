@@ -24,6 +24,13 @@ class Fournisseur extends Model
         return $this->belongsTo('App\Models\Tfournisseur','type_id');
     }
 
+    public function getPhotoAttribute(){
+        $host = request()->getSchemeAndHttpHost();
+
+        $path = $host ."/img/fournisseurs/".$this->image;
+        return $this->image?$path:null;
+    }
+
 
 
 }
