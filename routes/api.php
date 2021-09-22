@@ -23,6 +23,7 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::post('/register', 'UserController@register');
 	Route::post('/client/create','ClientController@store');//->middleware('auth:api');
 	Route::get('/clients','ClientController@index');//->middleware('auth:api');
+    Route::get('/home','HomeController@index');
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {

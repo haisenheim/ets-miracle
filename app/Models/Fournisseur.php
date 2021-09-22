@@ -9,6 +9,7 @@ class Fournisseur extends Model
     //
     protected $guarded = ['id'];
     protected $table = "shops";
+    protected $appends =['photo'];
 
     public function articles()
     {
