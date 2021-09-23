@@ -11,10 +11,10 @@ class Fournisseur extends Model
     protected $table = "shops";
     protected $appends =['photo'];
 
-    public function articles()
+   /*  public function articles()
     {
         return $this->hasMany('App\Models\Article');
-    }
+    } */
 
     public function categories()
     {
