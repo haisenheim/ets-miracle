@@ -19,7 +19,7 @@ class FournisseurResource extends JsonResource
             'name' => $this->name,
             'photo'=>$this->photo,
             'percent'=>$this->percent,
-            'categories'=>CategoryListResource::collection($this->categories),
+            'categories'=>CategoryListResource::collection($this->categories->where('parent_id',0)),
             //'products'=>ProductResource::collection($this->articles),
         ];
     }
