@@ -20,6 +20,7 @@ class CategoryResource extends JsonResource
             'photo'=>$this->photo,
             'parent'=>new CategoryListResource($this->parent),
             'children'=>CategoryListResource::collection($this->children),
+            'products'=>ProductResource::collection($this->articles),
         ];
     }
 }
