@@ -24,6 +24,12 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
 	Route::post('/client/create','ClientController@store');//->middleware('auth:api');
 	Route::get('/clients','ClientController@index');//->middleware('auth:api');
     Route::get('/home','HomeController@index');
+    Route::get('/supermarches','FournisseurController@getSupermarches');
+    Route::get('/legumes','FournisseurController@getLegumes');
+    Route::get('/boucheries','FournisseurController@getBoucheries');
+    Route::get('/chambres','FournisseurController@getChambres');
+    Route::get('/fournisseur/{id}','FournisseurController@show');
+    Route::get('/category/{id}','FournisseurController@getCategory');
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
