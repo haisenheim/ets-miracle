@@ -16,6 +16,11 @@ class Fournisseur extends Model
         return $this->hasMany('App\Models\Article');
     }
 
+    public function categories()
+    {
+        return $this->hasMany('App\Models\Category');
+    }
+
     public function orders()
     {
         return $this->hasMany('App\Models\Order');
