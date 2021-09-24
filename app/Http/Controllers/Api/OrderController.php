@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 
 use App\Http\Controllers\Api\Controller;
+use App\Http\Resources\OrderResource;
 use App\Models\Carte;
 use App\Models\Order;
 use App\Models\OrderLine;
@@ -57,7 +58,7 @@ class OrderController extends Controller
           ]);
       }
 
-      return response()->json($order);
+      return response()->json(new OrderResource($order));
   }
 
   public function valider(){
@@ -65,9 +66,10 @@ class OrderController extends Controller
       $user = User::find($data['user_id']);
       $order = Order::find($data['id']);
       $order->montant = $data['montant'];
+      $order->montant_carte = $data['mt_carte'];
       $order->user_id = $data['user_id'];
-      $order->save();
 
+      $order->save();
       $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       if(!$cart){
           $cart = Carte::create([
@@ -77,13 +79,14 @@ class OrderController extends Controller
           ]);
       }
       $cart->montant = $cart->montant + 5*$order->montant/100;
+      $cart->montant = $cart->montant - $data['mt_carte'];
       $cart->save();
 
-      return response()->json($order);
+      return response()->json(new OrderResource($order));
   }
 
   public function getById($id){
-      return response()->json(Order::find($id));
+      return response()->json(new OrderResource(Order::find($id)));
   }
 
 
