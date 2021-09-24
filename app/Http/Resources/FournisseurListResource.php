@@ -18,6 +18,7 @@ class FournisseurListResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'photo'=>$this->photo,
+            'logo'=>$this->logo,
             'percent'=>$this->percent,
         ];
     }
