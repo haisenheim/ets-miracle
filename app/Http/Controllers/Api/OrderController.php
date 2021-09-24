@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\OrderResource;
+use App\Http\Resources\ProductResource;
+use App\Models\Article;
 use App\Models\Carte;
 use App\Models\Order;
 use App\Models\OrderLine;
+use App\Models\Product;
 use App\User;
 
 class OrderController extends Controller
@@ -57,7 +60,6 @@ class OrderController extends Controller
               'price'=>$lines[$i]['price'],
           ]);
       }
-
       return response()->json(new OrderResource($order));
   }
 
@@ -87,6 +89,14 @@ class OrderController extends Controller
 
   public function getById($id){
       return response()->json(new OrderResource(Order::find($id)));
+  }
+
+  public function getProductBySku($sku){
+      $product = Article::where('sku',$sku)->first();
+
+      $products = Article::all();
+
+      return response()->json(new ProductResource($products->random()));
   }
 
 
