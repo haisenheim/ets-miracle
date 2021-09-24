@@ -35,7 +35,7 @@
                     <h4><span class="label">VILLE : </span><span class="value">{{ $fournisseur->city }}</span></h4>
                     <h4><span class="label">TEL : </span><span class="value">{{ $fournisseur->phone }}</span></h4>
                     <h4><span class="label">EMAIL : </span><span class="value">{{ $fournisseur->email }}</span></h4>
-                    <h4><span class="label">POURCENTAGE : </span><span class="value">{{ number_format($fournisseur->percent,0,',','.') }}%</span></h4>
+                    <h4><span class="label">POURCENTAGE : </span><span class="value">{{ number_format($fournisseur->percent,2,',','.') }}%</span></h4>
                     <h3> {{ $fournisseur->type?$fournisseur->type->name:'-' }} </h3>
 
                 </div>
@@ -103,14 +103,20 @@
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <select name="type_id" required id="" class="form-control">
-                        <option value="">FAMILLE</option>
+                        <option value="{{ $fournisseur->type_id }}">{{ $fournisseur->type?$fournisseur->type->name:'FAMILLE' }}</option>
                         @foreach ($types as $type)
                             <option value="{{ $type->id }}">{{ $type->name }}</option>
                         @endforeach
                     </select>
                 </div>
             </div>
-            <div class="col-md-12 col-sm-12">
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label for="logo">LOGO</label>
+                    <input type="file" class="form-control" name="logo">
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label for="image">PHOTO</label>
                     <input type="file" class="form-control" name="image">

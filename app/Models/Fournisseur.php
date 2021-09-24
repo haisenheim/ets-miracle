@@ -37,6 +37,13 @@ class Fournisseur extends Model
         return $this->image?$path:null;
     }
 
+    public function getLogoAttribute(){
+        $host = request()->getSchemeAndHttpHost();
+
+        $path = $host ."/img/".$this->logo_uri;
+        return $this->logo_uri?$path:null;
+    }
+
 
 
 }

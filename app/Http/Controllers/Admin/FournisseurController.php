@@ -106,6 +106,12 @@ class FournisseurController extends ExtendedController
             $path = $this->entityImgCreate($image,'fournisseurs',time());
             $data['image'] = $path;
         }
+
+        $logo = request()->logo;
+        if($logo){
+            $path = $this->entityImgCreate($logo,'fournisseurs',sha1(time()));
+            $data['logo_uri'] = $path;
+        }
         Fournisseur::updateOrCreate(['id'=>$id],$data);
 
         return back();
