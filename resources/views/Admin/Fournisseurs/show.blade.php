@@ -27,6 +27,10 @@
                 </ul>
 
             </div>
+            <div style="margin:20px;" class="text-center">
+                <img src="{{ $fournisseur->logo }}" alt="" style="border-radius:50%; width: 100px; height:100px; object-fit:cover" height="172" class="img-rounded">
+            </div>
+
             <div class="">
                 <img src="{{ $fournisseur->photo }}" alt="" style="width: 240px; height:220px; object-fit:cover" height="172" class="img-rounded">
             </div>
