@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+
+use App\Http\Controllers\Api\Controller;
+use App\Models\Carte;
+use App\Models\Order;
+use App\Models\OrderLine;
+use App\User;
+
+class OrderController extends Controller
+{
+
+  protected $_user;
+
+  public function __construct()
+  {
+      $this->_user = User::where('token',request('token'))->first();
+  }
+
+  public function index(){
+	  $orders = Order::all()->where('user_id',auth('api')->user()->id)->where('fournisseur_id',$this->_user->fournisseur_id);
+	  return response()->json($orders);
+  }
+
+
+  public function get($token){
+    $order = Order::where('token',$token)->first();
+    $panier['order'] = ['name'=>$order->name];
+    foreach($order->lignes as $ligne){
+        $cart['article'] = $ligne->article?$ligne->article->name:'-';
+        $cart['quantity'] = $ligne->quantity;
+        $cart['pu'] = $ligne->price;
+        $panier['lignes'][] = $cart;
+    }
+
+    return response()->json($panier);
+  }
+
+  public function store(){
+      $data = request()->all();
+      $lines = $data['lines'];
+      $user_id = $data['user_id'];
+      $order = Order::create([
+          'client_id'=>$user_id,
+          'token'=>sha1(time().$user_id),
+          'name'=>time()
+      ]);
+
+      for($i=0;$i<count($lines);$i++){
+          OrderLine::create([
+              'article_id'=>$lines[$i]['product_id'],
+              'order_id'=>$order->id,
+              'quantity'=>$lines[$i]['quantity'],
+              'price'=>$lines[$i]['price'],
+          ]);
+      }
+
+      return response()->json($order);
+  }
+
+  public function valider(){
+      $data = request()->all();
+      $user = User::find($data['user_id']);
+      $order = Order::find($data['id']);
+      $order->montant = $data['montant'];
+      $order->user_id = $data['user_id'];
+      $order->save();
+
+      $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
+      if(!$cart){
+          $cart = Carte::create([
+              'fournisseur_id'=>$user->fournisseur_id,
+              'client_id'=>$order->client_id,
+              'token'=>sha1($order->client_id . time() . $user->fournisseur_id)
+          ]);
+      }
+      $cart->montant = $cart->montant + 5*$order->montant/100;
+      $cart->save();
+
+      return response()->json($order);
+  }
+
+  public function getById($id){
+      return response()->json(Order::find($id));
+  }
+
+
+}

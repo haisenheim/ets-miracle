@@ -45,13 +45,48 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-8 col-sm-12">
-            <div class="card card-light">
-                <div class="card-header">
-                    <h4 class="card-title">RAYONS</h4>
-                </div>
-                <div class="card-body">
 
+
+        <div class="col-md-8 col-sm-6">
+            <div class="card card-primary card-outline card-tabs">
+              <div class="card-header p-0 pt-1 border-bottom-0">
+                <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
+                  <li class="nav-item">
+                    <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" aria-selected="true">Cartes</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false">Rayons</a>
+                  </li>
+
+                </ul>
+              </div>
+              <div class="card-body">
+                <div class="tab-content" id="custom-tabs-three-tabContent">
+                  <div class="tab-pane fade show active" id="custom-tabs-three-home" role="tabpanel" aria-labelledby="custom-tabs-three-home-tab">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm table-hover data-table">
+                            <thead>
+                                <tr>
+                                    <th>Porteur</th>
+                                    <th>Fournisseur</th>
+                                    <th>Creation</th>
+                                    <th>Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($fournisseur->cartes as $carte)
+                                    <tr>
+                                        <td>{{ $carte->client?$carte->client->name:'-' }}</td>
+                                        <td>{{ $carte->fournisseur?$carte->fournisseur->name:'-' }}</td>
+                                        <td>{{ date_format($carte->client->name,'d/m/Y H:i:s') }}</td>
+                                        <td>{{ number_format($carte->montant,2,',','.') }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="custom-tabs-three-profile" role="tabpanel" aria-labelledby="custom-tabs-three-profile-tab">
                     <ul id="tree1">
                         @foreach($categories as $category)
                             <li>
@@ -70,9 +105,13 @@
                     </ul>
                     <link rel="stylesheet" href="{{asset('css/treeview.css')}}">
                   <script src="/js/treeview.js"></script>
+                  </div>
+
                 </div>
+              </div>
+              <!-- /.card -->
             </div>
-        </div>
+          </div>
   </div>
 
   <div class="modal fade" id="editFournisseur">

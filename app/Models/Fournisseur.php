@@ -26,6 +26,10 @@ class Fournisseur extends Model
         return $this->hasMany('App\Models\Order');
     }
 
+    public function cartes(){
+        return $this->hasMany('App\Models\Carte');
+    }
+
     public function type(){
         return $this->belongsTo('App\Models\Tfournisseur','type_id');
     }
