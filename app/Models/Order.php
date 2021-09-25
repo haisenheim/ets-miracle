@@ -8,7 +8,7 @@ class Order extends Model
 {
     //
     protected $guarded = [];
-    
+
     public function client()
     {
         return $this->belongsTo('App\Models\Client');
@@ -25,6 +25,6 @@ class Order extends Model
     }
 
     public function user(){
-        return $this->belongsTo('App\Models\User');
+        return $this->belongsTo('App\User');
     }
 }
