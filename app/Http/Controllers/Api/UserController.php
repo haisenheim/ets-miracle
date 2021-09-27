@@ -42,9 +42,10 @@ class UserController extends Controller
         $password = request('password');
         $phone = request('phone');
         $credentials = request(['phone', 'password']);
-        dd($credentials);
 
-        $user = User::where(['phone',$phone])->first();
+
+        $user = User::where('phone',$phone)->first();
+        //dd($user);
 
         if($user){
            if(Hash::check($password, $user->password)){
