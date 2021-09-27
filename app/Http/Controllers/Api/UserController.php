@@ -45,7 +45,7 @@ class UserController extends Controller
 
 
         $user = User::where('phone',$phone)->first();
-        dd($user);
+        //dd($user);
 
         if($user){
            if(Hash::check($password, $user->password)){
