@@ -38,9 +38,11 @@ class UserController extends Controller
 	}
 
     public function connecter(){
-        dd(request());
+
         $password = request('password');
         $phone = request('phone');
+        $credentials = request(['phone', 'password']);
+        dd($credentials);
 
         $user = User::where(['phone',$phone])->first();
 
