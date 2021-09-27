@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\FournisseurListResource;
 use App\Http\Resources\FournisseurResource;
 use App\Http\Resources\UserResource;
 use App\Models\Client;
@@ -54,7 +55,7 @@ class UserController extends Controller
                     return response()->json([
                         'token' => $user->token,
                         'user'=> new UserResource($user),
-                        'fournisseur'=>new FournisseurResource($user->fournisseur),
+                        'fournisseur'=>new FournisseurListResource($user->fournisseur),
                     ]);
                 }else{
                     return response()->json(['error'=>'Compte utilisateur invalide'],401);
