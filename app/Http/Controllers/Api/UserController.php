@@ -44,7 +44,7 @@ class UserController extends Controller
         $credentials = request(['phone', 'password']);
 
 
-        $user = User::where('phone',$phone)->first();
+        $user = User::where('phone','044392998')->first();
         //dd($user);
 
         if($user){
