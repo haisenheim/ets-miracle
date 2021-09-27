@@ -37,7 +37,7 @@ class UserController extends Controller
 		]);
 	}
 
-    public function signin(){
+    public function connecter(){
         $password = request('password');
         $phone = request('phone');
         $user = User::where(['phone',$phone])->first();
