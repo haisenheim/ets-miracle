@@ -68,7 +68,8 @@
                                 <tbody>
                                     @foreach ($first->articles as $article )
                                         <tr>
-                                            <td><img src="http://{{ $article->photo }}" height="75" alt=""></td>
+                                            <td></td>
+                                            {{-- <td><img src="http://{{ $article->photo }}" height="75" alt=""></td> --}}
                                             <td>{{ $article->sku }}</td>
                                             <td>{{ $article->name }}</td>
                                             <td>{{ number_format($article->price,0,',','.') }}</td>

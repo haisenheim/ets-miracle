@@ -30,9 +30,22 @@ class ImportIntoCategory implements ToModel
     {
         if(in_array($row[0],$this->skus)){
             $article = Article::where('sku',$row[0])->where('category_id',$this->category->id)->first();
+
             $article->price = is_numeric($row[2])?$row[2]:0;
+            $article->id;
             $article->user_id = auth()->user()->fournisseur_id;
-           return $article->save();
+            $article->save();
+
+           return $article;
+          /* return new Article([
+              'id'=>$article->id,
+              'name'=>$article->name,
+               'sku'=>$row[0],
+               'category_id'=>$this->category->id,
+               'price'=>is_numeric($row[2])?$row[2]:0,
+               'user_id' => auth()->user()->fournisseur_id,
+               'image'=>$article->image,
+           ]); */
 
         }else{
             return new Article([

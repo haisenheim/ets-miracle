@@ -19,6 +19,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
+    Route::post('/sigin', 'UserController@sigin');
     Route::post('/login', 'UserController@login');
     Route::post('/register', 'UserController@register');
 	Route::post('/client/create','ClientController@store');//->middleware('auth:api');
