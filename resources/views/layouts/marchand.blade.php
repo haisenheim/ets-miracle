@@ -86,23 +86,40 @@
               </p>
             </a>
           </li>
+
+
+
+
+
           <li class="nav-item">
-            <a href="/marchand/articles" class="nav-link {{ $active==4?'active':'' }}">
+            <a href="#" class="nav-link {{ $active==4?'active':'' }}">
               <i class="nav-icon fas fa-th"></i>
               <p>
                 Articles
+                <i class="fas fa-angle-left right"></i>
               </p>
             </a>
-          </li>
+            <ul class="nav nav-treeview">
 
-
-          <li class="nav-item">
-            <a href="/marchand/articles/categories" class="nav-link {{ $active==41?'active':'' }}">
-              <i class="nav-icon fas fa-th"></i>
-              <p>
-                Categories
-              </p>
-            </a>
+              <li class="nav-item">
+                <a href="/marchand/categories" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Categories</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/marchand/promos" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Promotions</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="/marchand/articles/list" class="nav-link">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Liste</p>
+                </a>
+              </li>
+            </ul>
           </li>
 
           <li class="nav-item">

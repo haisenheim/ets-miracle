@@ -20,7 +20,7 @@ Route::get('/', function () {
 });
 
 Route::get('/ip', function () {
-	//dd(request());
+	dd(request());
 });
 
 Auth::routes();
@@ -61,10 +61,15 @@ Route::prefix('marchand')
     ->group(function(){
         Route::get('/dashboard','DashboardController');
         Route::get('/articles', 'ArticleController@index');
+        Route::get('/articles/list', 'ArticleController@getAll');
         Route::get('/categories', 'ArticleController@getCategories');
         Route::get('/category/{id}', 'ArticleController@getCategory');
         Route::get('/articles/categories', 'ArticleController@showCategories');
-
+        Route::get('/promos', 'ArticleController@getPromotions');
+        Route::get('/promo/enable/{token}', 'ArticleController@enablePromo');
+        Route::get('/promo/disable/{token}', 'ArticleController@disablePromo');
+        Route::post('/promo/save', 'ArticleController@savePromo');
+        Route::get('/promo/add/{id}', 'ArticleController@storePromotion');
 
         Route::get('/clients', 'ClientController@index');
         Route::get('/fidelite', 'FideliteController@index');
@@ -78,9 +83,12 @@ Route::prefix('marchand')
         Route::get('/rayon/{token}', 'ArticleController@getRayon');
         Route::get('/sous-rayon/{token}', 'ArticleController@getSousRayon');
 
-        Route::post('/rayon', 'ArticleController@saveRayon');
+        Route::post('/category', 'ArticleController@saveCategory');
+
         Route::post('/sous-rayon', 'ArticleController@saveSousRayon');
         Route::post('/article/save', 'ArticleController@save');
+
+        Route::post('/category/import', 'ArticleController@importIntoCategory');
 
         Route::post('/import-into-rayon', 'ArticleController@importIntoRayon');
         Route::post('/import-into-sous-rayon', 'ArticleController@importIntoSousRayon');

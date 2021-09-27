@@ -9,6 +9,7 @@ class Article extends Model
     //
     protected $guarded = [];
     protected $table = "produits";
+    public $timestamps = false;
 
     public function fournisseur()
     {
@@ -33,6 +34,10 @@ class Article extends Model
     public function lignes()
     {
         return $this->hasMany('App\Models\OrderLine');
+    }
+
+    public function promotion(){
+        return $this->hasOne('App\Models\Promotion');
     }
 
 

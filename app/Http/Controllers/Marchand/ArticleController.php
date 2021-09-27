@@ -4,14 +4,17 @@ namespace App\Http\Controllers\Marchand;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ExtendedController;
+use App\Imports\ImportIntoCategory;
 use App\Imports\ImportIntoRayon;
 use App\Imports\ImportIntoSousRayon;
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\Promotion;
 use App\Models\Rayon;
 use App\Models\Sousrayon;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Str;
 
 class ArticleController extends ExtendedController
 {
@@ -25,6 +28,22 @@ class ArticleController extends ExtendedController
         //
         $rayons = Rayon::all()->where('fournisseur_id',auth()->user()->fournisseur_id);
         return view('/Marchand/Articles/rayons')->with(compact('rayons'));
+    }
+
+    public function getAll()
+    {
+        //
+        $articles = collect();
+        $categories = Category::all()->where('fournisseur_id',auth()->user()->fournisseur_id);
+        foreach($categories as $cat){
+            if($cat->articles->count()){
+                $cat->articles->each(function($item) use($articles) {
+                    $articles->add($item);
+                });
+
+            }
+        }
+        return view('/Marchand/Articles/all')->with(compact('articles'));
     }
 
 
@@ -50,6 +69,17 @@ class ArticleController extends ExtendedController
         return response()->json($data);
     }
 
+    public function saveCategory(){
+        $data = request()->except('_token','photo');
+        $data['fournisseur_id'] = auth()->user()->fournisseur_id;
+        $data['slug'] = Str::slug($data['name']);
+        $data['is_active'] = 1;
+        $data['language_id'] = 1;
+        $data['image'] = $this->entityImgCreate(request('photo'),'categories',date('HismdYW'));
+        Category::create($data);
+        return back();
+    }
+
     public function getCategories(){
        $categories = Category::all()->where('parent_id',0);
        /* $data = [];
@@ -68,6 +98,7 @@ class ArticleController extends ExtendedController
        }
        //echo count($data);
        //return response()->json($data);
+       //dd($categories);
        return view('/Marchand/Articles/categories')->with(compact('categories','first'));
     }
 
@@ -116,7 +147,43 @@ class ArticleController extends ExtendedController
     return $organized_pages;
     }
 
-    public function getCategory($id){
+    public function getPromotions(){
+        $promotions = Promotion::all()->where('fournisseur_id',auth()->user()->fournisseur_id);
+        return view('/Marchand/Articles/promotions')->with(compact('promotions'));
+    }
+
+    public function enablePromo($token){
+       $promo= Promotion::where('token',$token)->first();
+        $promo->active = 1;
+        $promo->save();
+        return back();
+    }
+
+    public function disablePromo($token){
+        $promo= Promotion::where('token',$token)->first();
+         $promo->active = 0;
+         $promo->save();
+         return back();
+     }
+
+     public function savePromo(){
+        $promo= Promotion::find(request()->id);
+         $promo->price = request()->price;
+         $promo->save();
+         return back();
+     }
+
+     public function storePromotion($id){
+        $data['fournisseur_id'] = auth()->user()->fournisseur_id;
+        $data['article_id'] = $id;
+        $data['token'] = sha1(time() . $id);
+        Promotion::create($data);
+         return back();
+     }
+
+
+
+     public function getCategory($id){
         $first = Category::find($id);
         //dd($first->articles);
         $categories = Category::all()->where('parent_id',0);
@@ -193,6 +260,12 @@ class ArticleController extends ExtendedController
 
     public function importIntoSousRayon($id){
         Excel::import(new ImportIntoSousRayon($id), request()->file('file_to_upload'));
+        return back()->with('success', 'Excel Imported.');
+    }
+
+    public function importIntoCategory(){
+        $id = request('category_id');
+        Excel::import(new ImportIntoCategory($id), request()->file('file_to_upload'));
         return back()->with('success', 'Excel Imported.');
     }
 
