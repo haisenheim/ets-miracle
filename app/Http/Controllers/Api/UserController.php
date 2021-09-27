@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\FournisseurResource;
+use App\Http\Resources\UserResource;
 use App\Models\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -41,8 +43,7 @@ class UserController extends Controller
 
         $password = request('password');
         $phone = request('phone');
-        $credentials = request(['phone', 'password']);
-
+        //$credentials = request(['phone', 'password']);
 
         $user = User::where('phone',$phone)->first();
         //dd($user);
@@ -52,8 +53,8 @@ class UserController extends Controller
                 if($user->active && $user->role_id == 3){
                     return response()->json([
                         'token' => $user->token,
-                        'user'=>$user,
-                        'fournisseur'=>$user->fournisseur,
+                        'user'=> new UserResource($user),
+                        'fournisseur'=>new FournisseurResource($user->fournisseur),
                     ]);
                 }else{
                     return response()->json(['error'=>'Compte utilisateur invalide'],401);
