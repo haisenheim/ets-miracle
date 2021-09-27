@@ -40,7 +40,9 @@ class UserController extends Controller
     public function connecter(){
         $password = request('password');
         $phone = request('phone');
+
         $user = User::where(['phone',$phone])->first();
+        dd($user);
         if($user){
            if(Hash::check($password, $user->password)){
                 if($user->active && $user->role_id == 3){
