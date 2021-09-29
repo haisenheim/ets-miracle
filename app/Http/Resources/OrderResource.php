@@ -17,8 +17,8 @@ class OrderResource extends JsonResource
         return [
             'id' => $this->id,
             'fournisseur'=>new FournisseurListResource($this->fournisseur),
-            'owner'=>$this->client,
-            'caissier'=>$this->user,
+            'owner'=>new UserResource($this->client),
+            'caissier'=>new UserResource($this->user),
             'total'=>$this->total,
             'lines'=>OrderLineResource::collection($this->lignes),
         ];

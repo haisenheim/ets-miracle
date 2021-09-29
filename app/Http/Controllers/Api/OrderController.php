@@ -88,7 +88,7 @@ class OrderController extends Controller
   }
 
   public function getById($id){
-      return response()->json(new OrderResource(Order::find($id)));
+      return response()->json(new OrderResource(Order::find(rand(1,15))));
   }
 
   public function getProductBySku($sku){
