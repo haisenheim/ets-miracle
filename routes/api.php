@@ -31,7 +31,7 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::get('/chambres','FournisseurController@getChambres');
     Route::get('/fournisseur/{id}','FournisseurController@show');
     Route::get('/category/{id}','FournisseurController@getCategory');
-    Route::get('/order/{id}','OrderController@getById');
+    Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
     Route::post('/order','OrderController@store');
     Route::post('/valider','OrderController@valider');
     Route::get('/product/{sku}','OrderController@getProductBySku');

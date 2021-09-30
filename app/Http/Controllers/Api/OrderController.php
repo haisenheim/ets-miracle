@@ -38,7 +38,6 @@ class OrderController extends Controller
         $cart['pu'] = $ligne->price;
         $panier['lignes'][] = $cart;
     }
-
     return response()->json($panier);
   }
 
@@ -87,8 +86,19 @@ class OrderController extends Controller
       return response()->json(new OrderResource($order));
   }
 
-  public function getById($id){
-      return response()->json(new OrderResource(Order::find(rand(1,15))));
+  public function getById($id, $fournisseur_id){
+     $order = Order::find(rand(1,15));
+    $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$order->client_id)->first();
+
+    if(!$cart){
+        $cart = Carte::create([
+            'fournisseur_id'=>$fournisseur_id,
+            'client_id'=>$order->client_id,
+            'token'=>sha1($order->client_id . time() . $fournisseur_id)
+        ]);
+    }
+       return response()->json(['order'=>new OrderResource($order),'carte'=>])
+      //return response()->json(new OrderResource(Order::find(rand(1,15))));
   }
 
   public function getProductBySku($sku){
