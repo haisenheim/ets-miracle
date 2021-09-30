@@ -66,7 +66,7 @@ class OrderController extends Controller
   public function save(){
       $data = request();
       $order = Order::find($data['id']);
-      $user = User::find($data['id']);
+      $user = User::find($data['user_id']);
       $order->user_id = $user->id;
       $order->montant = $data['montant'];
       $order->ticket = $data['ticket'];
