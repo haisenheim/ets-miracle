@@ -26,6 +26,11 @@ class Fournisseur extends Model
         return $this->hasMany('App\Models\Order');
     }
 
+    public function promotions()
+    {
+        return $this->hasMany('App\Models\Promotion');
+    }
+
     public function cartes(){
         return $this->hasMany('App\Models\Carte');
     }
@@ -47,7 +52,5 @@ class Fournisseur extends Model
         $path = $host ."/img/".$this->logo_uri;
         return $this->logo_uri?$path:null;
     }
-
-
 
 }
