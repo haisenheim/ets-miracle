@@ -68,7 +68,6 @@
                             <thead>
                                 <tr>
                                     <th>Porteur</th>
-                                    <th>Fournisseur</th>
                                     <th>Creation</th>
                                     <th>Montant</th>
                                 </tr>
@@ -77,7 +76,6 @@
                                 @foreach ($fournisseur->cartes as $carte)
                                     <tr>
                                         <td>{{ $carte->client?$carte->client->name:'-' }}</td>
-                                        <td>{{ $carte->fournisseur?$carte->fournisseur->name:'-' }}</td>
                                         <td>{{ date_format($carte->created_at,'d/m/Y H:i:s') }}</td>
                                         <td>{{ number_format($carte->montant,2,',','.') }}</td>
                                     </tr>
