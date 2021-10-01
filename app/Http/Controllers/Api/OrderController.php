@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\CarteResource;
+use App\Http\Resources\OrderListResource;
 use App\Http\Resources\OrderResource;
 use App\Http\Resources\ProductResource;
 use App\Models\Article;
@@ -117,7 +118,7 @@ class OrderController extends Controller
             'token'=>sha1($order->client_id . time() . $fournisseur_id)
         ]);
     }
-       return response()->json(['order'=>new OrderResource($order),'carte'=>new CarteResource($cart)]);
+       return response()->json(['order'=>new OrderListResource($order),'carte'=>new CarteResource($cart)]);
       //return response()->json(new OrderResource(Order::find(rand(1,15))));
   }
 
