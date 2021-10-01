@@ -65,8 +65,9 @@ class OrderController extends Controller
 
   public function save(){
       $data = request()->all();
-     return response()->json($data,401);
+     //return response()->json($data,401);
       $order = Order::find($data['id']);
+      return response()->json($order,401);
       $user = User::find($data['user_id']);
       $order->user_id = $user->id;
       $order->montant = $data['montant'];
