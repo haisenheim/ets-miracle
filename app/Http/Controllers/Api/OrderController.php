@@ -72,7 +72,7 @@ class OrderController extends Controller
       $order->user_id = $user->id;
       $order->montant = $data['montant'];
       $order->ticket = $data['ticket'];
-      $order->mt_carte = $data['mt_cash'];
+      $order->montant_carte = $data['mt_cash'];
       $order->save();
       return response()->json($order,401);
       $carte = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
