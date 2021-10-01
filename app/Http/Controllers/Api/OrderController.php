@@ -73,8 +73,9 @@ class OrderController extends Controller
       $order->montant = $data['montant'];
       $order->ticket = $data['ticket'];
       $order->montant_carte = $data['mt_cash'];
+      $order->fournisseur_id = $user->fournisseur_id;
       $order->save();
-      return response()->json($order,401);
+      //return response()->json($order,401);
       $carte = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       $carte->montant = $carte->montant - $data['mt_cash'] + $data['montant'] * $user->fournisseur->percent/100;
       $carte->save();
