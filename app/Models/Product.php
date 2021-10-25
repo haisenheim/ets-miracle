@@ -9,19 +9,10 @@ class Product extends Model
     //
     protected $guarded = [];
 
-    public function fournisseur()
-    {
-        return $this->belongsTo('App\Models\Fournisseur');
-    }
+   protected $table = 'product';
 
-    public function rayon()
-    {
-        return $this->belongsTo('App\Models\Rayon');
-    }
-
-    public function lignes()
-    {
-        return $this->hasMany('App\Models\OrderLine');
-    }
+   public function media(){
+       return $this->hasOne('App\Models\Media','module_id');
+   }
 
 }

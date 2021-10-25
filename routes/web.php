@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Article;
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +23,19 @@ Route::get('/', function () {
 
 Route::get('/ip', function () {
 	dd(request());
+});
+
+Route::get('/articles/normalize', function () {
+	$articles = Article::all();
+    foreach($articles as $article){
+        if($article->price==0){
+            $article->is_active = 0;
+        }else{
+            $article->is_active = 1;
+        }
+        $article->save();
+    }
+    return back();
 });
 
 Auth::routes();
@@ -84,6 +99,10 @@ Route::prefix('marchand')
         Route::get('/sous-rayon/{token}', 'ArticleController@getSousRayon');
 
         Route::post('/category', 'ArticleController@saveCategory');
+        Route::post('/category/update', 'ArticleController@updateCategory');
+
+        Route::get('/categories/grid', 'ArticleController@showGridCategories');
+        Route::get('/article/{sku}','ArticleController@show');
 
         Route::post('/sous-rayon', 'ArticleController@saveSousRayon');
         Route::post('/article/save', 'ArticleController@save');

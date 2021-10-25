@@ -19,8 +19,19 @@
   <div class="container-fluid">
         <div class="row">
             <div class="col-md-4 col-sm-12">
-                <a href="#" data-toggle="modal" data-target="#new" class="btn btn-xs btn-success"><i class="fa fa-plus"></i> Creer un rayon</a>
+
                 <div class="card">
+                    <div class="card-header">
+                        <a href="#" data-toggle="modal" data-target="#new" class="btn btn-xs btn-success"><i class="fa fa-plus"></i> Creer un rayon</a>
+                        <ul style="float: right;" class="pull-right list-inline">
+                            <li class="list-inline-item">
+                                <a class="btn btn-sm text-primary" href="#"><i class="fa fa-list"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a class="btn btn-sm" href="/marchand/categories/grid"><i class="fa fa-th"></i></a>
+                            </li>
+                        </ul>
+                    </div>
                     <div class="card-body">
                         <div class="">
                           <ul id="tree1">
@@ -52,7 +63,7 @@
             <div class="col-md-8 col-sm-12">
                 <div class="card">
                     <div class="card-header">
-                        <h3 class="card-title">{{ $first->name }}</h3>
+                        <h3 class="card-title">{{ $first?$first->name:'Aucun produit' }}</h3>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -66,15 +77,18 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @if ($first)
+
                                     @foreach ($first->articles as $article )
                                         <tr>
-                                            <td></td>
+                                            <td class="td-img" data-src="{{ $article->photo }}"><img src="" height="50" alt=""></td>
                                             {{-- <td><img src="http://{{ $article->photo }}" height="75" alt=""></td> --}}
                                             <td>{{ $article->sku }}</td>
-                                            <td>{{ $article->name }}</td>
+                                            <td><a href="/marchand/article/{{ $article->sku }}">{{ $article->name }} </a></td>
                                             <td>{{ number_format($article->price,0,',','.') }}</td>
                                         </tr>
                                     @endforeach
+                                    @endif
                                 </tbody>
                             </table>
                         </div>
@@ -199,6 +213,13 @@
     </div>
     <!-- /.modal-dialog -->
 </div>
+
+<script>
+    $('.td-img').each(function(){
+        var src = $(this).data('src');
+        $(this).find('img').eq(0).prop('src', src);
+    });
+</script>
 
 <script>
     $('.btn-add').click(function(){

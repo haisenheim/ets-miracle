@@ -40,6 +40,16 @@ class Article extends Model
         return $this->hasOne('App\Models\Promotion');
     }
 
-
+    public function getPhotoAttribute(){
+        $artv = ArticleView::find($this->id);
+        //dd($artv);
+        $host = request()->getSchemeAndHttpHost();
+        if($artv)
+            //$path = $host ."/img/uploads/".$artv->image;
+            $path = "http://nyota-app.com/storage/tmp/uploads/".$artv->image;
+        else
+            $path = '';
+        return $path;
+    }
 
 }

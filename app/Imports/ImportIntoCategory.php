@@ -50,11 +50,12 @@ class ImportIntoCategory implements ToModel
         }else{
             return new Article([
                 //
-                'sku'=>$row[0],
-                'name'=>$row[1],
+                'sku'=>$row[0]?$row[0]:'--',
+                'name'=>$row[1]?$row[1]:'-',
                 'price'=>is_numeric($row[2])?$row[2]:0,
                 'category_id'=>$this->category->id,
                 'user_id'=>auth()->user()->fournisseur_id,
+                'is_active'=>is_numeric($row[2])?1:0,
                 'image'=>''
             ]);
         }

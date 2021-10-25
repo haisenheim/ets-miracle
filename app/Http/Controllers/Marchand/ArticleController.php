@@ -80,6 +80,27 @@ class ArticleController extends ExtendedController
         return back();
     }
 
+    public function updateCategory(){
+        $data = request()->except('_token','photo');
+        $cat = Category::find(request('id'));
+        $cat->slug = Str::slug($data['name']);
+        $cat->is_active = 1;
+        $cat->language_id = 1;
+        if(request('photo')){
+            $cat->image = $this->entityImgCreate(request('photo'),'categories',date('HismdYW'));
+        }
+        $cat->save();
+        return back();
+    }
+
+
+
+    public function showGridCategories(){
+        $categories = Category::all()->where('fournisseur_id',auth()->user()->fournisseur_id);
+
+        return view('/Marchand/Articles/categories_gridview')->with(compact('categories'));
+    }
+
     public function getCategories(){
        $categories = Category::all()->where('parent_id',0);
        /* $data = [];
@@ -271,14 +292,6 @@ class ArticleController extends ExtendedController
 
 
 
-
-
-
-
-
-
-
-
     /**
      * Show the form for creating a new resource.
      *
@@ -306,12 +319,10 @@ class ArticleController extends ExtendedController
      * @param  \App\Models\Projet  $projet
      * @return \Illuminate\Http\Response
      */
-	public function show($token)
+	public function show($sku)
 	{
-		//$projet = Creance::where('token',$token)->first();
-
-
-		return view('/Consultant/Creances/show')->with(compact('projet'));
+        $article = Article::where('sku',$sku)->first();
+		return view('/Marchand/Articles/show')->with(compact('article'));
 	}
 
 

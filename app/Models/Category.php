@@ -26,7 +26,7 @@ class Category extends Model
         return $this->children;
     }
 
-    
+
 
     public function parent(){
         return $this->belongsTo('App\Models\Category','parent_id');
@@ -34,7 +34,7 @@ class Category extends Model
 
     public function getPhotoAttribute(){
         $host = request()->getSchemeAndHttpHost();
-        $path = $host ."/img/category_images/".$this->image;
+        $path = $host ."/img/".$this->image;
         return $path;
     }
 }
