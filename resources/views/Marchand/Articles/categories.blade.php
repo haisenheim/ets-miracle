@@ -215,10 +215,23 @@
 </div>
 
 <script>
-    $('.td-img').each(function(){
+    $(document).ready(function(){
+        loadImg();
+    });
+
+    $('.page-link').click(function(){
+        loadImg();
+    });
+    function loadImg(){
+        $('.td-img').each(function(){
         var src = $(this).data('src');
         $(this).find('img').eq(0).prop('src', src);
-    });
+        });
+    };
+   /*  $('.td-img').each(function(){
+        var src = $(this).data('src');
+        $(this).find('img').eq(0).prop('src', src);
+    }); */
 </script>
 
 <script>

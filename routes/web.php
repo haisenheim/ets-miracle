@@ -100,9 +100,11 @@ Route::prefix('marchand')
 
         Route::post('/category', 'ArticleController@saveCategory');
         Route::post('/category/update', 'ArticleController@updateCategory');
+        Route::post('/update/article', 'ArticleController@updateArticle');
 
         Route::get('/categories/grid', 'ArticleController@showGridCategories');
         Route::get('/article/{sku}','ArticleController@show');
+        Route::get('/article/publish/{id}/{val}','ArticleController@publish');
 
         Route::post('/sous-rayon', 'ArticleController@saveSousRayon');
         Route::post('/article/save', 'ArticleController@save');

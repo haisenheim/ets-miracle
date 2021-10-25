@@ -93,6 +93,26 @@ class ArticleController extends ExtendedController
         return back();
     }
 
+    public function updateArticle(){
+        $data = request()->except('_token','photo');
+        if(request('photo')){
+            $data['image'] = $this->entityPhotoCreate(request('photo'),'uploads',time().$data['id']);
+        }
+       // dd($data);
+
+        Article::updateOrCreate(['id'=>request('id')],$data);
+        return back();
+    }
+
+    public function publish($id,$val){
+       // $id = request('id');
+        //$val=request('val');
+        $article = Article::find($id);
+        $article->is_active = $val;
+        $article->save();
+        return response()->json('ok');
+    }
+
 
 
     public function showGridCategories(){

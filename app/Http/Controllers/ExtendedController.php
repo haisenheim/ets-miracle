@@ -32,6 +32,27 @@ class ExtendedController extends Controller
 		return null;
 	}
 
+    protected function entityPhotoCreate($file,$entity,$name_without_extension){
+
+		$ext = $file->getClientOriginalExtension();
+		$arr_ext = $this->authExtensions();
+
+		if (!file_exists(public_path('img') . '/'.$entity)) {
+			mkdir(public_path('img') . '/'.$entity);
+		}
+		if(in_array($ext,$arr_ext)) {
+			$name_with_extension = $name_without_extension . '.' . $ext;
+			if (file_exists(public_path('img') . '/' . $entity . '/' . $name_with_extension)) {
+				unlink(public_path('img') . '/' . $entity . '/' . $name_with_extension);
+			}
+			$imageUri = $name_with_extension;
+			$file->move(public_path('img/' . $entity), $name_with_extension);
+			return $imageUri;
+		}
+
+		return null;
+	}
+
 	protected function entityDocumentCreate($file,$entity,$name_without_extension){
 
 		$ext = $file->getClientOriginalExtension();

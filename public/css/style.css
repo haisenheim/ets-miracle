@@ -17,3 +17,7 @@ legend{
 td>ul.list-inline{
     margin-bottom: 0;
 }
+
+.pull-right{
+    float: right;
+}
