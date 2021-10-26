@@ -76,7 +76,7 @@
                 <div class="row form-group">
                     <div class="col-md-12">
                         <label for="photo">Photo</label>
-                        <input type="file" required id="photo" name="photo" class="form-control" placeholder="Nom du rayon">
+                        <input type="file" id="photo" name="photo" class="form-control" placeholder="Nom du rayon">
                     </div>
                 </div>
 
