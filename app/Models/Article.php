@@ -41,14 +41,12 @@ class Article extends Model
     }
 
     public function getPhotoAttribute(){
-        $artv = ArticleView::find($this->id);
+        //$artv = ArticleView::find($this->id);
         //dd($artv);
         $host = request()->getSchemeAndHttpHost();
-        if($artv)
-            //$path = $host ."/img/uploads/".$artv->image;
-            $path = "http://nyota-app.com/storage/tmp/uploads/".$artv->image;
-        else
-            $path = '';
+            $path = "http://nyota-app.com/storage/tmp/uploads/".$this->image;
+
+        
         return $path;
     }
 
