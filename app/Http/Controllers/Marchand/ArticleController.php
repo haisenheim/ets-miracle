@@ -84,6 +84,7 @@ class ArticleController extends ExtendedController
         $data = request()->except('_token','photo');
         $cat = Category::find(request('id'));
         $cat->slug = Str::slug($data['name']);
+        $cat->name = $data['name'];
         $cat->is_active = 1;
         $cat->language_id = 1;
         if(request('photo')){
