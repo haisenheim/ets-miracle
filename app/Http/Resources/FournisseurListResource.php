@@ -20,6 +20,7 @@ class FournisseurListResource extends JsonResource
             'photo'=>$this->photo,
             'logo'=>$this->logo,
             'percent'=>$this->percent,
+            'lists_count'=>$this->lists->where('user_id')
         ];
     }
 }

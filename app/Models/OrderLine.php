@@ -12,4 +12,8 @@ class OrderLine extends Model
     public function article(){
        return $this->belongsTo('App\Models\Article');
     }
+
+    public function order(){
+        return $this->belongsTo('App\Models\Order');
+     }
 }

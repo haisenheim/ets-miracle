@@ -35,4 +35,9 @@ class Client extends Authenticatable implements JWTSubject
         return [];
     }
 
+    public function listes()
+    {
+        return $this->hasMany('App\Models\ListeCourse');
+    }
+
 }
