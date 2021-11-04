@@ -20,6 +20,11 @@ class Client extends Authenticatable implements JWTSubject
         return $this->hasMany('App\Models\Order');
     }
 
+    public function listes()
+    {
+        return $this->hasMany('App\Models\ListeCourse','client_id');
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();
@@ -33,11 +38,6 @@ class Client extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims()
     {
         return [];
-    }
-
-    public function listes()
-    {
-        return $this->hasMany('App\Models\ListeCourse');
     }
 
 }

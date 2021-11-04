@@ -17,7 +17,7 @@ class ListeListResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'fournisseur_id'=>new FournisseurListResource($this->fournisseur),
+            'fournisseur'=>new FournisseurListResource($this->fournisseur),
         ];
     }
 }
