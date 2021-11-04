@@ -24,8 +24,8 @@ class HomeController extends Controller
   public function index(){
       $token = request()->user_token;
       $user = Client::where('token',$token)->first();
-      dd($token);
-      $listes = ListeListResource::collection($user->listes);
+      //dd($token);
+      $listes = $user?ListeListResource::collection($user->listes):[];
 	  $supermaches = FournisseurListResource::collection(Fournisseur::where('type_id',1)->get());
       $legumes = FournisseurListResource::collection(Fournisseur::where('type_id',2)->get());
       $boucheries = FournisseurListResource::collection(Fournisseur::where('type_id',3)->get());
