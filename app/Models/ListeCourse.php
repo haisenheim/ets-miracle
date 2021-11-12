@@ -8,6 +8,7 @@ class ListeCourse extends Model
 {
     //
     protected $guarded = [];
+    protected $table = 'listes_courses';
 
     public function client()
     {
