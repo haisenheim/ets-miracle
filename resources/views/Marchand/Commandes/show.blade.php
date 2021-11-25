@@ -20,8 +20,8 @@
 
 @section('content')
 
-    <div style="padding-top: 30px" class="container">
-        <div class="">
+    <div style="padding-top: 30px; background:#eee; display:flex;justify-content:center" class="container">
+        <div  class="">
 
             <!-- Main content -->
             <div class="invoice p-3 mb-3">
