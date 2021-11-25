@@ -125,9 +125,15 @@ class OrderController extends Controller
   public function getProductBySku($sku){
       $product = Article::where('sku',$sku)->first();
 
-      $products = Article::all();
+      //$products = Article::all();
 
-      return response()->json(new ProductResource($products->random()));
+
+      //return response()->json(new ProductResource($products->random()));
+      if($product){
+          return response()->json(new ProductResource($product));
+      }else{
+        return response()->json(['message'=>"Aucun produit correspondant au code scanne",405]);
+      }
   }
 
 
