@@ -27,4 +27,10 @@ class Order extends Model
     public function user(){
         return $this->belongsTo('App\User');
     }
+
+    public function getTotalAttribute(){
+        return $this->lignes->reduce(function($carry, $item){
+            return $carry + $item->montant;
+        });
+    }
 }

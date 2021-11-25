@@ -16,4 +16,9 @@ class OrderLine extends Model
     public function order(){
         return $this->belongsTo('App\Models\Order');
      }
+
+     public function getMontantAttribute(){
+       return $this->price * $this->quantity;
+
+     }
 }
