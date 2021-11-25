@@ -132,7 +132,7 @@ class OrderController extends Controller
       if($product){
           return response()->json(new ProductResource($product));
       }else{
-        return response()->json(['message'=>"Aucun produit correspondant au code scanne",405]);
+        return response()->json(['message'=>"Aucun produit correspondant au code scanne"],405);
       }
   }
 
