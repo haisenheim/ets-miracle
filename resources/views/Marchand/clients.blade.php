@@ -2,6 +2,7 @@
 @extends('layouts.marchand')
 
 
+
 @section('content')
   <div class="container-fluid">
     <div class="">

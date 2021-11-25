@@ -86,6 +86,10 @@ Route::prefix('marchand')
         Route::post('/promo/save', 'ArticleController@savePromo');
         Route::get('/promo/add/{id}', 'ArticleController@storePromotion');
 
+
+        Route::get('/commandes', 'CommandeController@index');
+        Route::get('/commandes/{token}', 'CommandeController@show');
+
         Route::get('/clients', 'ClientController@index');
         Route::get('/fidelite', 'FideliteController@index');
         Route::get('/ventes', 'VenteController@index');
