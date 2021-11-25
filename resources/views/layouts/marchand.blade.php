@@ -53,14 +53,12 @@
 
       <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">{{ $uxxx->fournisseur?Str::upper($uxxx->fournisseur->name):'INCONNU' }}</h3>
       <p style="text-align:center;">
-        <a style="color:#fff; font-size:1rem;" href="/logout">Se déconnecter</a>
+        <a style="color:#fff; font-size:0.7rem;" href="/logout">Se déconnecter</a>
       </p>
 
       <!-- Sidebar Menu -->
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
 
           <li class="nav-item">
             <a href="/marchand/dashboard" class="nav-link {{ $active==1?'active':'' }}">
@@ -79,12 +77,32 @@
             </a>
           </li>
           <li class="nav-item">
-            <a href="/marchand/clients" class="nav-link {{ $active==3?'active':'' }}">
+            <a href="#" class="nav-link {{ $active==3?'active':'' }}">
               <i class="nav-icon fas fa-users"></i>
               <p>
                 Clients
               </p>
             </a>
+            <ul class="nav nav-treeview">
+                <li class="nav-item">
+                  <a href="/marchand/commandes" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Commandes</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Historique</p>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a href="/marchand/clients" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>Etats</p>
+                  </a>
+                </li>
+              </ul>
           </li>
 
 
