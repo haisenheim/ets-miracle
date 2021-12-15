@@ -91,8 +91,8 @@ class OrderController extends Controller
       $order->montant_carte = $data['mt_carte'];
       $order->user_id = $data['user_id'];
       $order->fournisseur_id = $user->fournisseur_id;
-
       $order->save();
+
       $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       if(!$cart){
           $cart = Carte::create([
@@ -109,7 +109,7 @@ class OrderController extends Controller
   }
 
   public function getById($id, $fournisseur_id){
-     $order = Order::find(rand(1,15));
+     $order = Order::find($id);
     $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$order->client_id)->first();
 
     if(!$cart){
