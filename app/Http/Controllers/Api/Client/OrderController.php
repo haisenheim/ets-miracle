@@ -1,17 +1,15 @@
 <?php
 
 namespace App\Http\Controllers\Api\Client;
-
-
 use App\Http\Controllers\Api\Controller;
 use App\Models\Order;
 use App\User;
+
 
 class OrderController extends Controller
 {
 
   protected $_user;
-
   public function __construct()
   {
       $this->_user = User::where('token',request('token'))->first();

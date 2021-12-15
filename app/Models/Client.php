@@ -25,6 +25,10 @@ class Client extends Authenticatable implements JWTSubject
         return $this->hasMany('App\Models\ListeCourse','client_id');
     }
 
+    public function getNameAttribute(){
+        return $this->first_name . "  ". $this->last_name;
+    }
+
     public function getJWTIdentifier()
     {
         return $this->getKey();
