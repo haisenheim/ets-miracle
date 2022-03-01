@@ -174,5 +174,9 @@ class OrderController extends Controller
       }
   }
 
+  public function getProvisionByClientId($client_id){
+    $lignes = ProvisionLine::all()->where('client_id',$client_id);
+    return response()->json($lignes);
+  }
 
 }

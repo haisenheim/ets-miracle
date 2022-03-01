@@ -37,6 +37,8 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::get('/product/{sku}','OrderController@getProductBySku');
     Route::post('/caissier/order','OrderController@save');
 
+    Route::get('/provisions/{client_id}','OrderController@getProvisionByClientId');
+
     //Provisons
     Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
 });
