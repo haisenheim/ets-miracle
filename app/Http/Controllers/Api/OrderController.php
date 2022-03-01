@@ -13,6 +13,8 @@ use App\Models\Carte;
 use App\Models\Order;
 use App\Models\OrderLine;
 use App\Models\Product;
+use App\Models\Provision;
+use App\Models\ProvisionLine;
 use App\User;
 
 class OrderController extends Controller
@@ -52,6 +54,7 @@ class OrderController extends Controller
           'token'=>sha1(time().$user_id),
           'name'=>time()
       ]);
+
 
       for($i=0;$i<count($lines);$i++){
           OrderLine::create([
@@ -93,6 +96,8 @@ class OrderController extends Controller
       $order->fournisseur_id = $user->fournisseur_id;
       $order->save();
 
+
+
       $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       if(!$cart){
           $cart = Carte::create([
@@ -105,6 +110,38 @@ class OrderController extends Controller
       $cart->montant = $cart->montant - $data['mt_carte'];
       $cart->save();
 
+      $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('user_id',$data['user_id'])->first();
+      $lignes = $order->lignes;
+      if($provision){
+        $plines = $provision->lignes;
+        foreach($plines as $pligne){
+            $exist = false;
+            foreach($lignes as $ligne){
+                if($pligne->article_id == $ligne->article_id){
+                    $exit = true;
+                }
+            }
+            if($exist){
+                $pligne->available = true;
+                $pligne->save();
+            }
+        }
+      }else{
+          $provision = Provision::create([
+              'client_id'=>$order->client_id,
+              'fournisseur_id'=>$user->fournisseur_id,
+              'token'=>sha1(date('Yhmsi').$order->client_id)
+          ]);
+
+          foreach($lignes as $ligne){
+            ProvisionLine::create([
+                'client_id'=>$order->client_id,
+                'fournisseur_id'=>$user->fournisseur_id,
+                'provision_id'=>$provision->id,
+                'article_id'=>$ligne->article_id
+            ]);
+          }
+      }
       return response()->json(new OrderResource($order));
   }
 

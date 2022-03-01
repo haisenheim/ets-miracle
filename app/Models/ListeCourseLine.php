@@ -8,6 +8,7 @@ class ListeCourseLine extends Model
 {
     //
     protected $guarded = ['id'];
+    protected $table = 'listes_courses_lines';
 
     public function article(){
        return $this->belongsTo('App\Models\Article');

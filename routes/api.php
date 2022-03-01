@@ -36,6 +36,9 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::post('/valider','OrderController@valider');
     Route::get('/product/{sku}','OrderController@getProductBySku');
     Route::post('/caissier/order','OrderController@save');
+
+    //Provisons
+    Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
