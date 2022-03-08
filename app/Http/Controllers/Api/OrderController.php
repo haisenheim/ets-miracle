@@ -8,6 +8,7 @@ use App\Http\Resources\CarteResource;
 use App\Http\Resources\OrderListResource;
 use App\Http\Resources\OrderResource;
 use App\Http\Resources\ProductResource;
+use App\Http\Resources\ProvisionLineResource;
 use App\Models\Article;
 use App\Models\Carte;
 use App\Models\Order;
@@ -109,8 +110,7 @@ class OrderController extends Controller
       $cart->montant = $cart->montant + 5*$order->montant/100;
       $cart->montant = $cart->montant - $data['mt_carte'];
       $cart->save();
-
-      $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('user_id',$data['user_id'])->first();
+      $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$data['user_id'])->first();
       $lignes = $order->lignes;
       if($provision){
         $plines = $provision->lignes;
@@ -176,7 +176,7 @@ class OrderController extends Controller
 
   public function getProvisionByClientId($client_id){
     $lignes = ProvisionLine::all()->where('client_id',$client_id);
-    return response()->json($lignes);
+    return response()->json(ProvisionLineResource::collection($lignes));
   }
 
 }
