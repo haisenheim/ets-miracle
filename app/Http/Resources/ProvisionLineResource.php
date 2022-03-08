@@ -19,7 +19,7 @@ class ProvisionLineResource extends JsonResource
             'id' => $this->id,
             'fournisseur'=>new FournisseurListResource($this->fournisseur),
             'product'=>new ProductResource($this->article),
-            'avalaible'=>$this->avalaible?true:false,
+            'available'=>$this->available?true:false,
             'quantity'=>$this->quantity,
             'ago'=>\Carbon\Carbon::parse($this->updated_at)->diff(\Carbon\Carbon::now())->d
         ];
