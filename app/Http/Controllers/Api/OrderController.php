@@ -84,32 +84,7 @@ class OrderController extends Controller
       $carte = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       $carte->montant = $carte->montant - $data['mt_cash'] + $data['montant'] * $user->fournisseur->percent/100;
       $carte->save();
-      return response()->json(new OrderResource($order));
-  }
 
-  public function valider(){
-      $data = request()->all();
-      $user = User::find($data['user_id']);
-      $order = Order::find($data['id']);
-      $order->montant = $data['montant'];
-      $order->montant_carte = $data['mt_carte'];
-      $order->user_id = $data['user_id'];
-      $order->fournisseur_id = $user->fournisseur_id;
-      $order->save();
-
-
-
-      $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
-      if(!$cart){
-          $cart = Carte::create([
-              'fournisseur_id'=>$user->fournisseur_id,
-              'client_id'=>$order->client_id,
-              'token'=>sha1($order->client_id . time() . $user->fournisseur_id)
-          ]);
-      }
-      $cart->montant = $cart->montant + 5*$order->montant/100;
-      $cart->montant = $cart->montant - $data['mt_carte'];
-      $cart->save();
       $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       $lignes = $order->lignes;
       if($provision){
@@ -157,6 +132,79 @@ class OrderController extends Controller
             ]);
           }
       }
+      return response()->json(new OrderResource($order));
+  }
+
+  public function valider(){
+      $data = request()->all();
+      $user = User::find($data['user_id']);
+      $order = Order::find($data['id']);
+      $order->montant = $data['montant'];
+      $order->montant_carte = $data['mt_carte'];
+      $order->user_id = $data['user_id'];
+      $order->fournisseur_id = $user->fournisseur_id;
+      $order->save();
+
+
+
+      $cart = Carte::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
+      if(!$cart){
+          $cart = Carte::create([
+              'fournisseur_id'=>$user->fournisseur_id,
+              'client_id'=>$order->client_id,
+              'token'=>sha1($order->client_id . time() . $user->fournisseur_id)
+          ]);
+      }
+      $cart->montant = $cart->montant + 5*$order->montant/100;
+      $cart->montant = $cart->montant - $data['mt_carte'];
+      $cart->save();
+     /*  $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
+      $lignes = $order->lignes;
+      if($provision){
+        $plines = $provision->lignes;
+        foreach($lignes as $ligne){
+            $exist = false;
+            $orderline = null;
+            $provline = null;
+            foreach($plines as $line){
+                if($line->article_id == $ligne->article_id){
+                    $orderline=$ligne;
+                    $provline = $line;
+                    //break;
+                }
+            }
+            if($provline){
+                $provline->available = true;
+                $provline->quantity = $ligne->quantity;
+                $provline->save();
+            }
+            else{
+                $$plin = ProvisionLine::create([
+                    'available'=>true,
+                    'quantity'=>$ligne->quantity,
+                    'provision_id'=>$provision->id,
+                    'client_id'=>$order->client_id,
+                    'fournisseur_id'=>$user->fournisseur_id,
+                ]);
+            }
+        }
+      }else{
+          $provision = Provision::create([
+              'client_id'=>$order->client_id,
+              'fournisseur_id'=>$user->fournisseur_id,
+              'token'=>sha1(date('Yhmsi').$order->client_id)
+          ]);
+
+          foreach($lignes as $ligne){
+            ProvisionLine::create([
+                'client_id'=>$order->client_id,
+                'fournisseur_id'=>$user->fournisseur_id,
+                'provision_id'=>$provision->id,
+                'article_id'=>$ligne->article_id,
+                'quantity'=>$ligne->quantity,
+            ]);
+          }
+      } */
       return response()->json(new OrderResource($order));
   }
 
