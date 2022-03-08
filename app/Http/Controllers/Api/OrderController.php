@@ -114,16 +114,30 @@ class OrderController extends Controller
       $lignes = $order->lignes;
       if($provision){
         $plines = $provision->lignes;
-        foreach($plines as $pligne){
+        foreach($lignes as $ligne){
             $exist = false;
-            foreach($lignes as $ligne){
-                if($pligne->article_id == $ligne->article_id){
-                    $exit = true;
+            $orderline = null;
+            $provline = null;
+            foreach($plines as $line){
+                if($line->article_id == $ligne->article_id){
+                    $orderline=$ligne;
+                    $provline = $line;
+                    //break;
                 }
             }
-            if($exist){
-                $pligne->available = true;
-                $pligne->save();
+            if($provline){
+                $provline->available = true;
+                $provline->quantity = $ligne->quantity;
+                $provline->save();
+            }
+            else{
+                $$plin = ProvisionLine::create([
+                    'available'=>true,
+                    'quantity'=>$ligne->quantity,
+                    'provision_id'=>$provision->id,
+                    'client_id'=>$order->client_id,
+                    'fournisseur_id'=>$user->fournisseur_id,
+                ]);
             }
         }
       }else{
@@ -138,7 +152,8 @@ class OrderController extends Controller
                 'client_id'=>$order->client_id,
                 'fournisseur_id'=>$user->fournisseur_id,
                 'provision_id'=>$provision->id,
-                'article_id'=>$ligne->article_id
+                'article_id'=>$ligne->article_id,
+                'quantity'=>$ligne->quantity,
             ]);
           }
       }
