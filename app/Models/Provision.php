@@ -18,4 +18,8 @@ class Provision extends Model
         return $this->belongsTo('App\Models\Client');
     }
 
+    public function lignes(){
+        return $this->hasMany('App\Models\ProvisionLine');
+    }
+
 }
