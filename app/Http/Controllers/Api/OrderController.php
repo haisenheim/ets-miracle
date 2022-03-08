@@ -110,7 +110,7 @@ class OrderController extends Controller
       $cart->montant = $cart->montant + 5*$order->montant/100;
       $cart->montant = $cart->montant - $data['mt_carte'];
       $cart->save();
-      $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$data['user_id'])->first();
+      $provision = Provision::where('fournisseur_id',$user->fournisseur_id)->where('client_id',$order->client_id)->first();
       $lignes = $order->lignes;
       if($provision){
         $plines = $provision->lignes;
