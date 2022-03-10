@@ -11,6 +11,7 @@ use App\Http\Resources\ProductResource;
 use App\Http\Resources\ProvisionLineResource;
 use App\Models\Article;
 use App\Models\Carte;
+use App\Models\ListeCourse;
 use App\Models\Order;
 use App\Models\OrderLine;
 use App\Models\Product;
@@ -239,6 +240,7 @@ class OrderController extends Controller
 
   public function getProvisionByClientId($client_id){
     $lignes = ProvisionLine::all()->where('client_id',$client_id);
+    $courses = ListeCourse::where('client_id',$client_id)->get();
     return response()->json(ProvisionLineResource::collection($lignes));
   }
 

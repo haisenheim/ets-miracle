@@ -6,9 +6,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\FournisseurListResource;
 use App\Http\Resources\ListeListResource;
+use App\Http\Resources\ProvisionLineResource;
 use App\Models\Client;
 use App\Models\Fournisseur;
+use App\Models\ListeCourse;
 use App\Models\Order;
+use App\Models\ProvisionLine;
 use App\User;
 
 class HomeController extends Controller
@@ -23,9 +26,10 @@ class HomeController extends Controller
 
   public function index(){
       $token = request()->user_token;
-      $user = Client::where('token',$token)->first();
+      $client = Client::where('token',$token)->first();
       //dd($token);
-      $listes = $user?ListeListResource::collection($user->listes):[];
+      $listes = $client?ListeListResource::collection(ListeCourse::where('client_id',$client->id)->get()):[];
+      $provisions = $client?ProvisionLineResource::collection(ProvisionLine::all()->where('client_id',$client->id)):[];
 	  $supermaches = FournisseurListResource::collection(Fournisseur::where('type_id',1)->get());
       $legumes = FournisseurListResource::collection(Fournisseur::where('type_id',2)->get());
       $boucheries = FournisseurListResource::collection(Fournisseur::where('type_id',3)->get());
@@ -37,6 +41,7 @@ class HomeController extends Controller
             'boucheries'=>$boucheries,
             'chambres'=>$chambres,
             'listes'=>$listes,
+            'provisions'=>$provisions,
         ]);
   }
 
