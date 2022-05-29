@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Client;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
@@ -15,7 +16,8 @@ class ClientController extends Controller
     public function index()
     {
         //
-        return view('/Admin/Clients/index');
+        $clients = Client::orderBy('created_at','DESC')->paginate(20);
+        return view('/Admin/Clients/index')->with(compact('clients'));
     }
 
 
