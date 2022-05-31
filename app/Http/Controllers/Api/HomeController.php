@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\FournisseurListResource;
+use App\Http\Resources\FournisseurResource;
 use App\Http\Resources\ListeListResource;
 use App\Http\Resources\ProvisionLineResource;
 use App\Models\Client;
@@ -43,6 +44,11 @@ class HomeController extends Controller
             'listes'=>$listes,
             'provisions'=>$provisions,
         ]);
+  }
+
+  public function home(){
+      $fournisseur = new FournisseurResource(Fournisseur::find(5));
+      return response()->json($fournisseur);
   }
 
 
