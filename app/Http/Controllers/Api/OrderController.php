@@ -234,7 +234,7 @@ class OrderController extends Controller
           return response()->json(new ProductResource($product));
       }else{
           $code = Str::substr($sku,0,-6);
-          $price = Str::substr($sku,-6,6);
+          $price = Str::substr($sku,-6,5);
           $pps = Article::where('user_id',5)->where('poids_prix',1)->get();
           foreach($pps as $pp){
             if(Str::contains($pp->sku,$code)){
