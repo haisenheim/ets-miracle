@@ -18,6 +18,7 @@ use App\Models\Product;
 use App\Models\Provision;
 use App\Models\ProvisionLine;
 use App\User;
+use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
@@ -228,12 +229,19 @@ class OrderController extends Controller
       $product = Article::where('sku',$sku)->first();
 
       //$products = Article::all();
-
-
       //return response()->json(new ProductResource($products->random()));
       if($product){
           return response()->json(new ProductResource($product));
       }else{
+          $code = Str::substr($sku,0,-6);
+          $price = Str::substr($sku,-6,6);
+          $pps = Article::where('user_id',5)->where('poids_prix',1)->get();
+          foreach($pps as $pp){
+            if(Str::contains($pp->sku,$code)){
+                $pp->price = (int) $price;
+                return response()->json(new ProductResource($pp));
+            }
+          }
         return response()->json(['message'=>"Aucun produit correspondant au code scanne"],486);
       }
   }
