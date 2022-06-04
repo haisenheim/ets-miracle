@@ -29,6 +29,7 @@
                             <th>PRIX </th>
                             <th>SOUS RAYON</th>
                             <th>RAYON</th>
+                            <th>Poids/Prix</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -39,7 +40,14 @@
 
                                 <td>{{ $article->category?$article->category->name:'-' }}</td>
                                 <td>{{ $article->category?$article->category->parent?$article->category->parent->name:'-':'-' }}</td>
-
+                                 <td><span class="badge badge-{{ $article->poids_prix?'success':'danger' }}">{{ $article->poids_prix?'oui':'non' }}</span></td>
+                                 <td>
+                                     <ul class="list-inline">
+                                         <li class="list-inline-item">
+                                                <a title="Declarer en poids prix" class="btn btn-xs btn-danger" data-toggle="modal" data-target="#modalEdit" href="#">Mettre en PP</a>
+                                         </li>
+                                     </ul>
+                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -76,7 +84,38 @@
 
       </div>
       <!-- /.modal-content -->
-    </div>
+  </div>
     <!-- /.modal-dialog -->
+
+    <div class="modal fade" id="madalEdit">
+        <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">Edition du produit</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+                <form action="/marchand/article/save" method="POST">
+                    @csrf
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <!-- <label for="fname">First Name</label> -->
+                            <input type="text" id="name" name="name" class="form-control" >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Enregistrer" class="btn btn-success">
+                    </div>
+
+                </form>
+            </div>
+
+          </div>
+          <!-- /.modal-content -->
+      </div>
+        <!-- /.modal-dialog -->
 </div>
 @endsection
