@@ -74,6 +74,8 @@
                                         <th>CODE</th>
                                         <th>DESIGNATION</th>
                                         <th>PRIX</th>
+                                        <td>MODE DE VENTE</td>
+                                        <td></td>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -86,6 +88,14 @@
                                             <td>{{ $article->sku }}</td>
                                             <td><a href="/marchand/article/{{ $article->sku }}">{{ $article->name }} </a></td>
                                             <td>{{ number_format($article->price,0,',','.') }}</td>
+                                            <td><span class="badge badge-{{ $article->poids_prix?'warning':'info' }}">{{ $article->poids_prix?'Poids/Prix':'QUANTITE' }}</span></td>
+                                            <td>
+                                                <ul class="list-inline">
+                                                    <li class="list-inline-item">
+                                                            <a title="Editer le produit" class="btn btn-xs btn-danger" data-toggle="modal" data-target="#modalEdit" href="#">Editer</a>
+                                                    </li>
+                                                </ul>
+                                            </td>
                                         </tr>
                                     @endforeach
                                     @endif

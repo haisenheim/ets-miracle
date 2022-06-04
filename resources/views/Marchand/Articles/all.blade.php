@@ -29,7 +29,7 @@
                             <th>PRIX </th>
                             <th>SOUS RAYON</th>
                             <th>RAYON</th>
-                            <th>Poids/Prix</th>
+                            <th>MODE DE VENTE</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -40,14 +40,8 @@
 
                                 <td>{{ $article->category?$article->category->name:'-' }}</td>
                                 <td>{{ $article->category?$article->category->parent?$article->category->parent->name:'-':'-' }}</td>
-                                 <td><span class="badge badge-{{ $article->poids_prix?'success':'danger' }}">{{ $article->poids_prix?'oui':'non' }}</span></td>
-                                 <td>
-                                     <ul class="list-inline">
-                                         <li class="list-inline-item">
-                                                <a title="Declarer en poids prix" class="btn btn-xs btn-danger" data-toggle="modal" data-target="#modalEdit" href="#">Mettre en PP</a>
-                                         </li>
-                                     </ul>
-                                 </td>
+                                 <td><span class="badge badge-{{ $article->poids_prix?'warning':'info' }}">{{ $article->poids_prix?'Poids/Prix':'Quantite' }}</span></td>
+
                             </tr>
                         @endforeach
                     </tbody>
