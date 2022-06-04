@@ -25,6 +25,7 @@ Route::get('/ip', function () {
 	dd(request());
 });
 
+
 Route::get('/articles/normalize', function () {
 	$articles = Article::all();
     foreach($articles as $article){
