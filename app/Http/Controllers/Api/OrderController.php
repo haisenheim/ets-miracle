@@ -108,7 +108,7 @@ class OrderController extends Controller
                 $provline->save();
             }
             else{
-                $$plin = ProvisionLine::create([
+                $plin = ProvisionLine::create([
                     'available'=>true,
                     'quantity'=>$ligne->quantity,
                     'provision_id'=>$provision->id,
