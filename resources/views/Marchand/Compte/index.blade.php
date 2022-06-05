@@ -4,7 +4,7 @@
 @section('content-header')
 <div class="row mb-2">
     <div class="col-sm-6">
-      
+
     </div><!-- /.col -->
     <div class="col-sm-6">
       <ol class="breadcrumb float-sm-right">
@@ -22,6 +22,15 @@
               <h4 class="card-title">Comptes utilisateurs</h4>
           </div>
           <div class="card-body">
+            @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
               <table class="table table-bordered table-sm table-striped">
                   <thead>
                       <tr>

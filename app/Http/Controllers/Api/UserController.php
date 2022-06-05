@@ -47,7 +47,7 @@ class UserController extends Controller
         //$credentials = request(['phone', 'password']);
 
         $user = User::where('phone',$phone)->first();
-        return response()->json($user);
+        //return response()->json($user);
 
         if($user){
            if(Hash::check($password, $user->password)){

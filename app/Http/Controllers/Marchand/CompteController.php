@@ -40,6 +40,10 @@ class CompteController extends Controller
     {
         //
         //dd($request->all());
+        $request->validate([
+            'phone' => 'required|unique:users,phone',
+            'email' => 'unique:users,email',
+        ]);
         $ud = [
             'first_name'=>$request->fn,
             'last_name'=>$request->ln,
@@ -52,6 +56,7 @@ class CompteController extends Controller
         $ud['fournisseur_id'] = auth()->user()->fournisseur_id;
         $ud['token'] = sha1(auth()->user()->id . date('Yhmids'));
        // dd($ud);
+
         $user = User::create($ud);
         $request->session()->flash('success','Ok');
 
