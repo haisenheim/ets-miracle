@@ -16,11 +16,13 @@ class ImportIntoCategory implements ToModel
 
     protected $category;
     protected $skus = [];
+    protected $poids;
 
 
-    public function __construct($id)
+    public function __construct($id,$pp)
     {
         $this->category = Category::find($id);
+        $this->poids = $pp;
         foreach($this->category->articles as $article){
             $this->skus[] = $article->sku;
         }

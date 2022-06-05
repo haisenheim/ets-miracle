@@ -307,7 +307,8 @@ class ArticleController extends ExtendedController
 
     public function importIntoCategory(){
         $id = request('category_id');
-        Excel::import(new ImportIntoCategory($id), request()->file('file_to_upload'));
+        $pp = isset(request('pp'))?1:0;
+        Excel::import(new ImportIntoCategory($id,$pp), request()->file('file_to_upload'));
         return back()->with('success', 'Excel Imported.');
     }
 

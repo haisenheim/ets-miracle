@@ -149,6 +149,38 @@
     <!-- /.modal-dialog -->
 </div>
 
+<div class="modal fade" id="madalEdit">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">Edition du produit</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form action="/marchand/article/save" method="POST">
+                @csrf
+                <div class="row form-group">
+                    <div class="col-md-12">
+                        <!-- <label for="fname">First Name</label> -->
+                        <input type="text" id="name" name="name" class="form-control" >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Enregistrer" class="btn btn-success">
+                </div>
+
+            </form>
+        </div>
+
+      </div>
+      <!-- /.modal-content -->
+  </div>
+    <!-- /.modal-dialog -->
+
+
 
 <div class="modal fade" id="newSR">
     <div class="modal-dialog modal-sm">
@@ -203,12 +235,16 @@
                 @csrf
                 <input type="hidden" id="cat_id" name="category_id" value="">
                 <div class="row form-group">
-                    <div class="col-md-10 col-sm-12">
+                    <div class="col-md-9 col-sm-12">
                         <label for="fname">Fichier excel</label>
                         <input type="file" id="fname" name="file_to_upload" class="form-control">
                     </div>
-
+                    <div class="col-md-3 col-sm-12">
+                        <label for="pp">POIDS/PRIX</label>
+                        <input type="checkbox" id="pp" name="pp" class="">
+                    </div>
                 </div>
+
 
 
 
