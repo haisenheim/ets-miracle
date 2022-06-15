@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CarteResource;
 use App\Http\Resources\FournisseurListResource;
 use App\Http\Resources\FournisseurResource;
 use App\Http\Resources\UserResource;
+use App\Models\Carte;
 use App\Models\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -72,6 +74,17 @@ class UserController extends Controller
 		$headers = $request->headers;
 		dd($headers);
 	}
+
+    public function getCashBack(Request $request, $fournisseur_id ,$token){
+        $user = Client::where('token',$token)->first();
+        $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$user->id)->first();
+        if($cart){
+            return response()->json(new CarteResource($cart));
+        }
+        else{
+            return response()->json("Aucune carte pour le moment",401);
+        }
+    }
 
 
 	/**
