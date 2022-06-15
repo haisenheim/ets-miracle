@@ -75,8 +75,8 @@ class UserController extends Controller
 		dd($headers);
 	}
 
-    public function getCashBack(Request $request, $fournisseur_id ,$token){
-        $user = Client::where('token',$token)->first();
+    public function getCashBack(Request $request, $fournisseur_id ,$id){
+        $user = Client::find($id);
         $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$user->id)->first();
         if($cart){
             return response()->json(new CarteResource($cart));

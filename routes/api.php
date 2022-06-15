@@ -42,7 +42,7 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
 
     //Provisons
     Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
-    Route::get('/cashback/{fournisseur_id}/{token}','UserController@getCashBack');
+    Route::get('/cashback/{fournisseur_id}/{id}','UserController@getCashBack');
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
