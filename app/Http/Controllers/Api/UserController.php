@@ -11,6 +11,7 @@ use App\Http\Resources\FournisseurResource;
 use App\Http\Resources\UserResource;
 use App\Models\Carte;
 use App\Models\Client;
+use App\Models\Param;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -120,10 +121,12 @@ class UserController extends Controller
         ]);
         $user->code = str_pad($user->id,6,"0",STR_PAD_LEFT);
         $user->save();
+        $param = Param::find(1);
         return response()->json([
 			'success' => true,
 			'token' => $token,
-			'user' => $user
+			'user' => $user,
+            'link'=>$param?$param->link:'Aucun lien'
 		]);
 	}
 }
