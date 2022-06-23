@@ -104,11 +104,11 @@ class UserController extends Controller
 				'message' => $validator->errors(),
 			], 401);
 		}
-		$input = $request->all();
+		$input = $request->except('fournisseur_id');
 		$input['password'] = bcrypt(request('password'));
         $input['token'] = sha1(date('Yhimds'));
 
-        $credentials = request(['phone', 'password']);
+       // $credentials = request(['phone', 'password']);
 		$user = Client::create($input);
 		//$success['token'] = $user->createToken('appToken')->accessToken;
         $token = auth('api')->attempt(['phone'=>request('phone'),'password'=>'1234']);
