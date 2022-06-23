@@ -107,10 +107,19 @@ class UserController extends Controller
 		$input = $request->all();
 		$input['password'] = bcrypt(request('password'));
         $input['token'] = sha1(date('Yhimds'));
+
         $credentials = request(['phone', 'password']);
 		$user = Client::create($input);
 		//$success['token'] = $user->createToken('appToken')->accessToken;
         $token = auth('api')->attempt(['phone'=>request('phone'),'password'=>'1234']);
+        $fournisseur_id = request('fournisseur_id');
+        $cart = Carte::create([
+            'fournisseur_id'=>$fournisseur_id,
+            'client_id'=>$user->id,
+            'token'=>sha1($user->id . time() . $fournisseur_id)
+        ]);
+        $user->code = str_pad($user->id,6,"0",STR_PAD_LEFT);
+        $user->save();
         return response()->json([
 			'success' => true,
 			'token' => $token,
