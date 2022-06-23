@@ -34,6 +34,7 @@ class UserController extends Controller
 			return response()->json(['error' => 'Unauthorized'], 401);
 		}
 
+        Client::updateOrCreate(['id'=>auth('api')->user()->id],['last_connection'=>new \DateTime()]);
 		return response()->json([
 			'token' => $token,
 			'type' => 'bearer', // you can ommit this
