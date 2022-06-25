@@ -55,7 +55,7 @@ class UserController extends Controller
 
         $parrain = Client::where('code',$code)->first();
         if($parrain){
-            Client::updateOrCreate(['id'=>$user_id],['parrain_id'=>$parrain->id]);
+            Client::updateOrCreate(['id'=>$user_id,'mois'=>date('m'),'semaine'=>date('W'),'annee'=>date('Y')],['parrain_id'=>$parrain->id]);
             return response()->json('ok');
         }else{
             return response()->json(['error'=>'Parrain inexistant'],401);
