@@ -64,88 +64,24 @@
             <a href="/marchand/dashboard" class="nav-link {{ $active==1?'active':'' }}">
               <i class="nav-icon fas fa-tachometer-alt"></i>
               <p>
-                Tableau de bord
+                ACCUEIL
               </p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="/marchand/ventes" class="nav-link {{ $active==2?'active':'' }}">
-              <i class="nav-icon fas fa-coins"></i>
+            <a href="/marchand/parametres" class="nav-link {{ $active==2?'active':'' }}">
+              <i class="nav-icon fas fa-circle"></i>
               <p>
-                Ventes
+                PARAMETRES
               </p>
             </a>
-          </li>
-          <li class="nav-item">
-            <a href="#" class="nav-link {{ $active==3?'active':'' }}">
-              <i class="nav-icon fas fa-users"></i>
-              <p>
-                Clients
-                <i class="fas fa-angle-left right"></i>
-              </p>
-            </a>
-            <ul class="nav nav-treeview">
-                <li class="nav-item">
-                  <a href="/marchand/commandes" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                    <p>Commandes</p>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                    <p>Historique</p>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a href="/marchand/clients" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
-                    <p>Etats</p>
-                  </a>
-                </li>
-              </ul>
-          </li>
-
-
-
-
-
-          <li class="nav-item">
-            <a href="#" class="nav-link {{ $active==4?'active':'' }}">
-              <i class="nav-icon fas fa-th"></i>
-              <p>
-                Articles
-                <i class="fas fa-angle-left right"></i>
-              </p>
-            </a>
-            <ul class="nav nav-treeview">
-
-              <li class="nav-item">
-                <a href="/marchand/categories" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Categories</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="/marchand/promos" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Promotions</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="/marchand/articles/list" class="nav-link">
-                  <i class="far fa-circle nav-icon"></i>
-                  <p>Liste</p>
-                </a>
-              </li>
-            </ul>
           </li>
 
           <li class="nav-item">
             <a href="/marchand/fidelite" class="nav-link {{ $active==5?'active':'' }}">
               <i class="nav-icon fas fa-columns"></i>
               <p>
-                Programme de fidélité
+                BUDGETS
               </p>
             </a>
           </li>
@@ -153,7 +89,7 @@
             <a href="/marchand/litiges" class="nav-link {{ $active==6?'active':'' }}">
               <i class="nav-icon fas fa-file"></i>
               <p>
-                Gestionnaire de litiges
+                CAMPAGNES
               </p>
             </a>
           </li>
@@ -161,61 +97,19 @@
             <a href="/marchand/rapports" class="nav-link {{ $active==7?'active':'' }}">
               <i class="nav-icon fas fa-file-excel"></i>
               <p>
-                Rapports
+                EDITIONS
               </p>
             </a>
           </li>
           <li class="nav-item">
             <a href="/marchand/compte" class="nav-link {{ $active==8?'active':'' }}">
-              <i class="nav-icon fas fa-cogs"></i>
+              <i class="nav-icon fas fa-users"></i>
               <p>
-                Compte et Paramètres
+                Comptes utilisateurs
               </p>
             </a>
           </li>
-          <li class="nav-header"></li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="/machand/applications" class="nav-link nav-light {{ $active==9?'active':'' }}">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Applications</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="/factures" class="nav-link nav-light {{ $active==10?'active':'' }}">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Factures</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Terminaux de paiement</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Employés</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Comptabilité</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Boutique en ligne</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a style="font-style:italic" href="#" class="nav-link nav-light">
-              <i class="nav-icon fas fa-ellipsis-h"></i>
-              <p>Rendez-vous</p>
-            </a>
-          </li>
+
         </ul>
       </nav>
       <!-- /.sidebar-menu -->

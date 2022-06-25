@@ -27,7 +27,7 @@ class UserController extends Controller
 	public function login() {
 		// get email and password from request
 		$credentials = request(['phone', 'password']);
-
+        $fournisseur_id = request('fournisseur_id');
 		// try to auth and get the token using api authentication
 		if (!$token = auth('api')->attempt($credentials)) {
 			// if the credentials are wrong we send an unauthorized error in json format
@@ -35,14 +35,32 @@ class UserController extends Controller
 		}
 
         Client::updateOrCreate(['id'=>auth('api')->user()->id],['last_connection'=>new \DateTime()]);
-		return response()->json([
+		$user = auth('api')->user();
+        $param = Param::find(1);
+        $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$user->id)->first();
+        return response()->json([
 			'token' => $token,
 			'type' => 'bearer', // you can ommit this
 			'expires' => auth('api')->factory()->getTTL() * 60, // time to expiration
 			'user'=>auth('api')->user(),
+            'carte'=> new CarteResource($cart),
+            'link'=>$param?$param->link:'Aucun lien'
 
 		]);
 	}
+
+    public function setCode(){
+        $code = request('code');
+        $user_id = request('user_id');
+
+        $parrain = Client::where('code',$code)->first();
+        if($parrain){
+            Client::updateOrCreate(['id'=>$user_id],['parrain_id'=>$parrain->id]);
+            return response()->json('ok');
+        }else{
+            return response()->json(['error'=>'Parrain inexistant'],401);
+        }
+    }
 
     public function connecter(){
 
@@ -127,6 +145,7 @@ class UserController extends Controller
 			'success' => true,
 			'token' => $token,
 			'user' => $user,
+            'carte'=> new CarteResource($cart),
             'link'=>$param?$param->link:'Aucun lien'
 		]);
 	}

@@ -14,6 +14,11 @@ class Carte extends Model
         return $this->hasMany('App\Models\Order');
     }
 
+    public function achats()
+    {
+        return $this->hasMany('App\Models\Achat');
+    }
+
     public function client(){
         return $this->belongsTo('App\Models\Client');
     }
