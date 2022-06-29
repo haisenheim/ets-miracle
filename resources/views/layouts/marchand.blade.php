@@ -3,7 +3,7 @@
 
 @include('includes.head')
 
-<body class="hold-transition sidebar-mini layout-fixed sidebar-collapse">
+<body class="hold-transition sidebar-mini layout-fixed">
     <?php
         $active = \Illuminate\Support\Facades\Session::get('active');
                 use Carbon\Carbon;
@@ -48,7 +48,7 @@
   <!-- /.navbar -->
 
   <!-- Main Sidebar Container -->
-  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <aside class="main-sidebar sidebar-dark-primary elevation-1">
     <!-- Brand Logo -->
 
       <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">{{ $uxxx->fournisseur?Str::upper($uxxx->fournisseur->name):'INCONNU' }}</h3>
@@ -60,7 +60,7 @@
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-          <li class="nav-item">
+          <li class="nav-item {{ $active==1?'active':'' }}">
             <a href="/marchand/dashboard" class="nav-link {{ $active==1?'active':'' }}">
               <i class="nav-icon fas fa-tachometer-alt"></i>
               <p>
@@ -70,7 +70,7 @@
           </li>
           <li class="nav-item">
             <a href="/marchand/parametres" class="nav-link {{ $active==2?'active':'' }}">
-              <i class="nav-icon fas fa-circle"></i>
+              <i class="nav-icon fas fa-cogs"></i>
               <p>
                 PARAMETRES
               </p>
@@ -109,6 +109,14 @@
               </p>
             </a>
           </li>
+          <li class="nav-item">
+            <a href="/logout" class="nav-link">
+              <i class="nav-icon fas fa-logout"></i>
+              <p>
+                DECONNEXION
+              </p>
+            </a>
+          </li>
 
         </ul>
       </nav>
@@ -128,7 +136,7 @@
     <!-- /.content-header -->
 
     <!-- Main content -->
-    <section class="content">
+    <section class="content" style="padding: 20px;">
         @yield('content')
     </section>
     <!-- /.content -->

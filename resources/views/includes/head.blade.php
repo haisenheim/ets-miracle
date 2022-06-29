@@ -33,4 +33,42 @@
     <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
     <!-- jQuery -->
 <script src="{{asset('plugins/jquery/jquery.min.js')}}"></script>
+<style>
+    aside .nav-pills .nav-link {
+        color: #1199EE;
+    }
+
+    .sidebar-dark-primary .nav-sidebar > .nav-item.active{
+        background-color: #1199EE;
+        color: #ffffff;
+    }
+    .sidebar-dark-primary .nav-sidebar > .nav-item.active>.nav-link{
+        color: #ffffff;
+    }
+
+    [class*="sidebar-dark-"] .nav-sidebar > .nav-item:hover{
+        color: #bbbbbb;
+        background-color: #1199EE;
+    }
+    [class*="sidebar-dark-"] .nav-sidebar > .nav-item.menu-open > .nav-link, [class*="sidebar-dark-"] .nav-sidebar > .nav-item:hover > .nav-link {
+        background-color: #1199EE;
+    }
+    [class*="sidebar-dark-"] {
+    background-color: #ffffff;
+    }
+    [class*="sidebar-dark"] .brand-link {
+        border-bottom: none;
+    }
+    .nav-sidebar > .nav-item {
+        margin-bottom: 0;
+        border-bottom: 1px solid #bbbbbb;
+    }
+    [class*="sidebar-dark"] .brand-link, [class*="sidebar-dark"] .brand-link .pushmenu {
+        color: #1199EE;
+    }
+    [class*="sidebar-dark"] .brand-link:hover{
+        color: #ffffff;
+        background-color: #1199EE;
+    }
+</style>
 </head>

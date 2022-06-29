@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Article;
+use App\Models\Param;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -76,6 +77,14 @@ Route::prefix('marchand')
     ->name('marchand.')
     ->group(function(){
         Route::get('/dashboard','DashboardController');
+        Route::get('/parametres',function(){
+            $param = Param::find(auth()->user()->fournisseur_id);
+            return view('Marchand.parametres')->with(compact('param'));
+        });
+        Route::post('/parametres',function(){
+
+            return back();
+        });
         Route::get('/articles', 'ArticleController@index');
         Route::get('/articles/list', 'ArticleController@getAll');
         Route::get('/categories', 'ArticleController@getCategories');
