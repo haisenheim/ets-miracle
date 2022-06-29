@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\CarteResource;
 use App\Models\Achat;
 use App\Models\Carte;
+use App\Models\Fournisseur;
 use App\User;
 use Illuminate\Support\Str;
 
@@ -18,7 +19,7 @@ class CarteController extends Controller
   public function saveAchat(){
       $rq = request()->all();
       $carte = Carte::find($rq['carte_id']);
-      $fournisseur = User::find($carte->fournisseur_id);
+      $fournisseur = Fournisseur::find($carte->fournisseur_id);
       $cashback = $rq['montant'] * $fournisseur->percent / 100;
       $achat = Achat::create([
             'carte_id'=>$carte->id,
