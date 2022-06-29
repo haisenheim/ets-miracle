@@ -14,7 +14,7 @@ class Controller extends BaseController
 	public function __construct(){
 		$x_auth = request()->headers->get('x-authorization');
 		request()->headers->set('authorization',$x_auth);
-		$this->middleware('jwt.verify');
+		//$this->middleware('jwt.verify');
 	}
 
 }
