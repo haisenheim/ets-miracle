@@ -20,8 +20,9 @@ class FournisseurResource extends JsonResource
             'photo'=>$this->photo,
             'logo'=>$this->logo,
             'percent'=>$this->percent,
-            'categories'=>CategoryListResource::collection($this->categories->where('parent_id',0)),
-            'promotions'=>PromotionListResource::collection($this->promotions),
+            'min_bon_achat'=>$this->min_bon_achat,
+            //'categories'=>CategoryListResource::collection($this->categories->where('parent_id',0)),
+            //'promotions'=>PromotionListResource::collection($this->promotions),
             //'products'=>ProductResource::collection($this->articles),
         ];
     }
