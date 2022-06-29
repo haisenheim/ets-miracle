@@ -9,6 +9,7 @@ class BonAchat extends Model
     //
     protected $guarded = [];
     protected $table = "bons_achats";
+    protected $dates = ['validated_at','expired_at'];
 
 
 

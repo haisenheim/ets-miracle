@@ -40,6 +40,8 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
 
     Route::get('/caissier/carte/{token}/{fournisseur_id}', 'CarteController@get');
     Route::post('/caissier/achat', 'CarteController@saveAchat');
+    Route::get('/caissier/ba/{token}/{fournisseur_id}', 'CarteController@checkBa');
+
 
     Route::get('/provisions/{client_id}','OrderController@getProvisionByClientId');
 

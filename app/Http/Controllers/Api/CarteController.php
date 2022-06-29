@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\CarteResource;
 use App\Models\Achat;
+use App\Models\BonAchat;
 use App\Models\Carte;
 use App\Models\Fournisseur;
 use App\User;
@@ -45,6 +46,23 @@ class CarteController extends Controller
     return response()->json(['carte'=>new CarteResource($carte)]);
  }
 
+
+ public function checkBa($_token,$fournisseur_id){
+    $ba = BonAchat::where('token',$_token)->first();
+    if($ba->fournisseur_id != $fournisseur_id){
+        return response()->json('Fournisseur invalide',401);
+    }
+    if($ba->validated_at){
+        return response()->json('Bon d\'achat deja utilise : '.date_format($ba->validated_at,'d/m/Y H:i:s') ,401);
+    }
+    if($ba->expired){
+        return response()->json('ce bon d\'achat a expired le : '.date_format($ba->expired_at,'d/m/Y H:i:s') ,401);
+    }
+    if(!$ba->active){
+        return response()->json('ce bon d\'achat a ete annule' ,401);
+    }
+    return response()->json('OK');
+ }
 
 
 }
