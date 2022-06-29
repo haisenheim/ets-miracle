@@ -15,7 +15,7 @@
             <div class="form">
                 <div class="form-group">
                     <label for="">Montant min. d'un bon d'achat</label>
-                    <input type="number" name="montant_min_bon" value="{{ $frn->montant_min_bon }}">
+                    <input type="number" name="min_bon_achat" value="{{ $frn->min_bon_achat }}">
                 </div>
             </div>
         </form>
