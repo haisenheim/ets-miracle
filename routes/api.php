@@ -38,6 +38,9 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::get('/product/{sku}','OrderController@getProductBySku');
     Route::post('/caissier/order','OrderController@save');
 
+    Route::get('/carte/{token}/{$fournisseur_id}', 'CarteController@get');
+    Route::post('/achat', 'CarteController@saveAchat');
+
     Route::get('/provisions/{client_id}','OrderController@getProvisionByClientId');
 
     //Provisons
@@ -50,5 +53,6 @@ Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.ve
     Route::get('/orders', 'OrderController@index');
     Route::post('/orders', 'OrderController@create');
     Route::get('/order/{token}', 'OrderController@get');
+
    });
 
