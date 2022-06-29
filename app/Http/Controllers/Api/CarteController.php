@@ -5,15 +5,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Controller;
 use App\Http\Resources\CarteResource;
-use App\Http\Resources\OrderListResource;
-use App\Http\Resources\OrderResource;
-use App\Http\Resources\ProductResource;
-use App\Http\Resources\ProvisionLineResource;
 use App\Models\Achat;
-use App\Models\Article;
-use App\Models\BonAchat;
 use App\Models\Carte;
-use App\Models\Fournisseur;
 use App\User;
 use Illuminate\Support\Str;
 
@@ -43,8 +36,8 @@ class CarteController extends Controller
       return response()->json(new CarteResource($carte));
   }
 
- public function get($token,$fournisseur_id){
-    $carte = Carte::where('token',$token)->first();
+ public function get($cart_token,$fournisseur_id){
+    $carte = Carte::where('token',$cart_token)->first();
     if($carte->fournisseur_id != $fournisseur_id){
         return response()->json('Fournisseur invalide',401);
     }
