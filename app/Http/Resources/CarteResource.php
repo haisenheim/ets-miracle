@@ -17,6 +17,7 @@ class CarteResource extends JsonResource
         return [
             'id' => $this->id,
             'token'=>$this->token,
+            'owner'=>$this->client,
             'solde' => $this->montant?$this->montant:0,
         ];
     }
