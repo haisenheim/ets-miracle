@@ -80,7 +80,7 @@ Route::prefix('marchand')
         Route::get('/dashboard','DashboardController');
         Route::get('/parametres',function(){
             $frn = Fournisseur::find(auth()->user()->fournisseur_id);
-            return view('Marchand.parametres')->with(compact('param'));
+            return view('Marchand.parametres')->with(compact('frn'));
         });
         Route::post('/parametres',function(){
 
