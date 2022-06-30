@@ -13,7 +13,7 @@
   <div class="container parametres text-center">
         <div style="min-width: 300px" class="text-center">
             <div class="">
-                <form action="/marchand/parametres">
+                <form method="POST" action="/marchand/parametres">
                     <div class="form text-center">
                         <div class="card">
                             <div class="card-body">
