@@ -37,7 +37,7 @@
                             <div class="card-body">
                                 <div class="form-group">
                                     <label for="">Validité d'un bon d'achat</label>
-                                    <input type="number" name="percent" value="{{ $frn->validite_bon_achat }}">
+                                    <input type="number" name="validite_bon_achat" value="{{ $frn->validite_bon_achat }}">
                                 </div>
                                 <p>Détermine le délai d'utilisation d'un bon d'achat </p>
                             </div>

@@ -83,7 +83,11 @@ Route::prefix('marchand')
             return view('Marchand.parametres')->with(compact('frn'));
         });
         Route::post('/parametres',function(){
-
+            $frn = Fournisseur::find(auth()->user()->fournisseur_id);
+            $frn->min_bon_achat = request('min_bon_achat');
+            $frn->validite_bon_achat = request('validite_bon_achat');
+            $frn->percent = request('percent');
+            $frn->save();
             return back();
         });
         Route::get('/articles', 'ArticleController@index');
