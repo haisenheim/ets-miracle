@@ -14,6 +14,7 @@
         <div style="min-width: 300px" class="text-center">
             <div class="">
                 <form method="POST" action="/marchand/parametres">
+                    @csrf
                     <div class="form text-center">
                         <div class="card">
                             <div class="card-body">
