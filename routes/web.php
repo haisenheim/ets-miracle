@@ -23,6 +23,10 @@ Route::get('/', function () {
 	return view('auth/login');
 });
 
+Route::get('/policy',function(){
+    return view('policy');
+});
+
 Route::get('/ip', function () {
 	dd(request());
 });
@@ -89,6 +93,9 @@ Route::prefix('marchand')
             $frn->percent = request('percent');
             $frn->save();
             return back();
+        });
+        Route::get('/budget',function(){
+            return view('Marchand.budget');
         });
         Route::get('/articles', 'ArticleController@index');
         Route::get('/articles/list', 'ArticleController@getAll');

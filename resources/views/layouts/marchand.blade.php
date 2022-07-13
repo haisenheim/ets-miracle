@@ -52,9 +52,7 @@
     <!-- Brand Logo -->
 
       <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">{{ $uxxx->fournisseur?Str::upper($uxxx->fournisseur->name):'INCONNU' }}</h3>
-      <p style="text-align:center;">
-        <a style="color:#fff; font-size:0.7rem;" href="/logout">Se déconnecter</a>
-      </p>
+
 
       <!-- Sidebar Menu -->
       <nav class="mt-2">
@@ -78,7 +76,7 @@
           </li>
 
           <li class="nav-item">
-            <a href="/marchand/fidelite" class="nav-link {{ $active==5?'active':'' }}">
+            <a href="/marchand/budget" class="nav-link {{ $active==5?'active':'' }}">
               <i class="nav-icon fas fa-columns"></i>
               <p>
                 BUDGETS
@@ -127,16 +125,10 @@
 
   <!-- Content Wrapper. Contains page content -->
   <div style="background: rgba(255, 255, 255, 0.726)" class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <div class="content-header">
-      <div class="container-fluid">
-        @yield('content-header')
-      </div><!-- /.container-fluid -->
-    </div>
-    <!-- /.content-header -->
+
 
     <!-- Main content -->
-    <section class="content" style="padding: 20px;">
+    <section class="content" style="">
         @yield('content')
     </section>
     <!-- /.content -->
