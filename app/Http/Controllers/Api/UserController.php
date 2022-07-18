@@ -106,6 +106,15 @@ class UserController extends Controller
         }
     }
 
+    public function deleteAccount(){
+        $client = Client::where('token',request()->token)->first();
+        $client->deleted_at = new \DateTime();
+        $client->deleted_month = date('m');
+        $client->deleted_year = date('Y');
+        $client->save();
+        return response()->json('ok');
+    }
+
 
 	/**
 	 * Register api.
@@ -116,7 +125,7 @@ class UserController extends Controller
 	{
  		 $validator = Validator::make($request->all(), [
 			'last_name' => 'required',
-			'phone' => 'required|unique:users',
+			'phone' => 'required|unique:clients',
 		]);
 		if ($validator->fails()) {
 			return response()->json([

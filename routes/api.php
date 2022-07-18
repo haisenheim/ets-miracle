@@ -22,6 +22,7 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::post('/connecter', 'UserController@connecter');
     Route::post('/login', 'UserController@login');
     Route::post('/register', 'UserController@register');
+    Route::post('/account/delete', 'UserController@deleteAccount');
 	Route::post('/client/create','ClientController@store');//->middleware('auth:api');
 	Route::get('/clients','ClientController@index');//->middleware('auth:api');
     //Route::get('/home','HomeController@index');
