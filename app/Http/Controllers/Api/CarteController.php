@@ -8,6 +8,7 @@ use App\Http\Resources\CarteResource;
 use App\Models\Achat;
 use App\Models\BonAchat;
 use App\Models\Carte;
+use App\Models\Facture;
 use App\Models\Fournisseur;
 use App\User;
 use Illuminate\Support\Str;
@@ -18,10 +19,21 @@ class CarteController extends Controller
 
 
   public function saveAchat(){
-      $rq = request()->all();
+        $rq = request()->all();
       $carte = Carte::find($rq['carte_id']);
       $fournisseur = Fournisseur::find($carte->fournisseur_id);
       $cashback = $rq['montant'] * $fournisseur->percent / 100;
+      $facture = Facture::where('mois',date('m'))->where('annee',date('Y'))->first();
+      if(!$facture){
+        $facture = Facture::create([
+            'fournisseur_id'=>$carte->fournisseur_id,
+            'name'=> date('mY').$carte->fournisseur_id,
+            'mois'=>date('m'),
+            'annee'=>date('Y'),
+            'token'=>sha1(date('Ymdish').$carte->fournisseur_id),
+        ]);
+      }
+
       $achat = Achat::create([
             'carte_id'=>$carte->id,
             'montant'=>$rq['montant'],
@@ -30,7 +42,8 @@ class CarteController extends Controller
             'user_id'=>$rq['user_id'],
             'client_id'=>$carte->client_id,
             'mois'=>date('m'),
-            'annee'=>date('Y')
+            'annee'=>date('Y'),
+            'facture_id'=>$facture->id,
         ]);
       //return response()->json($order,401);
       $carte->montant = $carte->montant + $cashback;
