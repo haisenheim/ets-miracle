@@ -47,51 +47,27 @@
                               <table class="table table-striped table-sm table-hover data-table">
                                   <thead>
                                       <tr>
-                                          <th>Description de la récompense</th>
-                                          <th>Validité</th>
-                                          <th>Echéance</th>
-                                          <th>Nombre de
-                                            bénéficiaires</th>
-                                            <th>ROI
-                                                <span style="font-size: 0.6rem">(vente additionnelle / vente
-                                                habituelle)</span>
-                                            </th>
+                                          <th>MOIS</th>
+                                          <th>VENTES</th>
+                                          <th>CASHBACK ATTRIBUE</th>
+                                          <th>CASHBACK UTILISE</th>
+                                          <th>STATUT</th>
+                                          <th></th>
                                       </tr>
                                   </thead>
                                   <tbody>
-                                      <tr>
-                                        <td>Réduction immédiate de 5%</td>
-                                        <td><a href="#">Tous les mardis: 15h-18h</a></td>
-                                        <td><a href="#">30 juin 22</a></td>
-                                        <td>4677</td>
-                                        <td><a href="#">23%</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Réduction immédiate de 5%</td>
-                                        <td><a href="#">Tous les mardis: 15h-18h</a></td>
-                                        <td><a href="#">30 juin 22</a></td>
-                                        <td>4677</td>
-                                        <td><a href="#">23%</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Réduction immédiate de 5%</td>
-                                        <td><a href="#">Tous les mardis: 15h-18h</a></td>
-                                        <td><a href="#">30 juin 22</a></td>
-                                        <td>4677</td>
-                                        <td><a href="#">23%</a></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Réduction immédiate de 5%</td>
-                                        <td><a href="#">Tous les mardis: 15h-18h</a></td>
-                                        <td><a href="#">30 juin 22</a></td>
-                                        <td>4677</td>
-                                        <td><a href="#">23%</a></td>
-                                    </tr>
+                                        @foreach ($cashbacks as $cashback)
+                                            <tr>
+                                                <td>{{ $cashback->name }}</td>
+                                                <td>{{ number_format($cashback->total_ventes,0,',','.') }}</td>
+                                                <td>{{ number_format($cashback->total_cashback,0,',','.') }}</td>
+                                                <td>{{ number_format($cashback->cashback_used,0,',','.') }}</td>
+                                                <td><span class="badge badge-{{ $cashback->statut['color'] }}">{{ $cashback->statut['text'] }}</span></td>
+                                                <td></td>
+                                            </tr>
+                                        @endforeach
                                   </tbody>
                               </table>
-                              <div class="pull-right text-right mb-3">
-                                    <button class="btn btn-primary">Créer une récompense</button>
-                              </div>
                       </div>
                   </div>
                   <div class="tab-pane fade" id="custom-tabs-bienvenu" role="tabpanel" aria-labelledby="custom-tabs-bienvenu">

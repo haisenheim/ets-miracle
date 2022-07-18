@@ -1,7 +1,11 @@
 <?php
 
+use App\Models\Achat;
 use App\Models\Article;
+use App\Models\Carte;
+use App\Models\Cashback;
 use App\Models\Fournisseur;
+use App\Models\Moi;
 use App\Models\Param;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
@@ -84,6 +88,7 @@ Route::prefix('marchand')
         Route::get('/dashboard','DashboardController');
         Route::get('/parametres',function(){
             $frn = Fournisseur::find(auth()->user()->fournisseur_id);
+
             return view('Marchand.parametres')->with(compact('frn'));
         });
         Route::post('/parametres',function(){
@@ -95,7 +100,34 @@ Route::prefix('marchand')
             return back();
         });
         Route::get('/budget',function(){
-            return view('Marchand.budget');
+            $cashback = Cashback::where('moi_id',date('m'))->where('annee',date('Y'))->where('fournisseur_id',auth()->user()->fournisseur_id)->first();
+            $achats = Achat::where('fournisseur_id',auth()->user()->fournisseur_id)->where('mois',date('m'))->where('annee',date('Y'))->get();
+                //$cartes = Carte::where('fournisseur_id',auth()->user()->fournisseur_id)->get();
+            $total_ventes = $achats->reduce(function($carry,$item){
+                return $carry + $item->montant;
+            });
+            $total_cashback = $achats->reduce(function($carry,$item){
+                return $carry + $item->cashback;
+            });
+            if(!$cashback){
+
+                $mois = Moi::find(date('m'));
+                Cashback::create([
+                    'name' => $mois->name . ' - '.date('Y'),
+                    'moi_id'=>date('m'),
+                    'annee'=>date('Y'),
+                    'total_cashback'=>$total_cashback,
+                    'total_ventes'=>$total_ventes,
+                    'fournisseur_id'=>auth()->user()->fournisseur_id,
+                    'token'=>sha1(date('Ymhdis').auth()->user()->id),
+                ]);
+            }else{
+                $cashback->total_ventes = $total_ventes;
+                $cashback->total_cashback = $total_cashback;
+                $cashback->save();
+            }
+            $cashbacks = Cashback::where('fournisseur_id',auth()->user()->fournisseur_id)->get();
+            return view('Marchand.budget')->with(compact('cashbacks'));
         });
         Route::get('/articles', 'ArticleController@index');
         Route::get('/articles/list', 'ArticleController@getAll');
