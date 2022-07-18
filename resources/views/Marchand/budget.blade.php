@@ -71,7 +71,32 @@
                       </div>
                   </div>
                   <div class="tab-pane fade" id="custom-tabs-bienvenu" role="tabpanel" aria-labelledby="custom-tabs-bienvenu">
-                     something
+                    <div class="container table-responsive">
+                        <table class="table table-striped table-sm table-hover data-table">
+                            <thead>
+                                <tr>
+                                    <th>MOIS</th>
+                                    <th>&numero; de facture</th>
+                                    <th>Cartes facturées</th>
+                                    <th>Total TTC</th>
+                                    <th>STATUT</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                  @foreach ($factures as $facture)
+                                      <tr>
+                                          <td>{{ $facture->mois. '-'. $facture->annee }}</td>
+                                          <td>{{ $facture->name }}</td>
+                                          <td>{{ number_format($facture->data['nbcartes'],0,',','.') }}</td>
+                                          <td>{{ number_format($facture->data['ttc'],0,',','.') }}</td>
+                                          <td><span class="badge badge-{{ $facture->statut['color'] }}">{{ $facture->statut['text'] }}</span></td>
+                                          <td></td>
+                                      </tr>
+                                  @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                    </div>
                 </div>
 

@@ -11,8 +11,8 @@ class Facture extends Model
     protected $guarded = [];
 	protected $dates = ['filled_at'];
 
-	public function mois(){
-		return $this->belongsTo('App\Models\Moi', 'moi_id');
+	public function moi(){
+		return $this->belongsTo('App\Models\Moi', 'mois');
 	}
 
 	public function fournisseur(){
@@ -31,11 +31,25 @@ class Facture extends Model
 	public function getMontantAttribute(){
 		$achats = Achat::where('facture_id',$this->id)->where('annee',$this->annee)->where('mois',$this->moi_id)->get();
 
-		$montant =0;
-
-
-		return $montant;
+		$montant = $achats->reduce(function($carry,$item){
+            return $carry + $item->montant;
+        });
+		return 5 * $montant/100;
 	}
+
+    public function getDatatAttribute(){
+		$achats = Achat::where('facture_id',$this->id)->where('annee',$this->annee)->where('mois',$this->moi_id)->get();
+		$cartes = $achats->groupBy('carte_id');
+		return ['nbcartes'=>count($cartes),'ttc'=>count($cartes)*500*(1+19/100)];
+	}
+
+    public function getStatutAttribute(){
+        if(!$this->validated_nyota_at){
+            return ['color'=>'warning','text'=>'En attente'];
+        }else{
+            return ['color'=>'success','text'=>'Payée'];
+        }
+    }
 
 
 

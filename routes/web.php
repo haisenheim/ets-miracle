@@ -4,6 +4,7 @@ use App\Models\Achat;
 use App\Models\Article;
 use App\Models\Carte;
 use App\Models\Cashback;
+use App\Models\Facture;
 use App\Models\Fournisseur;
 use App\Models\Moi;
 use App\Models\Param;
@@ -127,7 +128,8 @@ Route::prefix('marchand')
                 $cashback->save();
             }
             $cashbacks = Cashback::where('fournisseur_id',auth()->user()->fournisseur_id)->get();
-            return view('Marchand.budget')->with(compact('cashbacks'));
+            $factures = Facture::where('fournisseur_id',auth()->user()->fournisseur_id)->get();
+            return view('Marchand.budget')->with(compact('cashbacks','factures'));
         });
         Route::get('/articles', 'ArticleController@index');
         Route::get('/articles/list', 'ArticleController@getAll');

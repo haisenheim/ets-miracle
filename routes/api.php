@@ -48,7 +48,7 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     //Provisons
     Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
     Route::get('/cashback/{fournisseur_id}/{id}','UserController@getCashBack');
-    Route::post('//send/code','UserController@setCode');
+    Route::post('/send/code','UserController@setCode');
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
