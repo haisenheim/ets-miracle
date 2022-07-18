@@ -34,10 +34,17 @@ class UserController extends Controller
 			return response()->json(['error' => 'Unauthorized'], 401);
 		}
 
+
         Client::updateOrCreate(['id'=>auth('api')->user()->id],['last_connection'=>new \DateTime()]);
 		$user = auth('api')->user();
         $param = Param::find(1);
         $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$user->id)->first();
+
+        if ($user->deleted_at) {
+			// if the credentials are wrong we send an unauthorized error in json format
+			return response()->json(['error' => 'Compte inexistant'], 403);
+		}
+
         return response()->json([
 			'token' => $token,
 			'type' => 'bearer', // you can ommit this
