@@ -38,7 +38,7 @@ class Facture extends Model
 	}
 
     public function getDataAttribute(){
-		$achats = Achat::where('facture_id',$this->id)->where('annee',$this->annee)->where('mois',$this->moi_id)->get();
+		$achats = Achat::where('facture_id',$this->id)->where('annee',$this->annee)->where('mois',$this->mois)->get();
 		$cartes = $achats->groupBy('carte_id');
         //dd($cartes);
 		return ['nbcartes'=>count($cartes),'ttc'=>count($cartes)*500*(1+19/100)];
