@@ -51,7 +51,8 @@ class UserController extends Controller
 			'expires' => auth('api')->factory()->getTTL() * 60, // time to expiration
 			'user'=>auth('api')->user(),
             'carte'=> new CarteResource($cart),
-            'link'=>$param?$param->link:'Aucun lien'
+            'link'=>$param?$param->link:'Aucun lien',
+            'link_ios'=>$param?$param->link_ios:'Aucun lien'
 
 		]);
 	}
@@ -162,7 +163,8 @@ class UserController extends Controller
 			'token' => $token,
 			'user' => $user,
             'carte'=> new CarteResource($cart),
-            'link'=>$param?$param->link:'Aucun lien'
+            'link'=>$param?$param->link:'Aucun lien',
+            'link_ios'=>$param?$param->link_ios:'Aucun lien'
 		]);
 	}
 }
