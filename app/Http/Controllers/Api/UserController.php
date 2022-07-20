@@ -119,6 +119,7 @@ class UserController extends Controller
         $client->deleted_at = new \DateTime();
         $client->deleted_month = date('m');
         $client->deleted_year = date('Y');
+        $client->phone = '_'.$client->phone;
         $client->save();
         return response()->json('ok');
     }
