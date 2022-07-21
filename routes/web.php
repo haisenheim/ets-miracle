@@ -107,6 +107,8 @@ Route::prefix('marchand')
             $total_ventes = $achats->reduce(function($carry,$item){
                 return $carry + $item->montant;
             });
+            $total_cartes = $achats->groupBy('carte_id');
+
             $total_cashback = $achats->reduce(function($carry,$item){
                 return $carry + $item->cashback;
             });
@@ -117,6 +119,7 @@ Route::prefix('marchand')
                     'name' => $mois->name . ' - '.date('Y'),
                     'moi_id'=>date('m'),
                     'annee'=>date('Y'),
+                    'total_cartes'=>count($total_cartes),
                     'total_cashback'=>$total_cashback,
                     'total_ventes'=>$total_ventes,
                     'fournisseur_id'=>auth()->user()->fournisseur_id,
@@ -125,6 +128,7 @@ Route::prefix('marchand')
             }else{
                 $cashback->total_ventes = $total_ventes;
                 $cashback->total_cashback = $total_cashback;
+                $cashback->total_cartes = count($total_cartes);
                 $cashback->save();
             }
             $cashbacks = Cashback::where('fournisseur_id',auth()->user()->fournisseur_id)->get();

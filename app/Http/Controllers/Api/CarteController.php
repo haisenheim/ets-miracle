@@ -33,6 +33,24 @@ class CarteController extends Controller
             'token'=>sha1(date('Ymdish').$carte->fournisseur_id),
         ]);
       }
+      $image = null;
+      if(request()->imageUri){
+        $file = request()->imageUri;
+        $ext = $file->getClientOriginalExtension();
+        $arr_ext = array('jpg','png','jpeg','gif');
+        if(in_array($ext,$arr_ext)) {
+            if (!file_exists(public_path('img') . '/tickets')) {
+                mkdir(public_path('img') . '/tickets');
+            }
+            $token = sha1($rq['user_id']. date('ydmhis'));
+            if (file_exists(public_path('img') . '/tickets/' . $token . '.' . $ext)) {
+                unlink(public_path('img') . '/tickets/' . $token . '.' . $ext);
+            }
+            $name = $token . '.' . $ext;
+            $file->move(public_path('img/tickets'), $name);
+            $image = 'tickets/' . $name;
+        }
+    }
 
       $achat = Achat::create([
             'carte_id'=>$carte->id,
@@ -44,6 +62,7 @@ class CarteController extends Controller
             'mois'=>date('m'),
             'annee'=>date('Y'),
             'facture_id'=>$facture->id,
+            'imageUri'=>$image,
         ]);
       //return response()->json($order,401);
       $carte->montant = $carte->montant + $cashback;

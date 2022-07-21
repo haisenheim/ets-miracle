@@ -156,7 +156,7 @@ class UserController extends Controller
             'client_id'=>$user->id,
             'token'=>sha1($user->id . time() . $fournisseur_id)
         ]);
-        $user->code = str_pad($user->id,6,"0",STR_PAD_LEFT);
+        $user->code = str_pad($user->id,5,"0",STR_PAD_LEFT);
         $user->save();
         $param = Param::find(1);
         return response()->json([
