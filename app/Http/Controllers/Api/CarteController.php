@@ -43,11 +43,12 @@ class CarteController extends Controller
             if (!file_exists(public_path('img') . '/tickets')) {
                 mkdir(public_path('img') . '/tickets');
             }
-            return 'ok !!!';
+
             $token = sha1($rq['user_id']. date('ydmhis'));
             if (file_exists(public_path('img') . '/tickets/' . $token . '.' . $ext)) {
                 unlink(public_path('img') . '/tickets/' . $token . '.' . $ext);
             }
+            
             $name = $token . '.' . $ext;
             $file->move(public_path('img/tickets'), $name);
             $image = 'tickets/' . $name;
