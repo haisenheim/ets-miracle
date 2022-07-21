@@ -36,6 +36,7 @@ class CarteController extends Controller
       $image = null;
       if(request()->imageUri){
         $file = request()->imageUri;
+        return response($file,501);
         $ext = $file->getClientOriginalExtension();
         $arr_ext = array('jpg','png','jpeg','gif');
         if(in_array($ext,$arr_ext)) {
@@ -48,7 +49,7 @@ class CarteController extends Controller
             if (file_exists(public_path('img') . '/tickets/' . $token . '.' . $ext)) {
                 unlink(public_path('img') . '/tickets/' . $token . '.' . $ext);
             }
-            
+
             $name = $token . '.' . $ext;
             $file->move(public_path('img/tickets'), $name);
             $image = 'tickets/' . $name;
