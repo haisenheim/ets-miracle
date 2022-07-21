@@ -36,7 +36,7 @@ class CarteController extends Controller
       $image = null;
       if(request()->imageUri){
         $file = request()->imageUri;
-        return response($file,501);
+        dd($file);
         $ext = $file->getClientOriginalExtension();
         $arr_ext = array('jpg','png','jpeg','gif');
         if(in_array($ext,$arr_ext)) {
