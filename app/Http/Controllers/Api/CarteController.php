@@ -50,7 +50,7 @@ class CarteController extends Controller
       //return response()->json($order,401);
       $carte->montant = $carte->montant + $cashback;
       $carte->save();
-      return response()->json("Tout s'est bien passe!");
+      return response()->json(new CarteResource($carte));
   }
 
  public function get($cart_token,$fournisseur_id){
