@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Resources\CarteResource;
+use App\Models\Carte;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +52,9 @@ Route::group(['prefix' => 'v1','namespace'=>'Api'], function () {
     Route::get('/order/{id}/{fournisseur_id}','OrderController@getById');
     Route::get('/cashback/{fournisseur_id}/{id}','UserController@getCashBack');
     Route::post('/send/code','UserController@setCode');
+    Route::get('/refresh/{id}',function($id){
+        return response()->json(new CarteResource(Carte::find($id)));
+    });
 });
 
 Route::group(['prefix' => 'v1','namespace'=>'Api\Caissier','middleware'=>'jwt.verify'], function () {
