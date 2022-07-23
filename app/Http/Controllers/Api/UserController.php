@@ -11,6 +11,7 @@ use App\Http\Resources\FournisseurResource;
 use App\Http\Resources\UserResource;
 use App\Models\Carte;
 use App\Models\Client;
+use App\Models\Fournisseur;
 use App\Models\Param;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -39,7 +40,7 @@ class UserController extends Controller
 		$user = auth('api')->user();
         $param = Param::find(1);
         $cart = Carte::where('fournisseur_id',$fournisseur_id)->where('client_id',$user->id)->first();
-
+        $fournisseur = new FournisseurResource(Fournisseur::find(5));
         if ($user->deleted_at) {
 			// if the credentials are wrong we send an unauthorized error in json format
 			return response()->json(['error' => 'Compte inexistant'], 403);
@@ -52,7 +53,8 @@ class UserController extends Controller
 			'user'=>auth('api')->user(),
             'carte'=> new CarteResource($cart),
             'link'=>$param?$param->link:'Aucun lien',
-            'link_ios'=>$param?$param->link_ios:'Aucun lien'
+            'link_ios'=>$param?$param->link_ios:'Aucun lien',
+            'fournisseur'=>$fournisseur
 
 		]);
 	}
@@ -151,12 +153,13 @@ class UserController extends Controller
 		//$success['token'] = $user->createToken('appToken')->accessToken;
         $token = auth('api')->attempt(['phone'=>request('phone'),'password'=>'1234']);
         $fournisseur_id = request('fournisseur_id');
+        $fournisseur = new FournisseurResource(Fournisseur::find(5));
         $cart = Carte::create([
             'fournisseur_id'=>$fournisseur_id,
             'client_id'=>$user->id,
             'token'=>sha1($user->id . time() . $fournisseur_id)
         ]);
-        $user->code = str_pad($user->id,5,"0",STR_PAD_LEFT);
+        $user->code = str_pad($user->id,6,"0",STR_PAD_LEFT);
         $user->save();
         $param = Param::find(1);
         return response()->json([
@@ -165,7 +168,8 @@ class UserController extends Controller
 			'user' => $user,
             'carte'=> new CarteResource($cart),
             'link'=>$param?$param->link:'Aucun lien',
-            'link_ios'=>$param?$param->link_ios:'Aucun lien'
+            'link_ios'=>$param?$param->link_ios:'Aucun lien',
+            'fournisseur'=>$fournisseur,
 		]);
 	}
 }
