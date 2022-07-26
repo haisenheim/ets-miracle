@@ -23,7 +23,9 @@ class CompteController extends Controller
 
     public function getDownloads(){
         $clients = Client::orderBy('created_at','DESC')->get();
-        dd($clients);
+
+        return view('Admin.Clients.telechargements');
+        //dd($clients);
     }
 
     public function enable($id){

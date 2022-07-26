@@ -24,6 +24,14 @@ class Client extends Authenticatable implements JWTSubject
         return $this->belongsTo('App\Models\CategorieSocioPro','categorie_id');
     }
 
+    public function parent(){
+        return $this->belongsTo('App\Models\Client','parent_id');
+    }
+
+    public function children(){
+        return $this->hasMany('App\Models\Client','parent_id');
+    }
+
     public function tranche(){
         return $this->belongsTo('App\Models\TrancheRevenu','tranche_id');
     }
