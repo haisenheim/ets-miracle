@@ -25,11 +25,11 @@ class Client extends Authenticatable implements JWTSubject
     }
 
     public function parent(){
-        return $this->belongsTo('App\Models\Client','parent_id');
+        return $this->belongsTo('App\Models\Client','parrain_id');
     }
 
     public function children(){
-        return $this->hasMany('App\Models\Client','parent_id');
+        return $this->hasMany('App\Models\Client','parrain_id');
     }
 
     public function tranche(){
