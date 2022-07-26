@@ -44,7 +44,7 @@
                             $total_ventes = $achats->reduce(function($carry, $item){ return $item->montant + $carry; });
                             $tot = $achats_prev->reduce(function($carry, $item){ return $item->montant + $carry; });
                             //dd($tot);
-                            $per_ventes = $tot?($total_ventes - $tot)*100/$total_ventes:null;
+                            $per_ventes = $tot?($total_ventes - $tot)*100/$total_ventes:100;
                             //dd($per_ventes);
                             ?>
                         <h2>XAF {{ number_format($total_ventes,0,',','.')}}</h2>
