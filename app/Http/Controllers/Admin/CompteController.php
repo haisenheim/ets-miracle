@@ -24,7 +24,7 @@ class CompteController extends Controller
     public function getDownloads(){
         $clients = Client::orderBy('created_at','DESC')->get();
 
-        return view('Admin.Clients.telechargements');
+        return view('Admin.Clients.telechargements')->with(compact('clients'));
         //dd($clients);
     }
 
