@@ -68,6 +68,7 @@ Route::prefix('admin')
         Route::get('/ventes', 'VenteController@index');
         Route::get('/litiges', 'LitigeController@index');
         Route::get('/rapports', 'RapportController@index');
+        Route::get('/telechargements', 'CompteController@getdownloads');
         Route::get('/compte', 'CompteController@index');
         Route::get('/compte/enable/{id}', 'CompteController@enable');
         Route::get('/compte/disable/{id}', 'CompteController@disable');

@@ -27,8 +27,8 @@ class Admin
 	    if(in_array('dashboard',$path)){
 		    Session::put('active', 1);
 	    }
-	    if(in_array('ventes',$path)){
-		    Session::put('active', 2);
+	    if(in_array('telechargements',$path)){
+		    Session::put('active', 6);
 	    }
 
         if(in_array('fournisseurs',$path)){

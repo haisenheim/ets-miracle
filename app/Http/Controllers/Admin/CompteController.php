@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Client;
 use App\User;
 use Illuminate\Http\Request;
 
@@ -18,6 +19,11 @@ class CompteController extends Controller
         //
         $users = User::all();
         return view('/Admin/Compte/index')->with(compact('users'));
+    }
+
+    public function getDownloads(){
+        $clients = Client::orderBy('created_at','DESC')->get();
+        dd($clients);
     }
 
     public function enable($id){
