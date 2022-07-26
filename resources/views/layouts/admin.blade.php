@@ -59,15 +59,15 @@
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
           <li class="nav-item {{ $active==1?'active':'' }}">
-            <a href="/admin/dashboard" class="nav-link {{ $active==1?'active':'' }}">
+            <a href="/admin/dashboard" class="nav-link">
               <i class="nav-icon fas fa-tachometer-alt"></i>
               <p>
                 ACCUEIL
               </p>
             </a>
           </li>
-          <li class="nav-item">
-            <a href="/admin/parametres" class="nav-link {{ $active==2?'active':'' }}">
+          <li class="nav-item {{ $active==2?'active':'' }}">
+            <a href="/admin/parametres" class="nav-link">
               <i class="nav-icon fas fa-cogs"></i>
               <p>
                 PARAMETRES
@@ -75,32 +75,32 @@
             </a>
           </li>
 
-          <li class="nav-item">
-            <a href="/admin/budget" class="nav-link {{ $active==5?'active':'' }}">
+          <li class="nav-item {{ $active==5?'active':'' }}">
+            <a href="/admin/budget" class="nav-link">
               <i class="nav-icon fas fa-columns"></i>
               <p>
                 FACTURES
               </p>
             </a>
           </li>
-          <li class="nav-item">
-            <a href="/admin/telechargements" class="nav-link {{ $active==6?'active':'' }}">
+          <li class="nav-item {{ $active==6?'active':'' }}">
+            <a href="/admin/telechargements" class="nav-link">
               <i class="nav-icon fas fa-mobile"></i>
               <p>
                 TELECHARGEMENTS
               </p>
             </a>
           </li>
-          <li class="nav-item">
-            <a href="/admin/rapports" class="nav-link {{ $active==7?'active':'' }}">
+          <li class="nav-item {{ $active==7?'active':'' }}">
+            <a href="/admin/rapports" class="nav-link">
               <i class="nav-icon fas fa-file-excel"></i>
               <p>
                 EDITIONS
               </p>
             </a>
           </li>
-          <li class="nav-item">
-            <a href="/admin/compte" class="nav-link {{ $active==8?'active':'' }}">
+          <li class="nav-item {{ $active==8?'active':'' }}">
+            <a href="/admin/compte" class="nav-link">
               <i class="nav-icon fas fa-users"></i>
               <p>
                 Comptes utilisateurs
