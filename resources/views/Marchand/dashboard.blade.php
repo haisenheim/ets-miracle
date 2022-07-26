@@ -30,7 +30,7 @@
                                 <span class="fa fa-chart-line icon text-{{ $per_cartes>0?'success':'danger' }}"></span>
                             </div>
                             <div class="col-sm-12 col-md-10">
-                                <span class="percent">{{ $per_cartes>0?'+'.$per_cartes:$per_cartes }}%</span> <br>
+                                <span class="percent">{{ $per_cartes>0?'+'.number_format($per_cartes,2,',','.'):number_format($per_cartes,2,',','.') }}%</span> <br>
                                 <p>par rapport au mois dernier à période comparable</p>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
                                 <span class="fa fa-chart-line icon text-{{ $per_ventes>0?'success':'danger' }}"></span>
                             </div>
                             <div class="col-sm-12 col-md-10">
-                                <span class="percent">{{ $per_ventes>0?'+'.number_format($per_ventes,2,',','.'):number_format($per_ventes,2,',','.') }}%</span> <br>
+                                <span class="percent">{{ $per_ventes>0?'+'.number_format($per_ventes,1,',','.'):number_format($per_ventes,1,',','.') }}%</span> <br>
                                 <p>par rapport au mois dernier à période comparable</p>
                             </div>
                         </div>
