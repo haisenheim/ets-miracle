@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Marchand;
 
 use App\Http\Controllers\Controller;
+use App\Models\Achat;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RapportController extends Controller
 {
@@ -15,7 +17,11 @@ class RapportController extends Controller
     public function index()
     {
         //
-        return view('/Marchand/Rapports/index');
+        $achats = Achat::all()->where('fournisseur_id',Auth::user()->fournisseur_id);
+        $jours = $achats->groupBy(function($item){
+            return date_format($item->created_at,'d-m-Y');
+        });
+        return view('/Marchand/Rapports/index')->with(compact('jours'));
     }
 
 

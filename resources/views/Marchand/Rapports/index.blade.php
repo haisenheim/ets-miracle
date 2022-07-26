@@ -11,7 +11,40 @@
 @endsection
 
 @section('content')
-  <div class="row mb-2">
-        <p>ICI LES RAPPORTS</p>
+<div class="container rapport text-center">
+    <div class="card">
+        <div class="card-header">
+
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table-sm table table-striped data-table">
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>CARTES ACTIVES</th>
+                            <th>TOTAL DES VENTES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($jours as $k=>$v)
+                            <?php
+                                $values = collect($v);
+                                $cartes = $values->groupBy('carte_id');
+                                $ventes = $values->reduce(function($carry,$item){
+                                    return $carry + $item->montant;
+                                });
+                            ?>
+                            <tr>
+                                <td>{{ $k }}</td>
+                                <td>{{ count($cartes) }}</td>
+                                <td>{{ number_format($ventes,0,',','.') }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
   </div>
 @endsection

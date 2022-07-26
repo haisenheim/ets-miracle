@@ -75,11 +75,21 @@
             </a>
           </li>
 
+
+
           <li class="nav-item">
             <a href="/marchand/budget" class="nav-link {{ $active==5?'active':'' }}">
               <i class="nav-icon fas fa-columns"></i>
               <p>
                 BUDGETS
+              </p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/marchand/cartes" class="nav-link {{ $active==8?'active':'' }}">
+              <i class="nav-icon fas fa-card"></i>
+              <p>
+                CARTES
               </p>
             </a>
           </li>

@@ -136,6 +136,8 @@ Route::prefix('marchand')
             $factures = Facture::where('fournisseur_id',auth()->user()->fournisseur_id)->get();
             return view('Marchand.budget')->with(compact('cashbacks','factures'));
         });
+        Route::get('/cartes', 'CarteController@index');
+        
         Route::get('/articles', 'ArticleController@index');
         Route::get('/articles/list', 'ArticleController@getAll');
         Route::get('/categories', 'ArticleController@getCategories');
