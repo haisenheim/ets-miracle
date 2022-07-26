@@ -20,7 +20,7 @@
 
 @section('content')
   <div class="container-fluid">
-    <div class="">
+    <div class="table-responsive">
 
         <table class="table table-bordered table-striped table-sm data-table">
             <thead>
@@ -52,9 +52,6 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="pagination">
-            {{ $clients->links() }}
-        </div>
       </div>
   </div>
   <script src="{{asset('plugins/jquery/jquery.min.js')}}"></script>
