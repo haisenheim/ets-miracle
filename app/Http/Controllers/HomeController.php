@@ -35,12 +35,12 @@ class HomeController extends Controller
             }
 
             if(Auth::user()->role_id==2){
-                return redirect('marchand/dashboard');
+                return redirect('operateur/dashboard');
             }
             else{
-                return view('home');
+                return view('login');
             }
         }
-        return view('home');
+        return view('login');
     }
 }

@@ -52,12 +52,11 @@ class ClientController extends Controller
      * @param  \App\Models\Projet  $projet
      * @return \Illuminate\Http\Response
      */
-	public function show($token)
+	public function show($id)
 	{
-		//$projet = Creance::where('token',$token)->first();
 
-
-		return view('/Consultant/Creances/show')->with(compact('projet'));
+        $client = Client::find($id);
+		return view('/Admin/Clients/show')->with(compact('client'));
 	}
 
 

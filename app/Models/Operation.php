@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Operation extends Model
+{
+    //
+    protected $guarded = [];
+
+
+
+    public function client(){
+        return $this->belongsTo('App\Models\Client');
+    }
+
+    public function devise(){
+        return $this->belongsTo('App\Models\Devise');
+    }
+
+    public function user(){
+        return $this->belongsTo('App\User');
+    }
+    public function pays(){
+        return $this->belongsTo('App\Models\Pay','pay_id');
+    }
+
+    public function agence_id(){
+        return $this->belongsTo('App\Models\Agence','agence_id');
+    }
+
+    public function ville(){
+        return $this->belongsTo('App\Models\Ville','ville_id');
+    }
+
+    public function getMtpAttribute(){
+        $devise = $this->devise;
+        return $devise->valeur?$this->montant/$devise->valeur:$this->montant;
+    }
+
+    public function getNetAttribute(){
+        return $this->montant + $this->frais;
+    }
+
+}

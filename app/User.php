@@ -1,13 +1,10 @@
 <?php
 
 namespace App;
-
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable implements JWTSubject
+class User extends Authenticatable
 {
     use Notifiable;
 
@@ -36,30 +33,23 @@ class User extends Authenticatable implements JWTSubject
         'email_verified_at' => 'datetime',
     ];
 
-    public function getNameAttribute(){
-        return $this->first_name . "  ". $this->last_name;
+    public function username(){
+        return 'phone';
     }
 
-    public function fournisseur(){
-       return $this->belongsTo('App\Models\Fournisseur');
+
+    public function agence(){
+       return $this->belongsTo('App\Models\Agence');
     }
+
+    public function pay(){
+        return $this->belongsTo('App\Models\Pay');
+     }
+
 
     public function role(){
        return $this->belongsTo('App\Models\Role');
     }
 
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
 
-    /**
-     * Return a key value array, containing any custom claims to be added to the JWT.
-     *
-     * @return array
-     */
-    public function getJWTCustomClaims()
-    {
-        return [];
-    }
 }

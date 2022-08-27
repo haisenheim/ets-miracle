@@ -63,8 +63,7 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'marchand' => \App\Http\Middleware\Marchand::class,
-        'caissier' => \App\Http\Middleware\Caissier::class,
+        'operateur' => \App\Http\Middleware\Operateur::class,
         'admin' => \App\Http\Middleware\Admin::class,
         'jwt.verify' => \App\Http\Middleware\JwtMiddleware::class,
     ];

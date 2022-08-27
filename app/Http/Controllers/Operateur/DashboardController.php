@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers\Operateur;
+
+use App\Http\Controllers\Controller;
+use App\Models\Agence;
+use App\Models\Client;
+use App\Models\Devise;
+use App\Models\Operation;
+use App\Models\Pay;
+use App\Models\Tarif;
+use Carbon\Carbon;
+use PDF;
+
+class DashboardController extends Controller
+{
+
+	public function index()
+	{
+        $operations = Operation::where('user_id',auth()->user()->id)->whereDate('created_at',Carbon::today())->get();
+        $phone = request()->phone;
+        $pays = Pay::all();
+        $devises = Devise::all();
+       // dd(request()->phone);
+        if(request('beneficiaire')){
+            $agence = Agence::find(auth()->user()->agence_id);
+            if(request()->client_id){
+                $client = Client::find(request()->client_id);
+            }else{
+                $client = Client::create([
+                    'name'=>request('name'),
+                    'phone'=>request('phone'),
+                    'user_id'=>auth()->user()->id,
+                    'pay_id'=>$agence->pay_id,
+                ]);
+            }
+            $tarifs = Tarif::where('start_id',auth()->user()->pay_id)->where('end_id',request()->pay_id)->get();
+            if(!empty($tarifs)){
+                $tarif = null;
+                $montant = request('montant');
+                foreach($tarifs as $t){
+                    if($t->intervalle->min<$montant && $t->intervalle->max>$montant){
+                        $tarif = $t;
+                    }
+                }
+                if($tarif){
+                    $op = Operation::create([
+                        'name'=>date('ymdHis'). auth()->user()->id,
+                        'montant'=>request()->montant,
+                        'beneficiaire'=>request()->beneficiaire,
+                        'phone'=>request()->ben_phone,
+                        'user_id'=>auth()->user()->id,
+                        'pay_id'=>request()->pay_id,
+                        'agence_id'=>$agence->id,
+                        'devise_id'=>request()->devise_id,
+                        'ville_id'=>$agence->ville_id,
+                        'mois'=>date('m'),
+                        'annee'=>date('Y'),
+                        'client_id'=>$client->id,
+                        'token'=>sha1(date('ymdHis'). auth()->user()->id),
+                        'tarif_id'=>$tarif->id,
+                        'frais'=>$tarif->montant,
+                    ]);
+                    return view('Operateur/dashboard')->with(compact('operations','op'));
+                }else{
+                    return back();
+                }
+
+            }else{
+                return back();
+            }
+
+        }
+        if($phone){
+           $client = Client::where('phone',request()->phone)->first();
+           if($client){
+            return view('Operateur/dashboard')->with(compact('operations','client','pays','devises'));
+           }else{
+            return view('Operateur/dashboard')->with(compact('operations','phone','pays','devises'));
+           }
+        }
+		return view('Operateur/dashboard')->with(compact('operations'));
+	}
+
+    public function validerOperation($token){
+        $operation = Operation::where('token',$token)->first();
+        $operation->validated = 1;
+        $operation->save();
+        return redirect('/operateur/dashboard');
+    }
+
+    public function export(){
+        $operations = Operation::where('user_id',auth()->user()->id)->whereDate('created_at',Carbon::today())->get();
+        $pdf = Pdf::loadView('operateur.pdf.operations', ['operations'=>$operations]);
+        return $pdf->download('operation'.date('dmY').'.pdf');
+    }
+}

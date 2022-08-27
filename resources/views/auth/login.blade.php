@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="utf-8" />
-        <title>NyotaShop Manager</title>
+        <title>Miracle Service</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta content="NyotaShop Manager By Alliages Technologies" name="description" />
         <meta content="NyotaShop Manager" name="Clement ESSOMBA" />
@@ -14,7 +14,7 @@
         <style>
             body{
                 background: #f9faf9;
-                background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6);
+                background: linear-gradient(to right, #ebd64e,#FFFFFF,#ebe043);
             }
 
         </style>
@@ -34,7 +34,7 @@
                             <div class="card-body p-4">
                                  <div class="text-center mb-5">
                                     <a href="/" class="logo"><img src="{{ asset('img/logo.png') }}" style="border-radius: 50%" height="120" alt="logo"></a>
-                                    <h5 class="font-size-24 font-bold mb-4 text-info" style="margin-top:20px; font-weight: 900">NYOTA SHOP MANAGER</h5>
+                                    <h5 class="font-size-24 font-bold mb-4 text-danger" style="margin-top:20px; font-weight: 900">MIRACLE SERVICES</h5>
                                 </div>
 
                                 <div class="p-2">
@@ -44,7 +44,7 @@
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="form-group mb-4">
-                                                    <input type="email" name="email" class="form-control" id="email" placeholder="Saisir votre adresse email">
+                                                    <input type="text" name="phone" class="form-control" id="email" placeholder="Saisir votre numero de telephone">
                                                 </div>
                                                 <div class="form-group mb-4">
                                                     <input name="password" type="password" class="form-control" id="password" placeholder="Saisir votre mot de passe">
@@ -60,7 +60,7 @@
 
                                                 </div>
                                                 <div class="mt-4">
-                                                    <button class="btn btn-info btn-block waves-effect waves-light" type="submit">Se Connecter</button>
+                                                    <button class="btn btn-danger btn-block waves-effect waves-light" type="submit">Se Connecter</button>
                                                 </div>
 
                                             </div>

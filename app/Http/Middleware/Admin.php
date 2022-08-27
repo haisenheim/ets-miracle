@@ -27,19 +27,19 @@ class Admin
 	    if(in_array('dashboard',$path)){
 		    Session::put('active', 1);
 	    }
-	    if(in_array('telechargements',$path)){
-		    Session::put('active', 6);
+	    if(in_array('operations',$path)){
+		    Session::put('active', 2);
 	    }
 
-        if(in_array('fournisseurs',$path)){
-		    Session::put('active', 21);
+        if(in_array('users',$path)){
+		    Session::put('active', 4);
 	    }
 
         if(in_array('clients',$path)){
 		    Session::put('active', 3);
 	    }
-	    if(in_array('articles',$path)){
-		    Session::put('active', 4);
+	    if(in_array('agences',$path)){
+		    Session::put('active', 5);
 	    }
         if(in_array('fidelite',$path)){
 		    Session::put('active', 5);

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NyotaShop | Administration</title>
+    <title>MIRACLE SERVICES</title>
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -35,12 +35,11 @@
 <script src="{{asset('plugins/jquery/jquery.min.js')}}"></script>
 <style>
     aside .nav-pills .nav-link {
-        color: #1199EE;
+        color: #ffc107;;
     }
 
     .sidebar-dark-primary .nav-sidebar > .nav-item.active{
-        background-color: #1199EE;
-        color: #ffffff;
+        background-color: #ffc107;;
     }
     .sidebar-dark-primary .nav-sidebar > .nav-item.active>.nav-link{
         color: #ffffff;
@@ -48,10 +47,10 @@
 
     [class*="sidebar-dark-"] .nav-sidebar > .nav-item:hover{
         color: #bbbbbb;
-        background-color: #1199EE;
+        background-color: #ffc107;;
     }
     [class*="sidebar-dark-"] .nav-sidebar > .nav-item.menu-open > .nav-link, [class*="sidebar-dark-"] .nav-sidebar > .nav-item:hover > .nav-link {
-        background-color: #1199EE;
+        background-color: #ffc107;;
     }
     [class*="sidebar-dark-"] {
     background-color: #ffffff;
@@ -64,11 +63,11 @@
         border-bottom: 1px solid #bbbbbb;
     }
     [class*="sidebar-dark"] .brand-link, [class*="sidebar-dark"] .brand-link .pushmenu {
-        color: #1199EE;
+        color: #ffc107;;
     }
     [class*="sidebar-dark"] .brand-link:hover{
         color: #ffffff;
-        background-color: #1199EE;
+        background-color: #ffc107;;
     }
 </style>
 </head>

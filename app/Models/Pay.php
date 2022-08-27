@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Pay extends Model
+{
+    //
+
+
+    protected $guarded = [];
+
+    public function villes()
+    {
+        return $this->hasMany('App\Models\Ville');
+    }
+
+    public function agences()
+    {
+        return $this->hasMany('App\Models\Agence');
+    }
+
+    public function operations()
+    {
+        return $this->hasMany('App\Models\Operation');
+    }
+
+
+}

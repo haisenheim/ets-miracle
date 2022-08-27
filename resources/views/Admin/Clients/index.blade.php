@@ -1,22 +1,6 @@
 
 @extends('layouts.admin')
 
-@section('content-header')
-    <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h2 class="m-0 text-dark">Comptes Clients</h2>
-          </div><!-- /.col -->
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item"><a href="/national/dashboard">ACCUEIL</a></li>
-              <li class="breadcrumb-item">Clients</li>
-              <li class="breadcrumb-item active">Comptes</li>
-            </ol>
-          </div><!-- /.col -->
-        </div><!-- /.row -->
-      </div><!-- /.container-fluid -->
-@endsection
 
 @section('content')
   <div class="container-fluid">
@@ -27,9 +11,7 @@
                 <tr>
                     <th>NOM</th>
                     <th>TELEPHONE</th>
-                    <th>AGE</th>
-                    <th>VILLE</th>
-                    <th>Inscrit le</th>
+                    <th>PAYS</th>
                     <th></th>
                 </tr>
             </thead>
@@ -38,9 +20,7 @@
                     <tr>
                         <td>{{ $client->name }}</td>
                         <td>{{ $client->phone }}</td>
-                        <td>{{ $client->dtn?\Carbon\Carbon::parse($client->dtn)->diffInYears().' ans' :'-'  }}</td>
-                        <td>{{ $client->ville }}</td>
-                        <td>{{ date_format($client->created_at, 'd/m/Y H:i') }}</td>
+                        <td>{{ $client->pay?$client->pay->name:'-' }}</td>
                         <td></td>
                     </tr>
                 @endforeach

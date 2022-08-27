@@ -16,12 +16,12 @@
     ?>
 <div class="wrapper">
   <!-- Preloader -->
-  <div style="background: linear-gradient(to right, #5bbdd6,#FFFFFF,#5bbdd6);" class="preloader flex-column justify-content-center align-items-center">
+  <div style="background: linear-gradient(to right, #ebd64e,#FFFFFF,#ebe043);" class="preloader flex-column justify-content-center align-items-center">
     <img class="animation__shake" src="{{ asset('img/logo.png') }}" alt="NyotaShop Manager" height="160" width="160">
   </div>
 
   <!-- Navbar -->
-  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+  <nav class="main-header navbar navbar-expand navbar-warning navbar-light">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
       <li class="nav-item">
@@ -51,7 +51,7 @@
   <aside class="main-sidebar sidebar-dark-primary elevation-1">
     <!-- Brand Logo -->
 
-      <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">NYOTA</h3>
+      <h3 style="text-align:center; font-weight:600" class="brand-text brand-link">MIRACLE SERVICES</h3>
 
 
       <!-- Sidebar Menu -->
@@ -67,46 +67,47 @@
             </a>
           </li>
           <li class="nav-item {{ $active==2?'active':'' }}">
-            <a href="/admin/parametres" class="nav-link">
-              <i class="nav-icon fas fa-cogs"></i>
+            <a href="/admin/operations" class="nav-link">
+              <i class="nav-icon fas fa-coins"></i>
               <p>
-                PARAMETRES
+                OPERATIONS
+              </p>
+            </a>
+          </li>
+          <li class="nav-item {{ $active==3?'active':'' }}">
+            <a href="/admin/clients" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                CLIENTS
+              </p>
+            </a>
+          </li>
+          <li class="nav-item {{ $active==8?'active':'' }}">
+            <a href="/admin/tarifs" class="nav-link">
+              <i class="nav-icon fas fa-arrow-right"></i>
+              <p>
+                TARIFS
+              </p>
+            </a>
+          </li>
+          <li class="nav-item {{ $active==4?'active':'' }}">
+            <a href="/admin/users" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                UTILISATEURS
               </p>
             </a>
           </li>
 
           <li class="nav-item {{ $active==5?'active':'' }}">
-            <a href="/admin/budget" class="nav-link">
-              <i class="nav-icon fas fa-columns"></i>
+            <a href="/admin/agences" class="nav-link">
+              <i class="nav-icon fas fa-home"></i>
               <p>
-                FACTURES
+                AGENCES
               </p>
             </a>
           </li>
-          <li class="nav-item {{ $active==6?'active':'' }}">
-            <a href="/admin/telechargements" class="nav-link">
-              <i class="nav-icon fas fa-mobile"></i>
-              <p>
-                TELECHARGEMENTS
-              </p>
-            </a>
-          </li>
-          <li class="nav-item {{ $active==7?'active':'' }}">
-            <a href="/admin/rapports" class="nav-link">
-              <i class="nav-icon fas fa-file-excel"></i>
-              <p>
-                EDITIONS
-              </p>
-            </a>
-          </li>
-          <li class="nav-item {{ $active==8?'active':'' }}">
-            <a href="/admin/compte" class="nav-link">
-              <i class="nav-icon fas fa-users"></i>
-              <p>
-                Comptes utilisateurs
-              </p>
-            </a>
-          </li>
+
           <li class="nav-item">
             <a href="/logout" class="nav-link">
               <i class="nav-icon fas fa-logout"></i>
@@ -128,7 +129,7 @@
 
 
     <!-- Main content -->
-    <section class="content" style="">
+    <section class="content p-3" style="">
         @yield('content')
     </section>
     <!-- /.content -->
