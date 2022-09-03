@@ -59,23 +59,23 @@ table.dataTable td, table.dataTable th {
 }
     </style>
     <?php $op = $operation; ?>
-    <div class="card" style="margin-bottom: 20px;">
-        <div class="card-header" style="max-width: 700px; margin:40px auto;">
+    <div class="card" style="margin-bottom: 40px;">
+        <div class="card-header" style="max-width: 700px; margin:10px auto;">
             <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
-            <div><span style="font-weight: 800; font-size:1.5rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
-            <div><span style="font-weight: 800; font-size:1rem;">TEL: 040179509</span></div>
+            <div><span style="font-weight: 700; font-size:1.2rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
+            <div><span style="font-weight: 700; font-size:1rem;">TEL: 040179509</span></div>
         </div>
         <h5>RECU CLIENT</h5>
         <div class="card-body">
-            <p>Code : <b>{{ $op->name }}</b></p>
-            <p>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
-            <p>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b></p>
-            <p>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b></p>
-            <p>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b></p>
-            <p>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b></p>
-            <p>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b></p>
+            Code : <b>{{ $op->name }}</b>
+            <br>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
+            <br>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b>
+            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b>
+            <br>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b>
+            <br>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b>
+            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b>
         </div>
-        <div style="margin: 30px 40px;">
+        <div style="margin: 3px 40px;">
                 <div style="max-width: 800px; margin:10px auto"><h5>Signature</h5></div>
             <div style="float: left" class="div-signature">
                 CAISSE
@@ -89,22 +89,22 @@ table.dataTable td, table.dataTable th {
     <hr>
 
     <div class="card">
-        <div class="card-header" style="max-width: 700px; margin:40px auto;">
+        <div class="card-header" style="max-width: 700px; margin:10px auto;">
             <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
-            <div><span style="font-weight: 800; font-size:1.5rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
+            <div><span style="font-weight: 800; font-size:1.2rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
             <div><span style="font-weight: 800; font-size:1rem;">TEL: 040179509</span></div>
         </div>
         <h6>RECU CAISSE</h6>
         <div class="card-body">
-            <p>Code : <b>{{ $op->name }}</b></p>
-            <p>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
-            <p>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b></p>
-            <p>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b></p>
-            <p>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b></p>
-            <p>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b></p>
-            <p>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b></p>
+            Code : <b>{{ $op->name }}</b>
+            <br>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
+            <br>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b>
+            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b>
+            <br>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b>
+            <br>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b>
+            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b>
         </div>
-        <div style="margin: 30px 40px;">
+        <div style="margin: 3px 40px;">
                 <div style="max-width: 800px; margin:10px auto"><h5>Signature</h5></div>
             <div style="float: left" class="div-signature">
                 CAISSE
