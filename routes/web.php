@@ -1,8 +1,13 @@
 <?php
 
+use App\Models\Agence;
 use App\Models\Client;
+use App\Models\Devise;
 use App\Models\Intervalle;
+use App\Models\Operation;
+use App\Models\Pay;
 use App\Models\Tarif;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -87,6 +92,76 @@ Route::prefix('operateur')
         Route::get('/operation/valider/{token}','DashboardController@validerOperation');
         Route::get('/operations/export','DashboardController@export');
         Route::get('/print/{token}','DashboardController@imprimer');
+        Route::post('/search/phone',function(){
+            $client = Client::where('phone',request()->phone)->first();
+            $phone = request()->phone;
+            $pays = Pay::all();
+            $devises = Devise::all();
+            if($client){
+                return view('Operateur.saisie_client')->with(compact('client','pays','devises'));
+            }else{
+                return view('Operateur.saisie_phone')->with(compact('phone','pays','devises'));
+            }
+        });
+
+        Route::post('/save',function(Request $request){
+            if(request('beneficiaire')){
+                $agence = Agence::find(auth()->user()->agence_id);
+                if(request()->client_id){
+                    $client = Client::find(request()->client_id);
+                }else{
+                    $client = Client::create([
+                        'name'=>request('name'),
+                        'phone'=>request('phone'),
+                        'user_id'=>auth()->user()->id,
+                        'pay_id'=>$agence->pay_id,
+                    ]);
+                }
+                $tarifs = Tarif::where('start_id',auth()->user()->pay_id)->where('end_id',request()->pay_id)->get();
+                if(!empty($tarifs)){
+                    $tarif = null;
+                    $montant = request('montant');
+                    foreach($tarifs as $t){
+                        if($t->intervalle->min<$montant && $t->intervalle->max>$montant){
+                            $tarif = $t;
+                        }
+                    }
+                    if($tarif){
+                        $op = Operation::create([
+                            'name'=>date('ymdHis'). auth()->user()->id,
+                            'montant'=>request()->montant,
+                            'beneficiaire'=>request()->beneficiaire,
+                            'phone'=>request()->ben_phone,
+                            'user_id'=>auth()->user()->id,
+                            'pay_id'=>request()->pay_id,
+                            'agence_id'=>$agence->id,
+                            'devise_id'=>request()->devise_id,
+                            'ville_id'=>$agence->ville_id,
+                            'mois'=>date('m'),
+                            'annee'=>date('Y'),
+                            'client_id'=>$client->id,
+                            'token'=>sha1(date('ymdHis'). auth()->user()->id),
+                            'tarif_id'=>$tarif->id,
+                            'frais'=>$tarif->montant,
+                        ]);
+                        $request->session()->flash('success','Saisie terminee, Vous devez maintenant valider cette operation !!!');
+                        return view('Operateur/after_saisie')->with(compact('op'));
+                    }else{
+                        $request->session()->flash('danger','Pas de tarif pour ce montant !!!');
+                        return back();
+                    }
+
+                }else{
+                    $request->session()->flash('danger','Pas de tarif pour ce pays !!!');
+                    return back();
+                }
+
+            }
+            else{
+                $request->session()->flash('warning','Le beneficiaire n\'exite pas !!!');
+                return back();
+            }
+        });
        // Route::post('/clients', 'ClientController@store');
        // Route::post('/operations', 'OperaionController@store');
     });

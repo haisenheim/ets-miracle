@@ -88,6 +88,9 @@
 
     <!-- Main content -->
     <section class="content" style="">
+        <div class="container">
+            @include('includes.flash-message')
+       </div>
         @yield('content')
     </section>
     <!-- /.content -->

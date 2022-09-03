@@ -8,156 +8,7 @@
   <div class="container">
         <div style="min-height: 100px;" class="bg-light mt-3 p-3">
             <div>
-                @if(isset($op))
-                    <div class="card">
-                        <div class="card-body">
-                            <p>&numero; : <b>{{ $op->name }}</b></p>
-                            <p>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
-                            <p>Beneficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b></p>
-                            <p>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b></p>
-                            <p>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b></p>
-                            <p>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b></p>
-                            <p>Montant a percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b></p>
-
-                            <a class="btn btn-success" href="/operateur/operation/valider/{{ $op->token }}">VALIDER <i class="fa fa-check-circle"></i></a>
-                        </div>
-                    </div>
-
-                @else
-
-                @if(isset($client))
-                <form action="/operateur/dashboard" method="post">
-                    @csrf
-                    <fieldset>
-                        <legend>Infos du client</legend>
-                        <div class="row">
-                            <input type="hidden" value="{{ $client->id }}" name="client_id">
-                            <div class="col-md-7 col-sm-12">
-                                <div class="form-group">
-                                    <input type="text" name="name" disabled value="{{ $client->name }}"  placeholder="Saisir le nom du client ..." class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-md-5 col-sm-12">
-                                <div class="form-group">
-                                    <input type="text" name="phone" disabled value="{{ $client->phone }}" placeholder="Saisir le Numero de telephone du client ..." class="form-control">
-                                </div>
-                            </div>
-                        </div>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Infos de l'operation</legend>
-                        <div class="row">
-                            <div class="col-md-8 col-sm-12">
-                                <div class="form-group">
-                                    <input type="text" name="beneficiaire" required  placeholder="Saisir le nom du beneficiaire" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <input type="text" name="ben_phone" required  placeholder="Numero de telephone du beneficiaire" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-md-6 col-sm-12">
-                                <div class="form-group">
-                                    <input type="number" name="montant" required  placeholder="Montant en fcfa" class="form-control">
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-sm-12">
-                                <div class="form-group">
-                                    <select name="pay_id" id="" required class="form-control">
-                                        <option value="">Pays de destination</option>
-                                        @foreach ($pays as $pay)
-                                            <option value="{{ $pay->id }}">{{ $pay->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-2 col-sm-12">
-                                <div class="form-group">
-                                    <select name="devise_id" id="" required class="form-control">
-                                        <option value="">DEVISE</option>
-                                        @foreach ($devises as $dev)
-                                            <option value="{{ $dev->id }}">{{ $dev->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-3 col-sm-12">
-                                <div class="form-group">
-                                    <input type="submit" value="Enregistrer" class="btn btn-danger">
-                                </div>
-                            </div>
-                        </div>
-                    </fieldset>
-                </form>
-                @else
-                    @if(isset($phone))
-                        <form action="/operateur/dashboard" method="post">
-                            @csrf
-                            <fieldset>
-                                <legend>Infos du client</legend>
-                                <div class="row">
-                                    <div class="col-md-7 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="text" name="name"  placeholder="Saisir le nom du client ..." class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-5 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="text" name="phone" value="{{ $phone }}" placeholder="Saisir le Numero de telephone du client ..." class="form-control">
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-                            <fieldset>
-                                <legend>Infos de l'operation</legend>
-                                <div class="row">
-                                    <div class="col-md-8 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="text" name="beneficiaire" required  placeholder="Saisir le nom du beneficiaire" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="text" name="ben_phone" required  placeholder="Numero de telephone du beneficiaire" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="number" name="montant" required  placeholder="Montant en fcfa" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4 col-sm-12">
-                                        <div class="form-group">
-                                            <select name="pay_id" id="" required class="form-control">
-                                                <option value="">Pays de destination</option>
-                                                @foreach ($pays as $pay)
-                                                    <option value="{{ $pay->id }}">{{ $pay->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-2 col-sm-12">
-                                        <div class="form-group">
-                                            <select name="devise_id" id="" required class="form-control">
-                                                <option value="">DEVISE</option>
-                                                @foreach ($devises as $dev)
-                                                    <option value="{{ $dev->id }}">{{ $dev->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3 col-sm-12">
-                                        <div class="form-group">
-                                            <input type="submit" value="Enregistrer" class="btn btn-danger">
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-                        </form>
-
-                    @else
-                        <form action="/operateur/dashboard" method="post">
+                        <form action="/operateur/search/phone" method="post">
                             @csrf
                             <div class="row">
                                 <div class="col-md-5 col-sm-12">
@@ -172,12 +23,6 @@
                                 </div>
                             </div>
                         </form>
-                    @endif
-                @endif
-
-                @endif
-
-
             </div>
         </div>
         <div class="table-responsive">
@@ -204,7 +49,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <?php $somme = 0; ?>
+                            <?php $somme = 0; $frais = 0; $mt = 0; ?>
                             @foreach ($operations as $operation)
                                 <tr>
                                     <td>{{ date_format($operation->created_at,'H:i:s') }}</td>
@@ -215,13 +60,35 @@
                                     <td>{{ $operation->client?$operation->client->name:'-' }} - {{ $operation->client?$operation->client->phone:'-' }}</td>
                                     <td>{{ $operation->beneficiaire }} - {{ $operation->phone }} - {{ $operation->pays->code }}</td>
                                 </tr>
-                                <?php $somme = $somme + $operation->net; ?>
+                                <?php
+                                $somme = $somme + $operation->net;
+                                $frais = $frais + $operation->frais;
+                                $mt = $mt + $operation->montant;
+                                ?>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
                 <div class="card-footer">
-                    CAISSE : <b>{{ number_format($somme,0,',','.') }}</b>
+                    <ul class="list-inline">
+                        <li class="list-inline-item">
+                            <span class="badge badge-success">
+                                CAISSE : <b>{{ number_format($somme,0,',','.') }} XAF</b>
+                            </span>
+                        </li>
+                        <li class="list-inline-item">
+                            <span class="badge badge-info">
+                                FRAIS : <b>{{ number_format($frais,0,',','.') }} XAF</b>
+                            </span>
+                        </li>
+                        <li class="list-inline-item">
+                            <span class="badge badge-secondary">
+                            ENVOIS : <b>{{ number_format($mt,0,',','.') }} XAF</b>
+                            </span>
+                        </li>
+                    </ul>
+
+
                 </div>
             </div>
         </div>
