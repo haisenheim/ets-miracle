@@ -3,12 +3,11 @@
 
 
 @section('content')
-<link href="/css/select2.min.css" rel="stylesheet" />
-<script src="/js/select2.min.js"></script>
   <div class="container">
         <div style="min-height: 100px;" class="bg-light mt-3 p-3">
             <div>
-                        <form action="/operateur/search/phone" method="get">
+                        <form action="/operateur/search/phone" method="POST">
+                            @csrf
                             <div class="row">
                                 <div class="col-md-5 col-sm-12">
                                     <div class="form-group">
@@ -93,30 +92,5 @@
         </div>
 
   </div>
-  <style>
-    .select2-container--default.select2-container--focus .select2-selection--single, .select2-container--default.select2-container--focus .select2-selection--multiple {
-        border-color: #cccccc;
-        padding: 1.3rem;
-    }
-    .select2-container--default .select2-selection--single {
-        background-color: #fff;
-        border: 1px solid #aaa;
-        border-radius: 4px;
-        padding: 1.3rem;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #333333;
-        line-height: 12px;
-    }
-  </style>
-  <script>
-        $('#client_id').select2({
-            placeholder:'Selectionner un client',
-            ajax: {
-                url: 'https://api.github.com/search/repositories',
-                dataType: 'json'
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-    });
-  </script>
+
 @endsection

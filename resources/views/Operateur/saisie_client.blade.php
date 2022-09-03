@@ -1,10 +1,9 @@
 
 @extends('layouts.operateur')
-
 @section('content')
   <div class="container">
         <div style="min-height: 100px;" class="bg-light mt-3 p-3">
-            <form action="/operateur/save" method="post">
+            <form action="/operateur/transactions" method="POST">
                 @csrf
                 <fieldset>
                     <legend>Infos du client</legend>
@@ -62,7 +61,7 @@
                         </div>
                         <div class="col-md-3 col-sm-12">
                             <div class="form-group">
-                                <button class="btn btn-danger btn-sm" type="submit">ENREGISTRER</button>
+                                <button class="btn btn-danger btn-sm" id="btn-save" type="submit">ENREGISTRER</button>
                             </div>
                         </div>
                     </div>
@@ -71,4 +70,32 @@
         </div>
 
   </div>
+
+  <script>
+    $('#btn-save_').click(function(e){
+        console.log("Oooooooohhhhh");
+        e.preventDefault();
+        var form ={};
+        form.client_id=$('#client_id').val();
+
+        form.beneficiaire=$('#beneficiaire').val();
+        form.ben_phone=$('#ben_phone').val();
+        form.montant=$('#montant').val();
+        form.pay_id=$('#pay_id').val();
+        form.devise_id=$('#devise_id').val();
+        $.ajax({
+            url:'/operateur/save',
+            type:'POST',
+            dataType:'json',
+            data:{donnee:form,_token:$('input[name="_token"]').val()},
+            success:function(data){
+                window.location.replace('/operateur/operation/validate'+data);
+            },
+            error:function(){
+                console.log("Erreur de soumission");
+            }
+        });
+    });
+</script>
+
 @endsection

@@ -90,6 +90,7 @@ Route::prefix('admin')
 
     });
 
+
 Route::prefix('operateur')
     ->namespace('Operateur')
     ->middleware(['auth','operateur'])
@@ -99,19 +100,17 @@ Route::prefix('operateur')
         Route::get('/operation/valider/{token}','DashboardController@validerOperation');
         Route::get('/operations/export','DashboardController@export');
         Route::get('/print/{token}','DashboardController@imprimer');
-        Route::get('/search/phone',function(){
-            $client = Client::where('phone',request()->phone)->first();
-            $phone = request()->phone;
+        Route::resource('transactions', TransactionController::class);
+        Route::post('/search/phone','DashboardController@searchPhone');
+        Route::get('saisie/{id}',function($id){
+            $client = Client::find($id);
             $pays = Pay::all();
             $devises = Devise::all();
-            if($client){
-                return view('Operateur.saisie_client')->with(compact('client','pays','devises'));
-            }else{
-                return view('Operateur.saisie_phone')->with(compact('phone','pays','devises'));
-            }
+            return view('Operateur.saisie_client')->with(compact('client','pays','devises'));
         });
-
-        Route::post('/save',function(Request $request){
+        Route::post('/save','DashboardController@save');
+        /*
+        Route::get('/search/phone',function(Request $request){
             if(request('beneficiaire')){
                 $agence = Agence::find(auth()->user()->agence_id);
                 if(request()->client_id){
@@ -168,7 +167,7 @@ Route::prefix('operateur')
                 $request->session()->flash('warning','Le beneficiaire n\'exite pas !!!');
                 return back();
             }
-        });
+        }); */
        // Route::post('/clients', 'ClientController@store');
        // Route::post('/operations', 'OperaionController@store');
     });
