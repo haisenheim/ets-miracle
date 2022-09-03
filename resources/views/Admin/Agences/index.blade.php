@@ -4,9 +4,9 @@
 
 
 @section('content')
-  <div class="container">
+  <div class="container-fluid">
         <div class="row">
-            <div class="col-md-8 col-sm-12">
+            <div class="col-md-12 col-sm-12">
                 <div class="card">
                     <div class="card-header">
                         <h3>LISTE DES AGENCES</h3>
