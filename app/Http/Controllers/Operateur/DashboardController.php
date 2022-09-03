@@ -97,7 +97,7 @@ class DashboardController extends Controller
 
     public function imprimer($token){
         $operation = Operation::where('token',$token)->first();
-        $pdf = Pdf::loadView('operateur.pdf.operation', ['operation'=>$operation]);
+        $pdf = Pdf::loadView('Operateur.pdf.operation', ['operation'=>$operation]);
         return $pdf->stream('operation-'.$operation->name.'.pdf');
     }
 }
