@@ -86,12 +86,18 @@ class DashboardController extends Controller
         $operation = Operation::where('token',$token)->first();
         $operation->validated = 1;
         $operation->save();
-        return redirect('/operateur/dashboard');
+        return redirect('/operateur/print/'.$operation->token);
     }
 
     public function export(){
         $operations = Operation::where('user_id',auth()->user()->id)->whereDate('created_at',Carbon::today())->get();
         $pdf = Pdf::loadView('operateur.pdf.operations', ['operations'=>$operations]);
         return $pdf->download('operation'.date('dmY').'.pdf');
+    }
+
+    public function imprimer($token){
+        $operation = Operation::where('token',$token)->first();
+        $pdf = Pdf::loadView('operateur.pdf.operation', ['operation'=>$operation]);
+        return $pdf->stream('operation-'.$operation->name.'.pdf');
     }
 }

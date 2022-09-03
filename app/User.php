@@ -51,5 +51,13 @@ class User extends Authenticatable
        return $this->belongsTo('App\Models\Role');
     }
 
+    public function getStatusAttribute(){
+        $data = ['color'=>'danger','name'=>'bloque'];
+        if($this->active){
+            $data = ['color'=>'success','name'=>'actif'];
+        }
+        return $data;
+    }
+
 
 }

@@ -26,7 +26,7 @@ class Operation extends Model
         return $this->belongsTo('App\Models\Pay','pay_id');
     }
 
-    public function agence_id(){
+    public function agence(){
         return $this->belongsTo('App\Models\Agence','agence_id');
     }
 

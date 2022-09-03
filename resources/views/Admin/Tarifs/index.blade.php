@@ -108,7 +108,7 @@
             </form>
         @else
 
-        <form method="get" action="/admin/tarifs/generate">
+        <form method="get" action="/admin/tarifs/load">
             <div class="modal-body">
               <fieldset>
                   <legend>Pays</legend>
@@ -135,7 +135,7 @@
               </fieldset>
             </div>
             <div class="modal-footer justify-content-between">
-              <button type="submit" class="btn btn-danger">GENERER</button>
+              <button type="submit" class="btn btn-danger">CHARGER</button>
             </div>
             </form>
 

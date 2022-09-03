@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agence;
 use App\Models\Client;
 use App\Models\Pay;
 use App\Models\Role;
@@ -20,9 +21,8 @@ class UserController extends Controller
     {
         //
         $users = User::all();
-        $roles = Role::all();
-        $pays = Pay::all();
-        return view('/Admin/Users/index')->with(compact('users','roles','pays'));
+        $agences = Agence::all();
+        return view('/Admin/Users/index')->with(compact('users','agences'));
     }
 
     /**
@@ -47,7 +47,31 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->all();
+        $agence = Agence::find($request->agence_id);
+        $data['pay_id'] = $agence->pay_id;
+        $data['password'] = bcrypt($request->password);
+        $data['token'] = sha1(date('Ymdsih'));
+        $data['role_id'] = 2;
+        User::create($data);
+
+        return back();
+    }
+
+    public function disable($id){
+        $slide = User::where('id',$id)->first();
+        $slide->active = 0;
+        $slide->save();
+        return back();
+
+    }
+
+    public function enable($id){
+        $slide = User::where('id',$id)->first();
+        $slide->active = 1;
+        $slide->save();
+        return back();
+
     }
 
     /**
@@ -59,8 +83,6 @@ class UserController extends Controller
 	public function show($id)
 	{
 		$user = User::find($id);
-
-
 		return view('/Admin/Users/show')->with(compact('user'));
 	}
 

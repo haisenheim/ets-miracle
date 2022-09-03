@@ -16,7 +16,7 @@
                             <tr>
                                 <th>DATE</th>
                                 <th>&numero;</th>
-                                <th>DE</th>
+                                <th>OPERATEUR</th>
                                 <th>A</th>
                                 <th>MONTANT</th>
                                 <th>EXPEDITEUR</th>
@@ -29,11 +29,11 @@
                                 <tr>
                                     <td>{{ date_format($operation->created_at,'d/m/Y H:i:s') }}</td>
                                     <td><a href="/admin/operations/{{ $operation->id }}">{{ $operation->name }}</a></td>
-                                    <td>{{ $operation->agence?$operation->agence->pay->name:'-' }}</td>
+                                    <td>{{ $operation->user?$operation->user->name."(".$operation->agence->name.")":'-' }}</td>
                                     <td>{{ $operation->pays?$operation->pays->code:'-' }}</td>
                                     <td>{{ number_format($operation->montant,0,',','.') }}</td>
                                     <td>{{ $operation->client?$operation->client->name:'-' }}</td>
-                                    <td>{{ $operation->beneficiare }} <span>( {{ $operation->phone }} )</span></td>
+                                    <td>{{ $operation->beneficiaire }} <span>( {{ $operation->phone }} )</span></td>
                                     <td></td>
                                 </tr>
                             @endforeach

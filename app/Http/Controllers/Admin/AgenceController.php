@@ -56,6 +56,22 @@ class AgenceController extends Controller
         return back();
     }
 
+    public function disable($id){
+        $slide = Agence::where('id',$id)->first();
+        $slide->active = 0;
+        $slide->save();
+        return back();
+
+    }
+
+    public function enable($id){
+        $slide = Agence::where('id',$id)->first();
+        $slide->active = 1;
+        $slide->save();
+        return back();
+
+    }
+
     /**
      * Display the specified resource.
      *

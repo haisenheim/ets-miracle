@@ -46,6 +46,22 @@ class OperationController extends Controller
         //
     }
 
+    public function disable($id){
+        $slide = Operation::where('id',$id)->first();
+        $slide->active = 0;
+        $slide->save();
+        return back();
+
+    }
+
+    public function enable($id){
+        $slide = Operation::where('id',$id)->first();
+        $slide->active = 1;
+        $slide->save();
+        return back();
+
+    }
+
     /**
      * Display the specified resource.
      *
@@ -56,7 +72,7 @@ class OperationController extends Controller
 	{
         $operation = Operation::find($id);
 
-		return view('/Admin/Operation/show')->with(compact('operation'));
+		return view('/Admin/Operations/show')->with(compact('operation'));
 	}
 
 
