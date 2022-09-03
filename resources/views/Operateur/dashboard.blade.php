@@ -8,8 +8,7 @@
   <div class="container">
         <div style="min-height: 100px;" class="bg-light mt-3 p-3">
             <div>
-                        <form action="/operateur/search/phone" method="post">
-                            @csrf
+                        <form action="/operateur/search/phone" method="get">
                             <div class="row">
                                 <div class="col-md-5 col-sm-12">
                                     <div class="form-group">

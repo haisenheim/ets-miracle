@@ -61,7 +61,7 @@
                         </div>
                         <div class="col-md-3 col-sm-12">
                             <div class="form-group">
-                                <input type="submit" value="Enregistrer" class="btn btn-danger">
+                                <button class="btn btn-danger btn-sm" type="submit">ENREGISTRER</button>
                             </div>
                         </div>
                     </div>

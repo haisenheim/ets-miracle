@@ -92,7 +92,7 @@ Route::prefix('operateur')
         Route::get('/operation/valider/{token}','DashboardController@validerOperation');
         Route::get('/operations/export','DashboardController@export');
         Route::get('/print/{token}','DashboardController@imprimer');
-        Route::post('/search/phone',function(){
+        Route::get('/search/phone',function(){
             $client = Client::where('phone',request()->phone)->first();
             $phone = request()->phone;
             $pays = Pay::all();
