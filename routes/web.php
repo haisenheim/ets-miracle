@@ -8,6 +8,7 @@ use App\Models\Operation;
 use App\Models\Pay;
 use App\Models\Tarif;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
 	return view('auth/login');
+});
+
+
+Route::get('/clear-cache', function() {
+    Artisan::call('cache:clear');
+    return "Cache is cleared";
 });
 
 Route::get('/policy',function(){
