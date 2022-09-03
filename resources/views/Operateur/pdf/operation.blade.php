@@ -60,10 +60,10 @@ table.dataTable td, table.dataTable th {
     </style>
     <?php $op = $operation; ?>
     <div class="card" style="margin-bottom: 20px;">
-        <div class="card-header" style="max-width: 700px; margin:30px auto;">
-            <div class="header"> <h1>ETS MIRACLE SERVICES</h1></div>
-            <div><h4>GRANDE MOSQUEE (GALERIE PANAFRICAINE)</h4></div>
-            <div><h5>TEL: 040179509</h5></div>
+        <div class="card-header" style="max-width: 700px; margin:40px auto;">
+            <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
+            <div><span style="font-weight: 800; font-size:1.5rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
+            <div><span style="font-weight: 800; font-size:1rem;">TEL: 040179509</span></div>
         </div>
         <h5>RECU CLIENT</h5>
         <div class="card-body">
@@ -81,7 +81,7 @@ table.dataTable td, table.dataTable th {
                 CAISSE
             </div>
             <div style="float: right" class="div-signature">
-                CAISSE
+                CLIENT
             </div>
         </div>
     </div>
@@ -90,9 +90,9 @@ table.dataTable td, table.dataTable th {
 
     <div class="card">
         <div class="card-header" style="max-width: 700px; margin:40px auto;">
-            <div class="header"> <h1>ETS MIRACLE SERVICES</h1></div>
-            <div><h4>GRANDE MOSQUEE (GALERIE PANAFRICAINE)</h4></div>
-            <div><h5>TEL: 040179509</h5></div>
+            <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
+            <div><span style="font-weight: 800; font-size:1.5rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
+            <div><span style="font-weight: 800; font-size:1rem;">TEL: 040179509</span></div>
         </div>
         <h6>RECU CAISSE</h6>
         <div class="card-body">
@@ -110,7 +110,7 @@ table.dataTable td, table.dataTable th {
                 CAISSE
             </div>
             <div style="float: right" class="div-signature">
-                CAISSE
+                CLIENT
             </div>
         </div>
     </div>
