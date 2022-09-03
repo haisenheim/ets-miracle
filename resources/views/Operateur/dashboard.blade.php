@@ -185,7 +185,9 @@
                 <div class="card-header">
                     <h5 class="card-title">OPERATIONS DE LA JOURNEE</h5>
                     <div class="pull-right">
-                        <a class="btn btn-sm btn-danger" href="/operateur/operations/export">Exporter</a>
+                        @if($operations->count())
+                         <a class="btn btn-sm btn-danger" href="/operateur/operations/export">Exporter</a>
+                        @endif
                     </div>
                 </div>
                 <div class="card-body">
