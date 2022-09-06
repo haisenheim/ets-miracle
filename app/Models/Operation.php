@@ -22,6 +22,7 @@ class Operation extends Model
     public function user(){
         return $this->belongsTo('App\User');
     }
+
     public function pays(){
         return $this->belongsTo('App\Models\Pay','pay_id');
     }
@@ -35,8 +36,9 @@ class Operation extends Model
     }
 
     public function getMtpAttribute(){
-        $devise = $this->devise;
-        return $devise->valeur?$this->montant/$devise->valeur:$this->montant;
+        $de = $this->agence->pay->devise;
+        $dd = $this->pays->devise;
+        return $de->valeur?$this->montant*($de->valeur/$dd->valeur):$this->montant;
     }
 
     public function getNetAttribute(){
