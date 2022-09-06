@@ -70,10 +70,10 @@ table.dataTable td, table.dataTable th {
             Code : <b>{{ $op->name }}</b>
             <br>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
             <br>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b>
-            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b>
+            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}{{ $op->agence->pay->devise->abb }}</b>
             <br>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b>
             <br>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b>
-            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b>
+            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->pays->devise->abb }}</b>
         </div>
         <div style="margin: 3px 40px;">
                 <div style="max-width: 800px; margin:10px auto"><h5>Signature</h5></div>
@@ -99,10 +99,10 @@ table.dataTable td, table.dataTable th {
             Code : <b>{{ $op->name }}</b>
             <br>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
             <br>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b>
-            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b>
+            <br>Montant : <b>{{ number_format($op->montant,0,',','.') }}{{ $op->agence->pay->devise->abb }}</b>
             <br>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b>
             <br>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b>
-            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b>
+            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->pays->devise->abb }}</b>
         </div>
         <div style="margin: 3px 40px;">
                 <div style="max-width: 800px; margin:10px auto"><h5>Signature</h5></div>
