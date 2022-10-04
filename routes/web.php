@@ -100,6 +100,8 @@ Route::prefix('operateur')
         Route::get('/operation/valider/{token}','DashboardController@validerOperation');
         Route::get('/operations/export','DashboardController@export');
         Route::get('/print/{token}','DashboardController@imprimer');
+        Route::get('/operation/get-by-name','TransactionController@getByName');
+        Route::get('/operation/confirm-retrait/{token}','TransactionController@confirmRetrait');
         Route::resource('transactions', TransactionController::class);
         Route::post('/search/phone','DashboardController@searchPhone');
         Route::get('saisie/{id}',function($id){

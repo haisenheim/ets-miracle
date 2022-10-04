@@ -9,7 +9,7 @@ class Operation extends Model
     //
     protected $guarded = [];
 
-
+    protected $dates =['received_at'];
 
     public function client(){
         return $this->belongsTo('App\Models\Client');

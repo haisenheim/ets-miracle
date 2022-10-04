@@ -8,6 +8,8 @@ use App\Models\Client;
 use App\Models\Operation;
 use App\Models\Tarif;
 use Illuminate\Http\Request;
+use Matrix\Operators\Operator;
+use PDF;
 
 class TransactionController extends Controller
 {
@@ -20,6 +22,28 @@ class TransactionController extends Controller
     {
         //
         return view('/Marchand/Ventes/index');
+    }
+
+
+    public function getByName(){
+        $op = Operation::where('name',request('name'))->first();
+        if($op){
+            return view('Operateur/before_retrait')->with(compact('op'));
+        }else{
+            request()->session()->flash('danger','Oouuppp!!! Cette operation n\'existe pas !');
+            return redirect('/operateur/dashboard');
+        }
+    }
+
+    public function confirmRetrait($token){
+        $operation = Operation::where('token',$token)->first();
+        $operation->received_at = new \DateTime();
+        $operation->received_by = auth()->user()->id;
+        $operation->received_agence_id = auth()->user()->agence_id;
+        $operation->save();
+        $pdf = Pdf::loadView('Operateur.pdf.retrait', ['operation'=>$operation]);
+        return $pdf->stream('retrait-'.$operation->name.'.pdf');
+       // return view('Operateur.pdf.retrait')->with(compact('operation'));
     }
 
 

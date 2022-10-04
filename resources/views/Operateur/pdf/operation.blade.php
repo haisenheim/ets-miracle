@@ -86,6 +86,10 @@ table.dataTable td, table.dataTable th {
         </div>
     </div>
 
+    <div style="margin-top: 30px">
+        <h6>{{ date_format($op->created_at,'d/m/Y  H:i:s') }}</h6>
+    </div>
+
     <hr>
 
     <div class="card">
@@ -112,6 +116,9 @@ table.dataTable td, table.dataTable th {
             <div style="float: right" class="div-signature">
                 CLIENT
             </div>
+        </div>
+        <div style="margin-top: 30px">
+            <h6>{{ date_format($op->created_at,'d/m/Y  H:i:s') }}</h6>
         </div>
     </div>
 

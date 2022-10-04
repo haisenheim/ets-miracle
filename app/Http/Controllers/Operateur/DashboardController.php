@@ -18,6 +18,7 @@ class DashboardController extends Controller
 	public function index()
 	{
         $operations = Operation::where('user_id',auth()->user()->id)->whereDate('created_at',Carbon::today())->get();
+        $retraits = Operation::where('received_by',auth()->user()->id)->whereDate('received_at',Carbon::today())->get();
         $phone = request()->phone;
         $pays = Pay::all();
         $devises = Devise::all();
@@ -61,7 +62,7 @@ class DashboardController extends Controller
                         'tarif_id'=>$tarif->id,
                         'frais'=>$tarif->montant,
                     ]);
-                    return view('Operateur/dashboard')->with(compact('operations','op'));
+                    return view('Operateur/dashboard')->with(compact('operations','op','retraits'));
                 }else{
                     return back();
                 }
@@ -74,12 +75,12 @@ class DashboardController extends Controller
         if($phone){
            $client = Client::where('phone',request()->phone)->first();
            if($client){
-            return view('Operateur/dashboard')->with(compact('operations','client','pays','devises'));
+            return view('Operateur/dashboard')->with(compact('operations','client','pays','devises','retraits'));
            }else{
-            return view('Operateur/dashboard')->with(compact('operations','phone','pays','devises'));
+            return view('Operateur/dashboard')->with(compact('operations','phone','pays','devises','retraits'));
            }
         }
-		return view('Operateur/dashboard')->with(compact('operations'));
+		return view('Operateur/dashboard')->with(compact('operations','retraits'));
 	}
 
     public function searchPhone(){
