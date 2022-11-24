@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Operation;
 use Illuminate\Http\Request;
+use PDF;
 
 class OperationController extends Controller
 {
@@ -16,8 +17,16 @@ class OperationController extends Controller
     public function index()
     {
         //
-        $operations = Operation::orderBy('created_at','DESC')->paginate();
+        $operations = Operation::orderBy('created_at','DESC')->paginate(50);
         return view('/Admin/Operations/index')->with(compact('operations'));
+    }
+
+    public function search(){
+        $from = request()->from;
+        $to = request()->to;
+        $operations = Operation::whereBetween('created_at',[$from,$to])->get();
+        $pdf = Pdf::loadView('Admin.pdf.listing', ['operations'=>$operations]);
+        return $pdf->stream('listing-operations.pdf');
     }
 
 

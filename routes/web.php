@@ -87,6 +87,7 @@ Route::prefix('admin')
         //Route::get('/tarifs/generate','TarifController@generate');
         Route::post('/tarifs/save','TarifController@save');
         Route::post('/agences', 'AgenceController@store');
+        Route::get('/search','OperationController@search');
 
     });
 

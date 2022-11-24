@@ -8,7 +8,27 @@
         <div class="table-responsive">
             <div class="card bg-light">
                 <div class="card-header">
-                    <h5 class="card-title">HISTORIQUE DES OPERATIONS</h5>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <h5 class="card-title">HISTORIQUE DES OPERATIONS</h5>
+                        </div>
+                        <fieldset>
+                            <legend>Tirer le listing</legend>
+                            <form action="/admin/search" class="form-inline" method="get">
+                                <div class="form-group">
+                                    <label for="">DU</label>
+                                    <input type="date" name="from" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="">AU</label>
+                                    <input type="date" name="to" class="form-control">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <button type="submit" class="btn btn-sm btn-info">Charger</button>
+                                </div>
+                            </form>
+                        </fieldset>
+                    </div>
                 </div>
                 <div class="card-body">
                     <table class="table table-sm table-bordered table-striped data-table">
