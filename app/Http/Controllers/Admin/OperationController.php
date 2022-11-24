@@ -17,7 +17,7 @@ class OperationController extends Controller
     public function index()
     {
         //
-        $operations = Operation::orderBy('created_at','DESC')->paginate(50);
+        $operations = Operation::orderBy('created_at','DESC')->paginate(30);
         return view('/Admin/Operations/index')->with(compact('operations'));
     }
 
@@ -25,7 +25,7 @@ class OperationController extends Controller
         $from = request()->from;
         $to = request()->to;
         $operations = Operation::whereBetween('created_at',[$from,$to])->get();
-        $pdf = Pdf::loadView('Admin.pdf.listing', ['operations'=>$operations]);
+        $pdf = Pdf::loadView('Admin.pdf.listing', ['operations'=>$operations,'from'=>$from,'to'=>$to]);
         return $pdf->stream('listing-operations.pdf');
     }
 

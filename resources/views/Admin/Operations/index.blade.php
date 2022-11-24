@@ -60,6 +60,9 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="pagination">
+                    {{ $operations->links() }}
+                </div>
             </div>
         </div>
   </div>

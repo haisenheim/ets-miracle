@@ -59,7 +59,7 @@ table.dataTable td, table.dataTable th {
 }
     </style>
     <div class="container">
-        <h3>LISTING DES OPERATIONS DU </h3>
+        <h3>LISTING DES OPERATIONS DU {{ date_format($from,'d/m/Y') }} - {{ date_format($to,'d/m/Y') }}</h3>
     </div>
     <table class="table table-sm table-striped table-bordered data-table">
                         <thead>
