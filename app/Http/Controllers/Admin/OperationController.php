@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Operation;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -25,7 +26,7 @@ class OperationController extends Controller
         $from = request()->from;
         $to = request()->to;
         $operations = Operation::whereBetween('created_at',[$from,$to])->get();
-        $pdf = Pdf::loadView('Admin.pdf.listing', ['operations'=>$operations,'from'=>$from,'to'=>$to]);
+        $pdf = Pdf::loadView('Admin.pdf.listing', ['operations'=>$operations,'from'=>Carbon::parse($from),'to'=>Carbon::parse($to)]);
         return $pdf->stream('listing-operations.pdf');
     }
 
