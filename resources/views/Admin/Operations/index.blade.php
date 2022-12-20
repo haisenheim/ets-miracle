@@ -30,7 +30,7 @@
                         </fieldset>
                     </div>
                 </div>
-                <div class="card-body">
+                <div class="card-body table-responsive">
                     <table class="table table-sm table-bordered table-striped data-table">
                         <thead>
                             <tr>
