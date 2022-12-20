@@ -52,7 +52,7 @@
                                     <td>{{ $operation->user?$operation->user->name."(".$operation->agence->name.")":'-' }}</td>
                                     <td>{{ $operation->pays?$operation->pays->code:'-' }}</td>
                                     <td>{{ number_format($operation->montant,0,',','.') }}</td>
-                                    <td>{{ $operation->client?$operation->client->name:'-' }}</td>
+                                    <td>{{ $operation->client?$operation->client->name .' ('. $operation->client->phone .')':'-' }}</td>
                                     <td>{{ $operation->beneficiaire }} <span>( {{ $operation->phone }} )</span></td>
                                     <td></td>
                                 </tr>
