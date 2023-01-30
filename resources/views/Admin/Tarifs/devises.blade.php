@@ -10,7 +10,6 @@
                 <div class="card">
                     <div class="card-header">
                         <h3>DEVISES</h3>
-                        <a href="" data-toggle='modal' data-target='#addAgence' class="btn btn-xs btn-danger pull-right">Ajouter</a>
                     </div>
                     <div class="card-body">
                         <table class="table table-sm table-bordered data-table">
