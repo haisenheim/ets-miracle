@@ -90,6 +90,14 @@
               </p>
             </a>
           </li>
+          <li class="nav-item {{ $active==11?'active':'' }}">
+            <a href="/admin/devises" class="nav-link">
+              <i class="nav-icon fas fa-coins"></i>
+              <p>
+                DEVISES
+              </p>
+            </a>
+          </li>
           <li class="nav-item {{ $active==4?'active':'' }}">
             <a href="/admin/users" class="nav-link">
               <i class="nav-icon fas fa-users"></i>

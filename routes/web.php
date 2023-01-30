@@ -83,6 +83,8 @@ Route::prefix('admin')
         Route::get('/compte/disable/{id}','UserController@disable');
         Route::get('/agences', 'AgenceController@index');
         Route::get('/tarifs', 'TarifController@index');
+        Route::get('/devises', 'TarifController@getDevises');
+        Route::post('/devises', 'TarifController@saveDevises');
         Route::get('/tarifs/load','TarifController@load');
         //Route::get('/tarifs/generate','TarifController@generate');
         Route::post('/tarifs/save','TarifController@save');
