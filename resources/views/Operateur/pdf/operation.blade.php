@@ -58,13 +58,23 @@ table.dataTable td, table.dataTable th {
 
 }
     </style>
-    <?php $op = $operation; ?>
+    <?php $op = $operation; $agence= $operation->agence; ?>
+
     <div class="card" style="margin-bottom: 40px;">
+        @if($agence->pay_id==4)
+        <div class="card-header" style="max-width: 700px; margin:10px auto;">
+            <div class="header"><span style="font-weight: 900; font-size:2.5rem;">W.I.H SAS</span></div>
+            <div><span style="font-weight: 700; font-size:1.2rem;">SIEGE SOCIAL: BOULEVARD DU 30 JUIN No 767</span></div>
+            <div><span style="font-weight: 700; font-size:1rem;">TEL: +24385585888 / +243832988888</span></div>
+            <div><span style="font-weight: 700; font-size:0.8rem;">CD/KIN/RCCM/14-B-3330</span></div>
+        </div>
+        @else
         <div class="card-header" style="max-width: 700px; margin:10px auto;">
             <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
             <div><span style="font-weight: 700; font-size:1.2rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
             <div><span style="font-weight: 700; font-size:1rem;">TEL: 040179509</span></div>
         </div>
+        @endif
         <h5>RECU CLIENT</h5>
         <div class="card-body">
             Code : <b>{{ $op->name }}</b>
