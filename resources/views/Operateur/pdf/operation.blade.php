@@ -103,11 +103,20 @@ table.dataTable td, table.dataTable th {
     <hr>
 
     <div class="card">
+        @if($agence->pay_id==4)
+        <div class="card-header" style="max-width: 700px; margin:10px auto;">
+            <div class="header"><span style="font-weight: 900; font-size:2.5rem;">W.I.H SAS</span></div>
+            <div><span style="font-weight: 700; font-size:1.2rem;">SIEGE SOCIAL: BOULEVARD DU 30 JUIN No 767</span></div>
+            <div><span style="font-weight: 700; font-size:1rem;">TEL: +24385585888 / +243832988888</span></div>
+            <div><span style="font-weight: 700; font-size:0.8rem;">CD/KIN/RCCM/14-B-3330</span></div>
+        </div>
+        @else
         <div class="card-header" style="max-width: 700px; margin:10px auto;">
             <div class="header"><span style="font-weight: 900; font-size:2.5rem;"> ETS MIRACLE SERVICES</span></div>
-            <div><span style="font-weight: 800; font-size:1.2rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
-            <div><span style="font-weight: 800; font-size:1rem;">TEL: 040179509</span></div>
+            <div><span style="font-weight: 700; font-size:1.2rem;">GRANDE MOSQUEE (GALERIE PANAFRICAINE)</span></div>
+            <div><span style="font-weight: 700; font-size:1rem;">TEL: 040179509</span></div>
         </div>
+        @endif
         <h6>RECU CAISSE</h6>
         <div class="card-body">
             Code : <b>{{ $op->name }}</b>
