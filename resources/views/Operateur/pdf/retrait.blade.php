@@ -74,6 +74,15 @@ table.dataTable td, table.dataTable th {
             <div><span style="font-weight: 700; font-size:1rem;">TEL: 040179509</span></div>
         </div>
         @endif
+
+        <h6>RECU CAISSE</h6>
+        <div class="card-body">
+            Code : <b>{{ $op->name }}</b>
+            <br>Expediteur: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }} - <b>{{ $op->agence->pay->code      }}</b></small></b></p>
+            <br>Bénéficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->code }}</small></b>
+
+            <br>Montant  à percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->pays->devise->abb }}</b>
+        </div>
         <div style="margin: 3px 40px;">
                 <div style="max-width: 800px; margin:10px auto"><h5>Signature</h5></div>
             <div style="float: left" class="div-signature">
@@ -85,7 +94,7 @@ table.dataTable td, table.dataTable th {
         </div>
     </div>
 
-    <hr>
+    <hr class="m-2">
 
     <div class="card">
         @if($agence->pay_id==4)
