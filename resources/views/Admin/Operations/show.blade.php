@@ -49,10 +49,10 @@
                         <p>Code : <b>{{ $op->name }}</b></p>
                         <p>Client: <b>{{ $op->client->name }}- <small>{{ $op->client->phone }}</small></b></p>
                         <p>Beneficiaire : <b>{{ $op->beneficiaire }} - {{ $op->phone }} - <small>{{ $op->pays->name }}</small></b></p>
-                        <p>Montant : <b>{{ number_format($op->montant,0,',','.') }}</b></p>
+                        <p>Montant : <b>{{ number_format($op->montant,0,',','.') }} {{ $op->agence->pay->devise->abb }}</b></p>
                         <p>Frais : <b>{{ number_format($op->frais,0,',','.') }}</b></p>
                         <p>Montant net : <b>{{ number_format($op->net,0,',','.') }}</b></p>
-                        <p>Montant a percevoir : <b>{{ number_format($op->mtp,2,',','.') }}{{ $op->devise->abb }}</b></p>
+                        <p>Montant a percevoir : <b>{{ number_format($op->mtp,2,',','.') }} {{ $op->pays->devise->abb }}</b></p>
                     </div>
                 </div>
               </div>
