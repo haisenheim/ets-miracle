@@ -26,10 +26,13 @@
                                 @foreach ($devpays as $item)
                                     <tr>
                                         <td>{{ $item->pay->name }}</td>
-                                        <td>{{ $item->pay->devise->name }}({{ $item->pay->devise->abb }})</td>
-                                        <td>{{ $item->devise->name }}({{ $item->devise->abb }})</td>
+                                        <td>{{ $item->pay->devise->name }} ({{ $item->pay->devise->abb }})</td>
+                                        <td>{{ $item->devise->name }} ({{ $item->devise->abb }})</td>
                                         <td>
                                             {{ $item->change }}
+                                        </td>
+                                        <td>
+                                            <a data-id="{{ $item->id }}" data-valeur="{{ $item->change }}" data-toggle="modal" data-target="#editModal" class="btn btn-edit btn-sm btn-warning" title="Modifier" ><i class="fa fa-pen"></i></a>
                                         </td>
                                     </tr>
                                 @endforeach

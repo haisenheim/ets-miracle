@@ -68,9 +68,16 @@ class TarifController extends Controller
         return view('Admin.Tarifs.devises')->with(compact('devises','devpays','pays'));
     }
 
-    public function saveDevises(){
+    public function saveDevises__(){
         $devise = Devise::find(request()->id);
         $devise->valeur = request()->valeur;
+        $devise->save();
+        return back();
+    }
+
+    public function saveDevises(){
+        $devise = DevisePay::find(request()->id);
+        $devise->change = request()->valeur;
         $devise->save();
         return back();
     }
