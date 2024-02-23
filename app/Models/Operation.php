@@ -39,7 +39,9 @@ class Operation extends Model
         $de = $this->agence->pay->devise;
         $dd = $this->pays->devise;
         //$t = Taux::where('pay_id',$this->agence->pay_id)->where('devise_id',$de->id)->first();
-        return $de->valeur?$this->montant*($de->valeur/$dd->valeur):$this->montant;
+        //return $de->valeur?$this->montant*($de->valeur/$dd->valeur):$this->montant;
+        $dp = DevisePay::where('pay_id',$this->agence->pay->id)->where('devise_id',$dd->id)->first();
+        return $dp->change?$this->montant*($dp->change):$this->montant;
     }
 
     public function getNetAttribute(){
