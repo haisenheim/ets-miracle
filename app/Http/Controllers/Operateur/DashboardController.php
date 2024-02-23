@@ -89,6 +89,7 @@ class DashboardController extends Controller
         $phone = request()->phone;
         $pays = Pay::all();
         $devises = Devise::all();
+        $agence = Agence::find(auth()->user()->agence_id);
         if($client){
             //return redirect('/operateur/saisie/'.$client->id);
            return view('Operateur.saisie_client')->with(compact('client','pays','devises'));

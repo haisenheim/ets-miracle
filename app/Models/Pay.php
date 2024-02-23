@@ -26,9 +26,15 @@ class Pay extends Model
         return $this->hasMany('App\Models\Operation');
     }
 
+    public function taux()
+    {
+        return $this->hasMany('App\Models\Taux','pay_id');
+    }
+
     public function devise(){
         return $this->belongsTo('App\Models\Devise');
     }
+
 
 
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Agence;
 use App\Models\Devise;
+use App\Models\DevisePay;
 use App\Models\Intervalle;
 use App\Models\Pay;
 use App\Models\Tarif;
@@ -55,9 +56,16 @@ class TarifController extends Controller
         return view('Admin.Tarifs.index')->with(compact('tarifs','pays'));
     }
 
-    public function getDevises(){
+    public function getDevises__(){
         $devises = Devise::all();
         return view('Admin.Tarifs.devises')->with(compact('devises'));
+    }
+
+    public function getDevises(){
+        $devpays = DevisePay::all();
+        $devises = Devise::all();
+        $pays = Pay::all();
+        return view('Admin.Tarifs.devises')->with(compact('devises','devpays','pays'));
     }
 
     public function saveDevises(){

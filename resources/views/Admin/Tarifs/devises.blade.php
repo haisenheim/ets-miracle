@@ -9,26 +9,27 @@
             <div class="col-md-12 col-sm-12">
                 <div class="card">
                     <div class="card-header">
-                        <h3>DEVISES</h3>
+                        <h3>TAUX DE CHANGE PAR PAYS</h3>
                     </div>
                     <div class="card-body">
                         <table class="table table-sm table-bordered data-table">
                             <thead>
                                 <tr>
-                                    <th>NOM</th>
-                                    <th>ABBRIVIATION</th>
-                                    <th>VALEUR</th>
+                                    <th>PAYS</th>
+                                    <th>DEVISE DE REFERENCE</th>
+                                    <th>DEVISE CIBLE</th>
+                                    <th>VALEUR DU CHANGE</th>
                                     <th></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($devises as $agence)
+                                @foreach ($devpays as $item)
                                     <tr>
-                                        <td>{{ $agence->name }}</td>
-                                        <td>{{ $agence->abb }}</td>
-                                        <td>{{ $agence->valeur }}</td>
+                                        <td>{{ $item->pay->name }}</td>
+                                        <td>{{ $item->pay->devise->name }}({{ $item->pay->devise->abb }})</td>
+                                        <td>{{ $item->devise->name }}({{ $item->devise->abb }})</td>
                                         <td>
-                                            <a data-id="{{ $agence->id }}" data-valeur="{{ $agence->valeur }}" data-toggle="modal" data-target="#editModal" class="btn btn-edit btn-sm btn-warning" title="Modifier" ><i class="fa fa-pen"></i></a>
+                                            {{ $item->change }}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -39,6 +40,7 @@
             </div>
         </div>
   </div>
+
   <div class="modal fade" id="editModal">
     <div class="modal-dialog">
       <div class="modal-content">
