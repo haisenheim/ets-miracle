@@ -64,7 +64,7 @@ table.dataTable td, table.dataTable th {
     <table class="table table-sm table-striped table-bordered data-table">
                         <thead>
                             <tr>
-                                <th>HEURE</th>
+                                <th>DATE ET HEURE</th>
                                 <th>OPERATEUR</th>
                                 <th>NUMERO</th>
                                 <th>MONTANT</th>
@@ -76,7 +76,7 @@ table.dataTable td, table.dataTable th {
                             <?php $somme = 0; ?>
                             @foreach ($operations as $operation)
                                 <tr>
-                                    <td>{{ date_format($operation->created_at,'H:i:s') }}</td>
+                                    <td>{{ date_format($operation->created_at,'d/m/Y H:i:s') }}</td>
                                     <td>{{ $operation->user?$operation->user->name:'-' }} </td>
                                     <td>{{ $operation->name }}</td>
                                     <td>{{ number_format($operation->montant,0,',','.') }}</td>
@@ -85,6 +85,11 @@ table.dataTable td, table.dataTable th {
                                 </tr>
                                 <?php $somme = $somme + $operation->montant; ?>
                             @endforeach
+                            <tr>
+                                <th colspan="3">TOTAL</th>
+                                <th>{{ number_format($operation->montant,0,',','.') }}</th>
+                                <th colspan="2"></th>
+                            </tr>
                         </tbody>
                     </table>
 
