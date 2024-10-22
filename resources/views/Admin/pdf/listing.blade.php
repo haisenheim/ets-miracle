@@ -87,7 +87,7 @@ table.dataTable td, table.dataTable th {
                             @endforeach
                             <tr>
                                 <th colspan="3">TOTAL</th>
-                                <th>{{ number_format($operation->montant,0,',','.') }}</th>
+                                <th>{{ number_format($somme,0,',','.') }}</th>
                                 <th colspan="2"></th>
                             </tr>
                         </tbody>
